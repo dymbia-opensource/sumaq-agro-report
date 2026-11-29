@@ -61,7 +61,7 @@ Para garantizar una colaboración fluida y estandarizada a lo largo del ciclo de
 
 ##### **IntelliJ IDEA**
 
-* **Propósito en el proyecto:** Entorno de Desarrollo Integrado (IDE) principal para la programación del backend. Se utiliza para la construcción de los servicios Web RESTful utilizando Java 21, Spring Boot Framework, Spring Data JPA y Spring Security.
+* **Propósito en el proyecto:** Entorno de Desarrollo Integrado (IDE) principal para la programación del backend. Se utiliza para la construcción de los servicios Web RESTful utilizando Java 27, Spring Boot Framework, Spring Data JPA y Spring Security.
 * **Ruta de Descarga:** [https://www.jetbrains.com/idea/download](https://www.jetbrains.com/idea/download)
 
 ![IntelliJ IDEA](assets/img/chapter-5/img-intellij-idea.png)
@@ -287,7 +287,7 @@ Todos los nombres de archivos en el proyecto Angular deben utilizar `kebab-case`
 
 ---
 
-#### 3. Guía de Estilo para Java 21 y Spring Boot (Backend RESTful API)
+#### 3. Guía de Estilo para Java 27 y Spring Boot (Backend RESTful API)
 
 #### Normas de Referencia
 Se adopta la **Google Java Style Guide** complementada con las convenciones oficiales del **Spring Boot Features / Standards**.
@@ -311,7 +311,7 @@ La estructura del paquete base sigue la nomenclatura de dominio inverso en minú
 
 #### Estándares de Ingeniería Backend y REST API
 * **Formato de Código:** Indentación obligatoria de 4 espacios (configurada en IntelliJ IDEA). No se permiten comodines (`*`) en las sentencias `import` (ej. importar `java.util.List` explícitamente en lugar de `java.util.*`).
-* **Uso de DTOs (Data Transfer Objects):** La capa REST no debe exponer directamente entidades `@Entity` de JPA. Se exige el uso de patrones DTO (`Record` en Java 21) para las peticiones (`RequestDTO`) y respuestas (`ResponseDTO`).
+* **Uso de DTOs (Data Transfer Objects):** La capa REST no debe exponer directamente entidades `@Entity` de JPA. Se exige el uso de patrones DTO (`Record` en Java 27) para las peticiones (`RequestDTO`) y respuestas (`ResponseDTO`).
 * **Anotaciones Lombok:** Se requiere el uso de `@Getter`, `@Setter`, `@Builder` y `@RequiredArgsConstructor` para reducir la verbosidad de métodos accesores y constructores.
 * **Diseño de Endpoints RESTful:**
   * URIs en minúsculas, plurales, en idioma inglés y versionadas: `/api/v1/parcels`, `/api/v1/certificates`.
@@ -1153,8 +1153,8 @@ En la imagen se evidencia las contribuciones registradas por cada integrante. Es
 
 
 ### 5.2.3. Sprint 3
-
-El **Sprint 3** marca el inicio del desarrollo de los **RESTful Web Services** de **SumaqAgro**, construidos con **Java 21**, **Spring Boot**, **Spring Data JPA**, **MySQL** y documentados con **SpringDoc OpenAPI / Swagger UI**. El backend se organiza por *Bounded Contexts* (**IAM**, **Profiles**, **Subscriptions**, **Farming**, **Crop** y **Certification**) y, dentro de cada uno, en las capas *domain*, *application*, *infrastructure* e *interfaces*, siguiendo los patrones tácticos de Domain-Driven Design: agregados, *value objects*, comandos, consultas, eventos de dominio, puertos de repositorio y fachadas de contexto (ACL). En paralelo, la **Web Application** en Angular evolucionó hacia su segunda versión con los flujos de autenticación, suscripción, perfil y cooperativa, y la **Landing Page** se reestructuró en su tercera versión. El sprint abarca las semanas 9 a 12 del ciclo y culmina con la entrega AV2.
+  
+El **Sprint 3** marca el inicio del desarrollo de los **RESTful Web Services** de **SumaqAgro**, construidos con **Java 27**, **Spring Boot**, **Spring Data JPA**, **MySQL** y documentados con **SpringDoc OpenAPI / Swagger UI**. El backend se organiza por *Bounded Contexts* (**IAM**, **Profiles**, **Subscriptions**, **Farming**, **Crop** y **Certification**) y, dentro de cada uno, en las capas *domain*, *application*, *infrastructure* e *interfaces*, siguiendo los patrones tácticos de Domain-Driven Design: agregados, *value objects*, comandos, consultas, eventos de dominio, puertos de repositorio y fachadas de contexto (ACL). En paralelo, la **Web Application** en Angular evolucionó hacia su segunda versión con los flujos de autenticación, suscripción, perfil y cooperativa, y la **Landing Page** se reestructuró en su tercera versión. El sprint abarca las semanas 9 a 12 del ciclo y culmina con la entrega AV2.
 
 #### 5.2.3.1. Sprint Planning 3
 
@@ -1612,9 +1612,8 @@ Los contratos se contrastaron con el código disponible para la revisión de AV2
 
 ##### Interacción con Swagger UI
 
-Para comprobar el contrato con datos de muestra, abrir **Tokens**, enviar el correo y la contraseña de una cuenta de prueba y comprobar que la respuesta sea `200` con un JWT. Después, ejecutar **Field Plots** con el `fieldPlotId` de una parcela de demostración y comprobar que la respuesta `200` incluya sus datos. Las capturas deben mostrar los parámetros, el código HTTP y el cuerpo de respuesta, con las credenciales y el token ocultos.
-
-Durante la revisión, la URL pública de Swagger UI mostró la pantalla de arranque de Render. Quedan pendientes las capturas de interacción en `assets/img/chapter-5/sprint-3/swagger-token.jpg` y `assets/img/chapter-5/sprint-3/swagger-parcelas.jpg`.
+Se probó la operación `POST /api/v1/tokens` en Swagger UI con una cuenta de demostración. El servicio respondió con el código HTTP `200` y generó un token JWT, lo que confirma el funcionamiento del endpoint de autenticación. Por seguridad, la captura oculta el correo, la contraseña y el valor del token.
+![img-swagger-token.png](assets/img/chapter-5/sprint-3/swagger-token.png)
 
 ##### Commits relacionados con la documentación de servicios
 
@@ -1629,19 +1628,19 @@ Durante la revisión, la URL pública de Swagger UI mostró la pantalla de arran
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-La entrega de AV2 comprende tres productos. Se comprobó el acceso público a la Landing Page y a la pantalla de ingreso de la Web Application. Para la API, se identificaron el contenedor preparado para Render y la configuración del frontend que apunta a ese servicio. La respuesta del backend y la conexión autenticada de extremo a extremo quedan por verificar.
+La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. Se comprobó el acceso público a la Landing Page y a la pantalla de ingreso de la Web Application. El despliegue de los RESTful Web Services en Render aparece como exitoso y el endpoint de autenticación respondió con HTTP `200` en Swagger UI. La conexión entre los servicios web y la base de datos de Azure no se verificó.
 
 ##### Landing Page en Cloudflare Pages
 
 1. Se reorganizó el sitio estático bajo el directorio `public/`, con sus páginas legales, estilos, scripts y recursos.
 2. La versión [`v3.2.0`](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [`752c5f9`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
-3. Se comprobó el acceso al [sitio publicado](https://sumaqagro-landing-page.pages.dev/) y el destino de **Sign In**, que conduce a Firebase Hosting. Queda pendiente la captura del historial de Cloudflare Pages con la rama y el commit del despliegue en `assets/img/chapter-5/sprint-3/deploy-cloudflare.jpg`.
+3. Se comprobó el acceso al sitio publicado y el destino de **Sign In**, que conduce a Firebase Hosting. La captura del panel muestra un despliegue de producción desde `main`, con el commit `9635011`, procedente de `release/v3.0.1`; por ello, no acredita por sí sola el despliegue de `v3.2.0`.
    ![img-cloudflare.png](assets/img/chapter-5/sprint-3/despliegue/img-cloudflare.png)
 ##### Web Application en Firebase Hosting
 
 1. El proyecto `sumaqagro-appweb` está vinculado mediante `.firebaserc`. La compilación con `npm run build` genera el contenido en `dist/sumaqAgro-appweb/browser`, directorio indicado en `firebase.json`.
 2. La publicación usa `firebase deploy --only hosting`. Firebase redirige las rutas internas a `index.html`, de modo que Angular resuelva enlaces como `/demo-access`.
-3. Se comprobó la [ruta publicada de acceso](https://sumaqagro-appweb.web.app/demo-access) y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend` el 15 de noviembre. Se requiere el historial de Firebase Hosting para identificar qué compilación está activa y comprobar si incluye ese cambio. La captura se guarda en `assets/img/chapter-5/sprint-3/deploy-firebase.jpg`.
+3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
    ![img-firebase.png](assets/img/chapter-5/sprint-3/despliegue/img-firebase.png)
 
 
@@ -1649,8 +1648,23 @@ La entrega de AV2 comprende tres productos. Se comprobó el acceso público a la
 
 1. El commit [`6526e03`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
 2. Para usar la conexión MySQL de producción se debe activar el perfil con `SPRING_PROFILES_ACTIVE=prod`. Este perfil lee las variables de entorno de la base de datos, JWT, CORS y AgroMonitoring. `FRONTEND_ORIGIN` debe coincidir con el origen publicado de Firebase.
-3. La [documentación de la API](https://sumaq-agro-platform.onrender.com/swagger-ui/index.html) abrió en la pantalla de arranque de Render durante la comprobación. Para acreditar el despliegue, faltan la respuesta de Swagger y una captura del panel de Render con la rama, el commit y el estado del servicio. La captura se guarda en `assets/img/chapter-5/sprint-3/deploy-render.jpg`.
+3. El panel de Render muestra un despliegue exitoso desde el commit `2bfab12` y los registros indican que el servicio quedó disponible. Además, `POST /api/v1/tokens` respondió con HTTP `200` en Swagger UI, como se evidencia en la sección 5.2.3.6.
    ![img-rende.png](assets/img/chapter-5/sprint-3/despliegue/img-rende.png)
+
+##### Base de datos en Microsoft Azure
+
+El servidor flexible de Azure Database for MySQL aparece en estado `Ready` y tiene habilitado el acceso público mediante direcciones IP permitidas. La captura documenta la configuración del servicio de base de datos; por sí sola, no confirma que el backend desplegado se haya conectado correctamente.
+![img-microsoft-azure.png](assets/img/chapter-5/sprint-3/despliegue/img-microsoft-azure.png)
+
+##### Rutas de acceso a los componentes desplegados
+
+| Componente | Ruta |
+| :--- | :--- |
+| Landing Page | https://sumaqagro-landing-page.pages.dev/ |
+| Web Application | https://sumaqagro-appweb.web.app/demo-access |
+| RESTful Web Services (Render / Swagger UI) | https://sumaq-agro-platform.onrender.com/swagger-ui/index.html |
+| Base de datos (Azure MySQL) | `sumaqagro-mysql.mysql.database.azure.com:3306` |
+
 ---
 
 #### 5.2.3.8. Team Collaboration Insights during Sprint
@@ -1666,21 +1680,19 @@ El equipo organizó la implementación de los servicios por Bounded Context, seg
 | Cristina Yarleque | 0 | 27 | 55 |
 | **Total** | **17** | **165** | **282** |
 
-El cuadro cuenta los commits alcanzables desde la rama remota `develop` cuya fecha de commit está entre el 19 de octubre y el 13 de noviembre de 2026, hora de Lima. El conteo excluye los *merge commits* y puede incluir cambios integrados después del cierre. Se obtuvo con `git shortlog -sn --no-merges --since="2026-10-19 00:00 -0500" --until="2026-11-13 23:59 -0500" origin/develop`. El conteo mide aportes registrados en Git. Los gráficos públicos pueden diferir por la rama y el intervalo que muestran.
-
+Los datos de la tabla se obtuvieron con `git shortlog` sobre `origin/develop`, contando los commits que no son *merge commits* y cuya fecha está entre el 19 de octubre y el 13 de noviembre de 2026. El conteo refleja actividad registrada en Git; no mide por sí solo el esfuerzo ni la calidad del trabajo.
 ##### Landing Page
 
 
-El historial registra la reorganización de las vistas y recursos compartidos y la actualización de los perfiles del equipo. La autoría de los 17 commits del periodo en `develop` figura a nombre de Benjamin Solorzano. [Historial de commits](https://github.com/dymbia-opensource/sumaq-agro-website/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-opensource/sumaq-agro-website/graphs/contributors)
+Se reorganizaron las vistas y los recursos compartidos de la Landing Page, y se actualizaron los perfiles del equipo.
 ![img-landing-git.png](assets/img/chapter-5/sprint-3/img-landing-git.png)
 ##### Web Application
 
-Los cinco integrantes registraron commits en la rama de integración durante el sprint. El historial permite seguir el trabajo de los formularios de acceso, el catálogo de suscripciones y las vistas de cooperativa, así como la integración posterior con Spring Boot. [Historial de commits](https://github.com/dymbia-opensource/sumaq-agro-web-app/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-opensource/sumaq-agro-web-app/graphs/contributors)
+En la aplicación web se trabajó en los formularios de acceso, las suscripciones y las vistas de cooperativa. También se hicieron cambios para preparar su conexión con los servicios Spring Boot.
 ![img-app-git.png](assets/img/chapter-5/sprint-3/img-app-git.png)
 ##### RESTful Web Services
 
-Benjamin Solorzano trabajó en IAM y suscripciones. Miguel Sanca se encargó de Farming y el *Shared Kernel*. Yamil Tejada implementó servicios de Crop e integración satelital. Cristina Yarleque desarrolló Profiles y cooperativas, y Andy Salcedo trabajó en Certification. La evidencia de desarrollo de 5.2.3.4 identifica los commits por contexto. [Historial de commits](https://github.com/dymbia-opensource/sumaq-agro-platform/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-opensource/sumaq-agro-platform/graphs/contributors)
-
+En los servicios web se avanzó en los Bounded Contexts IAM, Farming, Crop, Profiles, Certification y Subscriptions, incluida la integración satelital. La matriz LACX y las evidencias de desarrollo de la sección 5.2.3.4 muestran cómo se organizó ese trabajo.
 ![img-backend-git.png](assets/img/chapter-5/sprint-3/img-backend-git.png)
 
 ### 5.2.4. Sprint 4
