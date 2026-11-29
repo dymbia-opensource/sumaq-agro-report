@@ -1612,9 +1612,8 @@ Los contratos se contrastaron con el código disponible para la revisión de AV2
 
 ##### Interacción con Swagger UI
 
-Para comprobar el contrato con datos de muestra, abrir **Tokens**, enviar el correo y la contraseña de una cuenta de prueba y comprobar que la respuesta sea `200` con un JWT. Después, ejecutar **Field Plots** con el `fieldPlotId` de una parcela de demostración y comprobar que la respuesta `200` incluya sus datos. Las capturas deben mostrar los parámetros, el código HTTP y el cuerpo de respuesta, con las credenciales y el token ocultos.
-
-Durante la revisión, la URL pública de Swagger UI mostró la pantalla de arranque de Render. Quedan pendientes las capturas de interacción en `assets/img/chapter-5/sprint-3/swagger-token.jpg` y `assets/img/chapter-5/sprint-3/swagger-parcelas.jpg`.
+Se probó la operación `POST /api/v1/tokens` en Swagger UI con una cuenta de demostración. El servicio respondió con el código HTTP `200` y generó un token JWT, lo que confirma el funcionamiento del endpoint de autenticación. Por seguridad, la captura oculta el correo, la contraseña y el valor del token.
+![img-swagger-token.png](assets/img/chapter-5/sprint-3/swagger-token.png)
 
 ##### Commits relacionados con la documentación de servicios
 
