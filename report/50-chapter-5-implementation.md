@@ -1628,19 +1628,19 @@ Se probó la operación `POST /api/v1/tokens` en Swagger UI con una cuenta de de
 
 #### 5.2.3.7. Software Deployment Evidence for Sprint Review
 
-La entrega de AV2 comprende tres productos. Se comprobó el acceso público a la Landing Page y a la pantalla de ingreso de la Web Application. Para la API, se identificaron el contenedor preparado para Render y la configuración del frontend que apunta a ese servicio. La respuesta del backend y la conexión autenticada de extremo a extremo quedan por verificar.
+La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. Se comprobó el acceso público a la Landing Page y a la pantalla de ingreso de la Web Application. El despliegue de los RESTful Web Services en Render aparece como exitoso y el endpoint de autenticación respondió con HTTP `200` en Swagger UI. La conexión entre los servicios web y la base de datos de Azure no se verificó.
 
 ##### Landing Page en Cloudflare Pages
 
 1. Se reorganizó el sitio estático bajo el directorio `public/`, con sus páginas legales, estilos, scripts y recursos.
 2. La versión [`v3.2.0`](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [`752c5f9`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
-3. Se comprobó el acceso al sitio publicado y el destino de **Sign In**, que conduce a Firebase Hosting.
+3. Se comprobó el acceso al sitio publicado y el destino de **Sign In**, que conduce a Firebase Hosting. La captura del panel muestra un despliegue de producción desde `main`, con el commit `9635011`, procedente de `release/v3.0.1`; por ello, no acredita por sí sola el despliegue de `v3.2.0`.
    ![img-cloudflare.png](assets/img/chapter-5/sprint-3/despliegue/img-cloudflare.png)
 ##### Web Application en Firebase Hosting
 
 1. El proyecto `sumaqagro-appweb` está vinculado mediante `.firebaserc`. La compilación con `npm run build` genera el contenido en `dist/sumaqAgro-appweb/browser`, directorio indicado en `firebase.json`.
 2. La publicación usa `firebase deploy --only hosting`. Firebase redirige las rutas internas a `index.html`, de modo que Angular resuelva enlaces como `/demo-access`.
-3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend` el 15 de noviembre.
+3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
    ![img-firebase.png](assets/img/chapter-5/sprint-3/despliegue/img-firebase.png)
 
 
@@ -1648,6 +1648,7 @@ La entrega de AV2 comprende tres productos. Se comprobó el acceso público a la
 
 1. El commit [`6526e03`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
 2. Para usar la conexión MySQL de producción se debe activar el perfil con `SPRING_PROFILES_ACTIVE=prod`. Este perfil lee las variables de entorno de la base de datos, JWT, CORS y AgroMonitoring. `FRONTEND_ORIGIN` debe coincidir con el origen publicado de Firebase.
+3. El panel de Render muestra un despliegue exitoso desde el commit `2bfab12` y los registros indican que el servicio quedó disponible. Además, `POST /api/v1/tokens` respondió con HTTP `200` en Swagger UI, como se evidencia en la sección 5.2.3.6.
    ![img-rende.png](assets/img/chapter-5/sprint-3/despliegue/img-rende.png)
 
 ##### Base de datos en Microsoft Azure
@@ -1655,7 +1656,7 @@ La entrega de AV2 comprende tres productos. Se comprobó el acceso público a la
 El servidor flexible de Azure Database for MySQL aparece en estado `Ready` y tiene habilitado el acceso público mediante direcciones IP permitidas. La captura documenta la configuración del servicio de base de datos; por sí sola, no confirma que el backend desplegado se haya conectado correctamente.
 ![img-microsoft-azure.png](assets/img/chapter-5/sprint-3/despliegue/img-microsoft-azure.png)
 
-###### Rutas de acceso a los componentes desplegados
+##### Rutas de acceso a los componentes desplegados
 
 | Componente | Ruta |
 | :--- | :--- |
