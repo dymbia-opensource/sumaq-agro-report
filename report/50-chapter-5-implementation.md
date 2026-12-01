@@ -434,7 +434,7 @@ En esta sección se especifican los aspectos principales de la reunión de plani
 | **Sprint Goal & User Stories** |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Sprint 1 Goal | Our focus is on delivering an accessible, responsive, and deployed Landing Page for SumaqAgro to present our value proposition, subscription plans, team profiles, and legal policies to Peruvian agricultural producers and cooperative managers. We believe it delivers brand clarity, trust, and early user interest to our target audience. This will be confirmed when visitors can smoothly navigate all portal sections, select language preferences (Spanish/English), view our product solutions, and access the live portal on Cloudflare Pages. |
 | Sprint 1 Velocity | 16 Story Points                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Sum of Story Points | 16 Story Points
+| Sum of Story Points | 16 Story Points|
 
 #### 5.2.1.2. Aspect Leaders and Collaborators
 
@@ -1799,22 +1799,21 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
 
-Link de las entrevistas: https://tinyurl.com/22wc9pys
+Link de las entrevistas: https://tinyurl.com/sumaqagro
 
-Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQDdYvzFj0ESTKQL2tU1jv8GAc-WOtwj9JSusBCu7Dsft8o?e=52Rkjh&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
-
+Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQDdYvzFj0ESTKQL2tU1jv8GAVEMoWohiTJT4mc9ccfQmCo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fNBRMV
 ### Entrevista 1 – Agricultor de papa (Segmento 1)
 
-| Campo | Información        |
-|---|--------------------|
-| Nombre completo | Mateo              |
-| Edad | 32                 |
-| Distrito | Comas              |
-| Ocupación | Agricultor de papa |
-| Fecha de entrevista | 14/11/2026         |
-| Duración | 09:07              |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/22wc9pys) |
-| Minutaje | 00:00 – 09:07      |
+| Campo | Información                     |
+|---|---------------------------------|
+| Nombre completo | Mateo                           |
+| Edad | 32                              |
+| Distrito | Comas                           |
+| Ocupación | Agricultor de papa              |
+| Fecha de entrevista | 14/11/2026                      |
+| Duración | 09:07                           |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| Minutaje | 00:00 – 09:07                   |
 
 #### Captura de la entrevista
 
@@ -1842,7 +1841,7 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 | Ocupación | Ingeniero agrónomo y asesor técnico independiente |
 | Fecha de entrevista | 14/11/2026                                   |
 | Duración | 05:15                                             |
-| URL del video (Microsoft Stream) |(https://tinyurl.com/22wc9pys)                              |
+| URL del video (Microsoft Stream) |(https://tinyurl.com/sumaqagro)                                |
 | Minutaje | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
@@ -1871,7 +1870,7 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 | **Ocupación** | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
 | **Duración** | 06:05                                                  |
-| **URL del video** | (https://tinyurl.com/22wc9pys)                         |
+| **URL del video** | (https://tinyurl.com/sumaqagro)                           |
 | **Timing** | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
@@ -1900,7 +1899,7 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 | **Ocupación** | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
 | **Duración** | 04:55                                      |
-| **URL del video** | (https://tinyurl.com/22wc9pys)             |
+| **URL del video** | (https://tinyurl.com/sumaqagro)                |
 | **Timing** | 20:25 - 25:20                              |
 
 **Screenshot del video:**
@@ -1929,7 +1928,7 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 | Ocupación | Ingeniero agrónomo y asesor técnico independiente |
 | Fecha de entrevista | 14/11/2026                                        |
 | Duración | 09:30                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/22wc9pys)                    |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
 | Minutaje | 25:20 – 34:50                                     |
 
 #### Captura de la entrevista
@@ -1943,8 +1942,6 @@ Italo cuenta con cinco años de experiencia en extensión agrícola y asistencia
 Considera que el monitoreo satelital permite detectar zonas críticas, priorizar visitas y ahorrar tiempo y combustible. Valora los indicadores de vegetación, humedad y alertas agroclimáticas como herramientas de apoyo, sin reemplazar las inspecciones en campo. Recomienda mejorar el modo offline para guardar inspecciones y recetas, adjuntar fotografías y ampliar la capacidad de parcelas del plan para asesores técnicos.
 
 ### 5.3.3. Evaluaciones según heurísticas
-
-### 6.3.3. Evaluaciones según heurísticas
 
 La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con representantes de los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se analizaron sus comentarios durante la revisión del prototipo, identificando dificultades de comprensión, navegación y organización de la información. Los hallazgos se clasificaron considerando principios de usabilidad, arquitectura de información e inclusive design, siguiendo la estructura establecida en el Anexo D.
 
