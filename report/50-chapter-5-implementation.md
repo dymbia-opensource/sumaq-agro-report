@@ -1944,6 +1944,137 @@ Considera que el monitoreo satelital permite detectar zonas críticas, priorizar
 
 ### 5.3.3. Evaluaciones según heurísticas
 
+### 6.3.3. Evaluaciones según heurísticas
+
+La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con representantes de los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se analizaron sus comentarios durante la revisión del prototipo, identificando dificultades de comprensión, navegación y organización de la información. Los hallazgos se clasificaron considerando principios de usabilidad, arquitectura de información e inclusive design, siguiendo la estructura establecida en el Anexo D.
+
+#### Información general
+
+| Campo | Información                                                                                                                       |
+|---|-----------------------------------------------------------------------------------------------------------------------------------|
+| **Carrera** | Ingeniería de Software                                                                                                            |
+| **Curso** | Desarrollo de Aplicaciones Open Source                                                                                            |
+| **Sección** | 7742                                                                                                                              |
+| **Profesores** | Ángel Augusto Velasquez Nuñez                                                                                                     |
+| **Auditor** | El equipo de Dymbia                                                                                                               |
+| **Clientes** | Mateo (agricultor), Jeff e Italo (asesores técnicos), Diego (coordinador de operaciones) y Camila (administradora de cooperativa) |
+| **Site o App a evaluar** | SumaqAgro – Web Application                                                                                                       |
+
+#### Tareas a evaluar
+
+El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideran las siguientes tareas:
+
+1. Consultar las parcelas registradas y visualizar su ubicación mediante el mapa.
+2. Revisar la información geográfica y los indicadores de monitoreo satelital NDVI y NDWI.
+3. Comprender el proceso de registro y delimitación de las parcelas.
+4. Consultar la información de reportes agrícolas, inspecciones y recomendaciones técnicas.
+5. Consultar la información de productores, parcelas y documentación relacionada con la gestión y certificación de la cooperativa.
+6. Revisar la información relacionada con el registro de gastos y el seguimiento de las campañas agrícolas.
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Registrar gastos e inspecciones sin conexión a internet y sincronizarlos posteriormente.
+2. Adjuntar fotografías a los reportes de plagas e inspecciones de campo.
+3. Generar y exportar automáticamente reportes de producción y calidad a Excel.
+4. Configurar notificaciones sobre registros pendientes o fechas de certificación.
+5. Evaluar detalladamente la vigencia, actualización y recomendaciones de las alertas agroclimáticas, debido a que las entrevistas no proporcionan evidencia suficiente sobre la interacción con estas opciones.
+6. Evaluar los procesos de compra, venta y comercialización directa de productos agrícolas, ya que no forman parte del alcance actual de SumaqAgro.
+
+#### Escala de severidad
+
+Los problemas identificados serán puntuados tomando en cuenta la siguiente escala de severidad, establecida en el Anexo D:
+
+| Nivel | Descripción |
+|---|---|
+| **1** | Problema superficial: puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser corregido, a menos que exista disponibilidad de tiempo. |
+| **2** | Problema menor: puede ocurrir con mayor frecuencia o representa cierta dificultad para el usuario. Se le debería asignar una prioridad baja para resolverlo en el siguiente release. |
+| **3** | Problema mayor: ocurre frecuentemente o los usuarios no son capaces de resolverlo. Es importante corregirlo y asignarle una prioridad alta. |
+| **4** | Problema muy grave: tiene un gran impacto e impide al usuario continuar utilizando la herramienta. Es indispensable corregirlo antes del lanzamiento. |
+
+#### Tabla resumen
+
+A partir de las observaciones obtenidas durante las entrevistas, se identificaron tres oportunidades de mejora relacionadas con la comprensión de la información geográfica, la orientación durante el registro de parcelas y la organización de estas para facilitar su consulta.
+
+| # | Problema | Escala de severidad | Heurística/Principio violado |
+|---|---|:---:|---|
+| 1 | Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación. | 2 | Inclusive Design: Proporciona experiencias comparables. |
+| 2 | No queda suficientemente claro que el productor es quien debe delimitar su parcela. | 2 | Usability: Ayuda y documentación. |
+| 3 | La vista de parcelas podría facilitar su consulta mediante una organización general por zonas. | 2 | Information Architecture: Is it findable? |
+
+#### Descripción de problemas
+
+**PROBLEMA 1: Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación**
+
+**Severidad:** 2
+
+**Heurística violada:** Inclusive Design – Proporciona experiencias comparables.
+
+**Problema:**
+
+Durante la evaluación del prototipo, Mateo, agricultor de papa de 32 años, manifestó algunas dudas respecto a los números que aparecen en la información geográfica de sus parcelas. Aunque comprendió el funcionamiento general del mapa, indicó que necesitaría explicaciones más sencillas para interpretar los datos y entender si resulta conveniente visitar una parcela o qué aspectos debería revisar durante su recorrido.
+
+Esta situación evidencia que la información presentada puede resultar menos comprensible para usuarios que no tienen conocimientos técnicos sobre los indicadores agrícolas. Por ello, es necesario facilitar su interpretación para que los distintos perfiles de usuarios puedan aprovechar la información del monitoreo.
+
+![1](assets/img/chapter-5/app-angular/img-1.12.png)
+
+**Recomendación:**
+
+Incorporar pequeñas descripciones o ayudas informativas junto a los indicadores geográficos, explicando qué representa cada valor y cómo puede interpretarse. También se recomienda utilizar términos sencillos y acompañar los datos con referencias visuales que ayuden al agricultor a comprender las condiciones de su parcela. La información debe presentarse como un apoyo para orientar las visitas de campo y no como un diagnóstico definitivo del cultivo.
+
+---
+
+**PROBLEMA 2: No queda suficientemente claro que el productor es quien debe delimitar su parcela**
+
+**Severidad:** 2
+
+**Heurística violada:** Usability – Ayuda y documentación.
+
+**Problema:**
+
+Durante la evaluación del prototipo, Jeff, ingeniero agrónomo y asesor técnico de 30 años, comentó que inicialmente no comprendió que el productor era quien debía delimitar su parcela. Aunque posteriormente pudo comprender el funcionamiento general de la plataforma y consultar la información geográfica, esta confusión evidencia que el proceso necesita una orientación más clara para los usuarios.
+
+La falta de indicaciones sobre quién debe realizar esta acción puede generar dudas durante el registro de las parcelas, especialmente entre los usuarios que ingresan por primera vez a la plataforma.
+
+**Captura de pantalla:** 
+
+![2](assets/img/chapter-5/app-angular/img-1.10.png)
+
+**Recomendación:**
+
+Incorporar una breve explicación antes o durante el proceso de delimitación, indicando que el productor debe registrar los límites de su parcela. También se recomienda incluir instrucciones sencillas sobre cómo realizar esta acción y qué información debe completar, para que el usuario pueda continuar sin depender de explicaciones externas.
+
+---
+
+**PROBLEMA 3: La vista de parcelas podría facilitar su consulta mediante una organización general por zonas**
+
+**Severidad:** 2
+
+**Heurística violada:** Information Architecture – Is it findable?
+
+**Problema:**
+
+Durante la evaluación del prototipo, Jeff señaló que sería conveniente contar con una vista general de todas las parcelas organizadas por zonas, debido a que esta distribución se ajustaría mejor a su manera de planificar las visitas técnicas. Aunque el entrevistado pudo localizar las parcelas y consultar su información geográfica, consideró que una organización general facilitaría la revisión de los terrenos que tiene bajo su responsabilidad.
+
+Esta observación resulta relevante para los asesores técnicos que supervisan varios productores y parcelas ubicados en diferentes zonas, ya que necesitan identificar rápidamente los terrenos que deben visitar.
+
+**Captura de pantalla:** 
+
+![3](assets/img/chapter-5/app-angular/img-1.12.png)
+
+**Recomendación:**
+
+Incorporar una vista general que permita visualizar las parcelas agrupadas por zonas o ubicaciones. Esta organización podría complementarse con filtros y opciones de búsqueda para facilitar la identificación de los terrenos y apoyar la planificación de las visitas técnicas.
+
+---
+
+#### Observaciones favorables de la evaluación
+
+Además de los problemas identificados, las entrevistas permitieron reconocer aspectos positivos de la experiencia propuesta. Diego, coordinador de operaciones, y Camila, administradora de cooperativa, consideraron que la información de los productores y sus parcelas se encontraba organizada y era sencilla de consultar. Asimismo, valoraron la disponibilidad digital de los certificados como una forma de facilitar el acceso a la documentación durante las auditorías.
+
+Por otro lado, Italo destacó que el selector y el buscador de parcelas resultaban sencillos e intuitivos. También valoró la organización del flujo de diagnóstico, programación de inspecciones y registro de recomendaciones técnicas, debido a que permite mantener información relacionada con cada productor y parcela.
+
+En general, las sesiones de validación evidenciaron que SumaqAgro presenta una organización comprensible en varios de sus módulos. Sin embargo, se identificaron oportunidades de mejora relacionadas principalmente con la interpretación de los indicadores geográficos y la orientación para consultar y registrar parcelas. Atender estas observaciones permitirá facilitar el uso de la plataforma para los distintos perfiles de usuarios.
+
 ## 5.4. Video About-the-Product
 
 El video "About the Product" presenta la propuesta de valor de SumaqAgro, el problema que resuelve y cómo funciona la plataforma para sus tres segmentos objetivo: pequeños y medianos agricultores independientes, directivos de cooperativas agrarias e ingenieros agrónomos y asesores técnicos. Está dirigido a los visitantes del Landing Page, que desean conocer el modelo de negocio y las características del producto, y a los usuarios de la aplicación, que desean realizar tareas de monitoreo, costos y certificación. El tono es cercano, claro y confiable, consistente con el del producto.
