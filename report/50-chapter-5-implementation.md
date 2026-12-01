@@ -1188,7 +1188,7 @@ A continuación, se detallan las historias de usuario y técnicas comprometidas 
 | Profiles | **US-16** | Actualización de perfil y datos de contacto | 3 |
 | Profiles | **US-17** | Registro e institucionalización de Cooperativa | 5 |
 | Profiles | **US-18** | Adición de socios al padrón de la cooperativa | 5 |
-| Profiles | **US-21** | Directorio consolidado de miembros y predios | 3 |
+| Profiles | **US-21** | Consulta del padrón de socios y sus parcelas | 3 |
 | Farming | **US-29** | Delimitación de polígono mediante coordenadas GPS | 8 |
 | Farming | **US-32** | Apertura de nueva campaña agrícola | 3 |
 | Farming | **US-33** | Seleccionar tipo de cultivo (Papa / Café) | 3 |
@@ -1281,9 +1281,9 @@ El estado de cada tarea refleja el avance registrado en los repositorios al cier
 | **US-17** | Registro e institucionalización de Cooperativa | **TSK-19** | Flujo de registro de cooperativa | Construir en la Web App el flujo de registro de la cooperativa con validaciones. | 3 h | Solorzano Sullca, Benjamin | Done |
 | **US-18** | Adición de socios al padrón de la cooperativa | **TSK-20** | Endpoints de socios e invitaciones | Exponer `POST /api/v1/cooperatives/{cooperativeId}/members` y `/invitations`. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
 | **US-18** | Adición de socios al padrón de la cooperativa | **TSK-21** | Registro de socios en la Web App | Registrar socios, editar sus datos y vincular cuentas demo de productores. | 4 h | Solorzano Sullca, Benjamin | Done |
-| **US-21** | Directorio consolidado de miembros y predios | **TSK-22** | Asignación de agrónomos y fachada | Implementar `AgronomistAssignment`, sus endpoints y la fachada `ProfilesContextFacade` para otros contextos. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
-| **US-21** | Directorio consolidado de miembros y predios | **TSK-23** | Expedientes de socios | Mostrar expedientes navegables de socios con parcelas vinculadas, certificados e historial de acopio. | 4 h | Solorzano Sullca, Benjamin | Done |
-| **US-21** | Directorio consolidado de miembros y predios | **TSK-24** | Consulta del directorio en el backend | Exponer la consulta del directorio consolidado de socios y parcelas de una cooperativa. | 3 h | Yarleque Ruiz, Cristina Marcela | To-do |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-22** | Asignación de agrónomos y fachada | Implementar `AgronomistAssignment`, sus endpoints y la fachada `ProfilesContextFacade` para otros contextos. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-23** | Expedientes de socios | Mostrar expedientes navegables de socios con parcelas vinculadas, certificados e historial de acopio. | 4 h | Solorzano Sullca, Benjamin | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-24** | Consulta del directorio en el backend | Exponer la consulta del directorio consolidado de socios y parcelas de una cooperativa. | 3 h | Yarleque Ruiz, Cristina Marcela | To-do |
 | **US-29** | Delimitación de polígono mediante coordenadas GPS | **TSK-25** | Agregado FieldPlot | Modelar `FieldPlot` y `PlotStatus`, sus consultas, servicios y `POST`/`GET /api/v1/field-plots`. | 5 h | Sanca Condori, Miguel | Done |
 | **US-29** | Delimitación de polígono mediante coordenadas GPS | **TSK-26** | Linderos GPS | Definir `GeoCoordinate` y `PlotBoundary`, calcular el área y exponer `PUT /api/v1/field-plots/{fieldPlotId}/boundary`. | 5 h | Sanca Condori, Miguel | Done |
 | **US-29** | Delimitación de polígono mediante coordenadas GPS | **TSK-27** | Línea base de suelo | Registrar textura y línea base de suelo de la parcela mediante `PUT /api/v1/field-plots/{fieldPlotId}/soil-baseline`. | 3 h | Sanca Condori, Miguel | Done |

@@ -713,13 +713,13 @@ A continuación, se presentan los wireframes principales de la aplicación web c
 ![wireframe-app-asesor](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-asesor.png)
 ![wireframe-app-certificate](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-certificate.png)
 
-**Agricultural Alerts:** Este módulo centraliza la vigilancia agroclimática y sanitaria de las parcelas del productor (US-13, US-31), estructurándose a través de una secuencia de tarjetas informativas que detallan el incidente detectado (tales como caídas críticas de vigor foliar, estrés hídrico o riesgos de helada); cada reporte integra un panel de medidas técnicas detalladas, la cronología temporal de tareas requeridas para mitigar la anomalía y un indicador de plan de acción finalizado con confirmación de cumplimiento en campo, permitiendo auditar y cerrar el ciclo de contingencia del cultivo de manera ordenada y oportuna.
+**Agricultural Alerts:** La vista reúne el pronóstico meteorológico, las alertas de helada y estrés hídrico generadas durante su importación (US-46) y los boletines publicados para la región de la parcela (US-53). Las alertas HIGH o CRITICAL se envían por correo mediante Brevo cuando el servicio está habilitado (US-47). Los avisos por caída del NDVI y el cierre de planes de acción del diseño inicial quedan pendientes.
 ![wireframe-app-alert](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert.png)
 ![wireframe-app-statistics](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-statistics.png)
 ![wireframe-app-alert-report](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert-report.png)
 ![wireframe-app-alert-modal](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert-modal.png)
 
-- **Settings and Help:** Esta vista técnica expone los parámetros operativos y de soporte del productor a través de un contenedor modal organizado en pestañas contextuales (*Tabs*), permitiendo la actualización de datos agronómicos del predio (nombre de la parcela, tipo de cultivo y área declarada), la gestión de información de contacto (teléfono y credenciales de acceso) y el acceso a manuales interactivos de usuario con línea directa de asistencia técnica; asimismo, el módulo integra la funcionalidad de **Offline Mode**, respaldada por la historia técnica TS-05, la cual permite al agricultor alternar conscientemente hacia un modo de trabajo en almacenamiento local para registrar labores e insumos en sectores profundos de la chacra donde la señal celular desaparece por completo, garantizando que los datos queden retenidos en la memoria del navegador y se sincronicen de manera diferida y automática una vez recuperada la cobertura de red.
+- **Settings and Help:** La configuración reúne los datos de la cuenta y los accesos a las funciones del productor. El soporte offline de TS-05 se aplica a los gastos de campaña registrados con la aplicación ya cargada: se guardan en `localStorage` y se envían individualmente cuando vuelve la conexión o el usuario solicita sincronizar. No se requiere activar manualmente un modo offline.
 ![wireframe-app-config-account](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-config-account.png)
 ![wireframe-app-offline](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-offline.png)
 
@@ -743,7 +743,7 @@ Consolidado contable que clasifica los egresos en insumos, mano de obra y transp
 ![Wireframe W-03: Finanzas de Campaña](assets/img/chapter-4/applications-design/wireframe/mobile/wireframe-finanzas-campana.png)
 
 ##### W-04: Centro de Alertas Agroclimáticas y Sanitarias
-Bandeja cronológica y categorizada que despacha advertencias tempranas ante caídas súbitas en el verdor foliar, estrés por sequía o pronósticos meteorológicos adversos (heladas).
+Bandeja regional que presenta las alertas de helada y estrés hídrico generadas a partir del pronóstico meteorológico importado, junto con su severidad y recomendaciones.
 
 ![Wireframe W-04: Alertas Agrícolas](assets/img/chapter-4/applications-design/wireframe/mobile/wireframe-alertas-agricolas.png)
 
@@ -773,7 +773,7 @@ Flujo de acceso e identificación institucional que permite a agricultores y ase
 
 * **Dimensionamiento de Áreas Táctiles (*Touch Targets*):** Conforme a las recomendaciones internacionales de accesibilidad móvil (WCAG / a11y), los botones de confirmación, campos de formulario y controles de navegación cuentan con dimensiones mínimas de 48 × 48 dp/px, evitando pulsaciones accidentales por parte de agricultores que operan el dispositivo con guantes o dedos fatigados por faenas de campo.
 * **Reducción de la Sobrecarga Cognitiva:** Se eliminaron las tablas extensas de escritorio, reemplazándolas por listas condensadas y estados cualitativos claros ("Óptimo", "Bajo Control", "Alerta") que acompañan a las cifras científicas (como el valor numérico de NDVI), facilitando la interpretación técnica a productores de baja escolaridad.
-* **Soporte de Arquitectura *Offline-First*:** Las pantallas de cabecera incorporan un indicador persistente de conectividad (*Connected / Offline Mode*). Esto brinda retroalimentación clara de que las anotaciones de jornales e insumos en la chacra se almacenan de forma local en la memoria del dispositivo y se transmitirán sin pérdida al recobrar cobertura celular.
+* **Soporte de Arquitectura *Offline-First*:** Las pantallas de cabecera incorporan un indicador persistente de conectividad (*Connected / Offline Mode*). Esto brinda retroalimentación clara de que las anotaciones de jornales e insumos en la chacra se almacenan de forma local en la memoria del dispositivo y se enviarán al recobrar la conexión; los gastos que fallen permanecerán pendientes en la cola local.
 * **Simplificación en la Entrada de Datos:** Los formularios de campo priorizan campos numéricos automáticos, menús desplegables preestablecidos y captura fotográfica de recibos, disminuyendo al mínimo la necesidad de redactar textos extensos sobre el teclado virtual.
 
 #### Alineación con la Arquitectura de Información
@@ -837,17 +837,17 @@ El flujo inicia en la sección Padrón de Socios, donde se muestra una tabla con
 
 El flujo inicia en la sección Costos, donde se muestra una tabla con los datos registrados. Al seleccionar la opción “Auditar usuario”, se accede a una vista que presenta el listado completo de los últimos asientos contables reportados. Posteriormente, al presionar el botón “Ver” en la columna “Comprobante” del registro correspondiente, se despliega una ventana modal que permite revisar y configurar la información necesaria para gestionar correctamente el balance financiero.
 
-**Wireflow 4: Monitoreo de salud foliar y despacho de alerta agroclimática en SMS**
+**Wireflow 4: Monitoreo de parcelas y notificación de alertas agroclimáticas por correo**
 * User Persona: Cristian Santana (Segmento 2: Gerente de Operaciones de Cooperativa Agraria).
-* User Goal 4: Supervisar la salud vegetativa de los predios afiliados mediante mapas satelitales y despachar avisos preventivos por SMS a los socios para mitigar pérdidas por sequías o plagas.
+* User Goal 4: Consultar las parcelas y sus índices satelitales y recibir por correo las alertas regionales de helada o estrés hídrico generadas al importar el pronóstico meteorológico.
 
 ![Wireflow2 User Goal 4](assets/img/chapter-4/wireflows/wireflow2-ug4.png)
 
-El flujo inicia en la sección Salud de Parcelas, donde se muestra un mapa con las parcelas y sus respectivos estados. Al seleccionar una parcela marcada en rojo, se despliega su información, incluyendo los datos del socio y el estado actual de su terreno. Posteriormente, al presionar el botón “Despachar Alerta SMS a Socio”, se abre una ventana donde se muestra el mensaje que será enviado al socio. Finalmente, al seleccionar “Enviar Alerta SMS Ahora”, se envía la notificación y se muestra un mensaje de confirmación, indicando que la alerta fue enviada correctamente.
+La imagen conserva el wireflow original, que proponía envío manual por SMS. En el alcance ajustado del Sprint 4, el usuario consulta las parcelas y las alertas de su región. Al importar el pronóstico, el backend evalúa las condiciones de helada y estrés hídrico y guarda las alertas correspondientes; las de severidad HIGH o CRITICAL se notifican por correo mediante Brevo a productores con parcelas en esa región, si el envío está habilitado. Los controles de envío manual por SMS del diseño original quedan fuera de esta versión.
 
-**Wireflow 1: Emisión y transmisión de boletín fitosanitario regional**
+**Wireflow 1: Publicación y consulta de boletín fitosanitario regional**
 * User Persona: Juan Antonio Morales (Segmento 3: Asesor Agrónomo y Técnico de Campo).
-* User Goal 1: Redactar y despachar masivamente un boletín fitosanitario de alerta regional a todos los productores de un valle o cuenca para prevenir la propagación de plagas epidémicas.
+* User Goal 1: Publicar un boletín fitosanitario para una región y permitir que sus recomendaciones se consulten dentro de la aplicación.
 
 ![Wireflow3 User Goal 1](assets/img/chapter-4/wireflows/wireflow3-ug1.png)
 
@@ -855,11 +855,11 @@ El flujo inicia en el panel principal del tercer segmento, donde el usuario sele
 
 **Wireflow 2: Agendamiento y confirmación de visitas de inspección en campo**
 * User Persona: Juan Antonio Morales (Segmento 3: Asesor Agrónomo y Técnico de Campo).
-* User Goal 2: Programar salidas de inspección técnica presencial en un calendario interactivo para estructurar las rutas de viaje entre fundos rurales y notificar automáticamente al agricultor la fecha y hora de la visita.
+* User Goal 2: Programar salidas de inspección técnica presencial en un calendario interactivo para estructurar las rutas de viaje entre fundos rurales y consultar la fecha y hora registradas de cada visita.
 
 ![Wireflow3 User Goal 2](assets/img/chapter-4/wireflows/wireflow3-ug2.png)
 
-El flujo inicia en la sección **Agendamiento de Visitas de Campo**, donde el asesor puede visualizar sus visitas programadas y seleccionar la opción para agregar una nueva. Al hacerlo, se abre un formulario donde deberá completar los datos del productor, la parcela, el motivo de la visita, la fecha, el horario y la ubicación. Finalmente, al confirmar el registro, se envía una notificación por SMS al agricultor y la nueva visita aparece en la lista de visitas programadas.
+El flujo inicia en la sección **Agendamiento de Visitas de Campo**, donde el asesor puede visualizar sus visitas programadas y seleccionar la opción para agregar una nueva. Al hacerlo, se abre un formulario donde deberá completar los datos del productor, la parcela, el motivo de la visita, la fecha, el horario y la ubicación. Finalmente, al confirmar el registro, la nueva visita aparece en la lista de visitas programadas. El envío de SMS del diseño original no forma parte de la versión final.
 
 ### 4.4.3. Web Applications Mock-ups
 
@@ -1159,7 +1159,7 @@ Para cada User Goal se modela la ruta de éxito principal (*happy path*) junto c
   6. El agricultor presiona **"Volver a Alertas Agrícolas"**, regresando al panel donde el aviso pasa a estado de evento mitigado.
 * **Unhappy Paths (Rutas alternativas y de excepción):**
   * *Intento de finalización prematura:* Si el agricultor pulsa "Finalizar Plan de Acción" sin haber marcado o registrado el cumplimiento de las labores de campo (como el riego de emergencia o la colocación de coberturas), el sistema despliega un mensaje modal de confirmación advirtiendo que aún existen labores críticas sin verificar antes de archivar la alerta.
-  * *Pérdida de enlace al sincronizar:* Si el cierre de la alerta se efectúa en condiciones de baja señal móvil, la acción se registra en la memoria local (*IndexedDB*) y se programa para su envío diferido cuando el dispositivo restablezca la conectividad.
+  * *Pérdida de conectividad:* El cierre offline de alertas mostrado en el diseño inicial no forma parte de TS-05. La cola local de la versión final se limita a los gastos de campaña; las operaciones de alertas requieren conexión.
 
 #### User Flow 06 (UG-06): Registro Contable de Costos Operativos de Campo
 
@@ -1184,7 +1184,7 @@ Para cada User Goal se modela la ruta de éxito principal (*happy path*) junto c
   5. Al hacer clic en **"Regresar a registrar gastos"** o volver al panel principal, el nuevo registro se incorpora a la tabla del *Historial de desembolsos registrados*, actualizando automáticamente el Total Gastado y recalculando el **Precio Mínimo de Venta** por saco para no incurrir en pérdidas comerciales.
 * **Unhappy Paths (Rutas alternativas y de excepción):**
   * *Datos contables incompletos o no válidos:* Si el usuario omite seleccionar el tipo de costo, deja el monto vacío o ingresa una cifra numérica menor o igual a cero (`S/ 0.00`), la interfaz muestra alertas visuales de validación en rojo debajo de los campos afectados y deshabilita el envío hasta subsanar la entrada.
-  * *Pérdida de conectividad en parcela (Offline-First):* Si el desembolso se anota directamente en campo sin cobertura 4G/WiFi, el *Service Worker* captura la transacción y persiste el registro en *IndexedDB*. La aplicación muestra un banner informativo indicando que el gasto se guardó en el dispositivo y se sincronizará con la base de datos central al detectar conexión, visualizándose temporalmente en el historial con un icono ámbar de sincronización pendiente.
+  * *Pérdida de conectividad en parcela:* Con la aplicación ya cargada, los gastos registrados sin conexión se guardan en una cola en `localStorage`, cada uno con su `clientSyncId`. Al recuperar la conexión o solicitar la sincronización, se envían individualmente a la API. Los gastos confirmados salen de la cola y los que fallan permanecen pendientes; el backend evita duplicados con el mismo identificador dentro del libro financiero.
 
 #### User Flow 07 (UG-07): Envío de Reporte de Plaga al Asesor
 
@@ -1530,7 +1530,7 @@ El diagrama sitúa en el centro a **SumaqAgro Platform**, plataforma web de agri
 
 ##### 2. Sistemas Externos e Integraciones
 
-* **AgroMonitoring API:** Servicio satelital y meteorológico que guarda el polígono de cada parcela y devuelve, mediante JSON sobre HTTPS, las imágenes con los índices NDVI y NDWI y el pronóstico del clima de 5 días. Con esta información el sistema detecta anomalías del cultivo y emite alertas de helada y de estrés hídrico sin sensores en campo.
+* **AgroMonitoring API:** Servicio satelital y meteorológico que guarda el polígono de cada parcela y devuelve, mediante JSON sobre HTTPS, las imágenes con los índices NDVI y NDWI y el pronóstico del clima de 5 días. Al importar el pronóstico, el sistema evalúa las temperaturas y la lluvia para emitir alertas regionales de helada y estrés hídrico. Las reglas por caída del NDVI quedan pendientes.
 * **Mercado Pago:** Plataforma de pagos que cobra los planes de suscripción mediante *Checkout Pro*. El sistema crea la preferencia de pago, el usuario paga en Mercado Pago y este confirma cada pago mediante un *webhook*. Antes de activar el plan, el sistema vuelve a consultar el pago en Mercado Pago y verifica el titular, el monto y la moneda.
 * **Brevo:** Servicio de correo transaccional que el sistema usa, mediante su API HTTPS, para enviar el enlace de recuperación de contraseña, la invitación que recibe un agrónomo cuando una cooperativa lo agrega a su equipo técnico y las alertas agroclimáticas graves.
 
@@ -1868,7 +1868,7 @@ Este contexto maneja las parcelas y sus polígonos, las campañas agrícolas, el
 
 ![Diagrama de Clases - Field Management - Web Application - Presentation Layer (2 de 2)](assets/img/chapter-4/class-diagrams/04-field-management/web-06-presentation-2.png)
 * **`domain.model`:** entidades `FieldPlot`, `CropCampaign`, `CampaignLedger`, `ExpenseEntry`, `GeoCoordinate` y `SoilBaseline`; modelos de lectura `PlotSummary` y `CampaignSummary`; y los tipos `CropType`, `CampaignStatus`, `PlotStatus`, `ExpenseCategory`, `SoilTexture` y `YieldUnit`. Hay un command por acción, por ejemplo `RegisterFieldPlotCommand`, `DelineatePlotBoundaryCommand`, `StartCropCampaignCommand`, `CloseCropCampaignCommand`, `RecordInputExpenseCommand`, `SetExpectedYieldCommand` y `ExportCampaignCostReportCommand`.
-* **`infrastructure`:** `FarmingApi` agrupa `FieldPlotsApiEndpoint`, `CropCampaignsApiEndpoint` y `CampaignLedgersApiEndpoint`, con sus assemblers. `OfflineSync` guarda en el dispositivo los gastos registrados sin conexión (`PendingOperation`) y `PendingExpenseAssembler` los convierte en commands al sincronizar. `CostReportPdf` genera el reporte de costos en PDF.
+* **`infrastructure`:** `FarmingApi` agrupa `FieldPlotsApiEndpoint`, `CropCampaignsApiEndpoint` y `CampaignLedgersApiEndpoint`, con sus assemblers. `OfflineSync` guarda en `localStorage` los gastos registrados sin conexión (`PendingOperation`) y `PendingExpenseAssembler` los convierte en commands al sincronizar. Los envíos son individuales y conservan el `clientSyncId` para evitar registros duplicados. `CostReportPdf` genera el reporte de costos en PDF.
 * **`application`:** `FarmingStore` guarda las parcelas, las campañas y los libros de costos, controla la cuota de parcelas del plan y ofrece `registerPlot`, `delineateBoundary`, `recordSoilBaseline`, `startCampaign`, `closeCampaign`, `recordExpense`, `setExpectedYield`, `exportCostReport` y `syncPendingExpenses`.
 * **`presentation`:** vistas `MyPlotDashboard`, `RegisteredPlots`, `PlotRegistration`, `PlotBoundary`, `PlotDetail`, `SoilAnalysis`, `CampaignStart`, `CampaignHistory`, `CampaignFinances`, `FieldExpense` y `CostReports`, y componentes como `PlotBoundaryMap` y `PlotPolygonViewer` (Leaflet), `NdviChartCard` y `CostDistributionCard` (Chart.js), `BreakevenPanel`, `PlotQuotaSummary` y `OfflineSyncBanner`.
 
