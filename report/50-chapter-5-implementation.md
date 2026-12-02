@@ -1859,8 +1859,13 @@ El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done**
 
 Durante el **Sprint 4** se avanzó en la integración de la Web Application con los servicios del backend para gestionar suscripciones, socios y asesores, gastos de campaña y seguimiento agronómico. En el recorrido del agricultor se muestran los egresos registrados y el cálculo del punto de equilibrio; en el del directivo, la vinculación de socios y agrónomos y la preparación de lotes; y en el del asesor, la consulta de parcelas asignadas, reportes e inspecciones. La Landing Page incorporó la demostración del producto y la actualización de los integrantes del equipo.
 
-**Video de navegación del Sprint 4 (pendiente de incorporación)**: 
+**Video de navegación del Sprint 4**
 
+El video presenta los recorridos de la Web Application para agricultores, directivos de cooperativas y asesores agronómicos.
+
+![Video de navegación de SumaqAgro — Sprint 4](assets/img/chapter-5/sprint-4/img-navigation-sprint-4.png)
+
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ##### Landing Page
 
