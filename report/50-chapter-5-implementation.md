@@ -2009,6 +2009,68 @@ El panel de El Mirador reúne el NDVI registrado, la inversión de S/ 9,300.00 y
 
 ##### 2. Cooperative director
 
+Las capturas muestran la gestión de la cooperativa desde la cuenta del directivo: registro institucional, incorporación de socios y agrónomos, consulta de parcelas, coordinación de inspecciones, suscripción y preparación de lotes de cosecha.
+
+###### 2.1. Registro de la cooperativa
+
+El directivo completa el nombre legal, el RUC y la región de la organización. La captura presenta los datos de Corp Lima y el botón para registrar la cooperativa desde su cuenta.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-1.png)
+
+###### 2.2. Registro de un socio mediante su correo
+
+El directivo busca una cuenta de productor por correo y la aplicación recupera sus datos para incorporarla al padrón. En el formulario se confirma que la cuenta fue encontrada y se muestra el sector que acompañará el registro del socio.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-2.png)
+
+###### 2.3. Expediente del socio y sus parcelas
+
+El expediente muestra al socio activo, su DNI, sector y la Parcela El Mirador vinculada a su cuenta. En este punto la parcela todavía no tiene asesor; el control de asignación permanece deshabilitado y se indica que debe incorporarse un agrónomo desde la configuración del equipo técnico.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-3.png)
+
+###### 2.4. Preparación de una inspección de campo
+
+La pantalla permite seleccionar un reporte de plagas relacionado con El Mirador e ingresar la fecha y hora de visita. La captura muestra el formulario preparado para programar la inspección y el listado todavía sin inspecciones.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-4.png)
+
+###### 2.5. Incorporación de un agrónomo al equipo técnico
+
+La configuración muestra a Alexandro Caceres dentro del equipo técnico y confirma que se incorporó por contar con una cuenta existente. También se presenta el formulario de invitación por correo y la explicación del registro para agrónomos nuevos.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-5.png)
+
+###### 2.6. Suscripción de la cooperativa
+
+La cuenta presenta Cooperativa Pro activa, con tarifa mensual de S/ 189.00 y cuota de 50 parcelas. El historial muestra un pago completado con referencia de demostración y acceso al comprobante, junto con las opciones de cambiar el plan y cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-6.png)
+
+###### 2.7. Formulario de registro de un lote de cosecha
+
+El directivo prepara el lote 114, seleccionando al socio productor, la Parcela El Mirador, el cultivo de papa andina y la fecha de cosecha. La pantalla ofrece la opción de guardar el lote para iniciar su seguimiento de calidad; el listado aún aparece sin lotes.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-7.png)
+
+###### 2.8. Selección del agrónomo para una parcela
+
+Tras incorporar al asesor al equipo técnico, el expediente permite seleccionar a Alexandro Caceres para la Parcela El Mirador. El botón de asignación está habilitado, mientras la tarjeta todavía indica que la parcela no tiene asesor asignado.
+
+![img-8.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-8.png)
+
+###### 2.9. Confirmación de la inspección programada
+
+La aplicación confirma que la inspección se programó correctamente y presenta el registro asociado a la Parcela El Mirador. La tarjeta muestra el estado «Programada», la fecha y hora de visita y el agrónomo Alexandro Caceres como responsable.
+
+![img-9.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-9.png)
+
+###### 2.10. Panel principal de la cooperativa
+
+El panel de Corp Lima resume un socio activo y un agrónomo con parcelas asignadas. Desde las tarjetas se puede acceder al padrón y a la configuración, mientras el menú reúne las consultas de cultivo, certificados, alertas y reportes de plagas.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-main-screen.png)
+
 ##### 3. Agronomic advisor
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
