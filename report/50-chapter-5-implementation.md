@@ -1857,6 +1857,88 @@ El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done**
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
+
+##### Landing Page
+
+En este sprint se incorporó el video **About-the-Product** en la sección de demostración y se actualizó la presentación del equipo con **Alexis Torres** y **Gustavo Olivares**. La Landing Page reúne la propuesta de valor, las soluciones, los planes y la información de Dymbia. También incluye el espacio **About-the-Team**, que en la captura presentada muestra el aviso de próxima disponibilidad.
+
+###### 1. Inicio y propuesta de valor
+
+La portada presenta SumaqAgro como una herramienta para monitorear cultivos de papa y café, conocer sus costos y documentar la calidad de la cosecha. Incluye accesos a los planes, la demostración del producto y el inicio de sesión, junto con el selector de idioma.
+
+![img-1.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-1.png)
+
+###### 2. Presentación de la plataforma y del problema
+
+Se muestra una vista de referencia del panel agrícola y se explican los problemas que aborda el producto: detección tardía de riesgos, gastos dispersos y falta de registros de calidad. Las cifras del sector se presentan acompañadas de sus fuentes.
+
+![img-2.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-2.png)
+
+###### 3. Soluciones para cada segmento
+
+La sección organiza la oferta en cuatro herramientas: monitoreo de vigor y humedad, contabilidad de costos, certificación de cosechas y atención agronómica. Los controles superiores permiten seleccionar el contenido para agricultores, cooperativas o asesores.
+
+![img-3.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-3.png)
+
+###### 4. Explicación del uso de SumaqAgro
+
+El recorrido se resume en tres pasos: registrar la parcela, consultar la información satelital y utilizar los costos y certificados para tomar decisiones. Una imagen de la vista de salud del cultivo acompaña la explicación y permite reconocer la interfaz de la aplicación.
+
+![img-4.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-4.png)
+
+###### 5. Video About-the-Product
+
+Se incorporó el video **About-the-Product** para presentar el funcionamiento de SumaqAgro, desde el registro de una parcela hasta la emisión de un certificado. La sección muestra la miniatura y el botón que permite iniciar la reproducción dentro de la Landing Page, como parte de la **US-05**.
+
+![img-5.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-5.png)
+
+###### 6. Presentación de los segmentos objetivo
+
+La sección «¿A quién ayudamos?» distingue a agricultores independientes, cooperativas y asociaciones, y asesores técnicos. La captura muestra el contenido de cooperativas, centrado en compartir información de productores y cosechas, junto con los controles de selección y pausa de la presentación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-6.png)
+
+###### 7. Planes y modalidades de suscripción
+
+Se presentan los planes Semilla, Cooperativa Pro y Asesor Técnico con sus precios, límites y herramientas incluidas. El visitante puede comparar las opciones mensuales y anuales y dispone de un botón de elección para continuar con la contratación en la aplicación.
+
+![img-7.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-7.png)
+
+###### 8. Metas de impacto y testimonios
+
+La página reúne las metas de reducción de pérdidas, ahorro de tiempo y ampliación de la supervisión agrícola, junto con las tarjetas de testimonios. Esta sección comunica los beneficios esperados del producto; las cifras se presentan como metas y no como resultados medidos durante el sprint.
+
+![img-8.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-8.png)
+
+###### 9. Presentación de Dymbia y actualización del equipo
+
+Se presenta la misión y visión de Dymbia y se actualizaron las tarjetas del equipo para incluir a **Alexis Torres** y **Gustavo Olivares**, junto con **Yamil Tejada**, **Miguel Sanca** y **Cristina Yarleque**. Las tarjetas muestran la fotografía, el nombre, el rol y el acceso a GitHub de cada integrante.
+
+![img-9.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-9.png)
+
+###### 10. Espacio About-the-Team y preguntas frecuentes
+
+El bloque «Conoce a Dymbia» está destinado al video **About-the-Team**, sobre los integrantes y la construcción de SumaqAgro. En esta captura aparece el aviso «Video disponible pronto». Debajo se muestran las preguntas frecuentes sobre sensores, conectividad, cultivos, información satelital, planes y privacidad.
+
+![img-10.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-10.png)
+
+###### 11. Selección de perfil y enlaces de cierre
+
+El cierre permite elegir entre agricultor, cooperativa y asesor, y muestra el plan correspondiente; en la captura está seleccionado el Plan Semilla. El pie de página reúne accesos al producto, información del equipo, soporte, redes y políticas de términos de servicio, privacidad y cookies.
+
+![img-11.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-11.png)
+
+
+##### Web Application
+
+##### 1. Farmer
+
+##### 1.1 
+
+##### 2. Cooperative director
+
+##### 3. Agronomic advisor
+
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
