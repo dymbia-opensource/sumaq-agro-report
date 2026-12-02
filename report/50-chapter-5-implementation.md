@@ -1941,6 +1941,29 @@ Italo cuenta con cinco años de experiencia en extensión agrícola y asistencia
 
 Considera que el monitoreo satelital permite detectar zonas críticas, priorizar visitas y ahorrar tiempo y combustible. Valora los indicadores de vegetación, humedad y alertas agroclimáticas como herramientas de apoyo, sin reemplazar las inspecciones en campo. Recomienda mejorar el modo offline para guardar inspecciones y recetas, adjuntar fotografías y ampliar la capacidad de parcelas del plan para asesores técnicos.
 
+### Entrevista 6 – Productor agrícola (Segmento 1)
+
+| Campo | Información                     |
+|---|---------------------------------|
+| Nombre completo | Juan José Razuri                |
+| Edad | 35 años                         |
+| Distrito | -                               |
+| Ocupación | Productor agrícola              |
+| Fecha de entrevista | 25/11/2026                      |
+| Duración | 5:10                            |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| Minutaje | 34:50 - 40:00                   |
+
+#### Captura de la entrevista
+
+falta
+
+#### Resumen de Respuestas
+
+Juan José cuenta con aproximadamente 20 años de experiencia en la agricultura y actualmente se dedica principalmente al cultivo de papa y otros productos según la temporada. Registra manualmente sus gastos de producción en cuadernos, incluyendo semillas, fertilizantes, jornales y otros insumos, lo que en ocasiones dificulta llevar un control exacto de sus inversiones. Asimismo, señala que necesita recorrer físicamente sus parcelas para conocer el estado de sus cultivos e identificar posibles problemas.
+
+Considera que SumaqAgro sería una herramienta útil porque le permitiría monitorear sus cultivos mediante imágenes satelitales, controlar los costos reales de producción por parcela y recibir alertas anticipadas sobre amenazas climáticas o fitosanitarias. Durante la evaluación del prototipo, encontró que el registro de costos era sencillo y práctico; sin embargo, tuvo algunas dificultades para interpretar los indicadores del monitoreo satelital, por lo que recomendó incorporar explicaciones más claras. Finalmente, manifestó su disposición a utilizar la plataforma, siempre que sea fácil de manejar, proporcione información confiable y permita acceder desde un celular.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con representantes de los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se analizaron sus comentarios durante la revisión del prototipo, identificando dificultades de comprensión, navegación y organización de la información. Los hallazgos se clasificaron considerando principios de usabilidad, arquitectura de información e inclusive design, siguiendo la estructura establecida en el Anexo D.
