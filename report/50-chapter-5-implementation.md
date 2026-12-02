@@ -1933,7 +1933,79 @@ El cierre permite elegir entre agricultor, cooperativa y asesor, y muestra el pl
 
 ##### 1. Farmer
 
-##### 1.1 
+Las capturas presentan el recorrido del agricultor en la Web Application: registro de parcelas, consulta del cultivo, seguimiento de campañas y gastos, atención agronómica y gestión de su cuenta y suscripción.
+
+###### 1.1. Consulta de alertas agroclimáticas
+
+El agricultor selecciona la Parcela El Mirador y consulta la información de su región, Lurín. La pantalla muestra que no hay alertas, pronósticos ni boletines registrados y ofrece la opción de importar el pronóstico de cinco días.
+
+![img-1-agricultural-alerts.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-agricultural-alerts.png)
+
+###### 1.2. Bandeja de consultas al asesor
+
+La vista reúne los reportes de plagas y permite filtrarlos por parcela, severidad y estado, además de acceder a inspecciones y recetas técnicas. En la captura no hay casos registrados y se informa que la parcela todavía no tiene un asesor asignado.
+
+![img-1-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-consult-the-advisor.png)
+
+###### 1.3. Salud del cultivo y observación satelital
+
+Se muestra el polígono de la parcela sobre el mapa, con NDVI seleccionado y controles de capa y opacidad. El panel presenta NDVI 0.21, NDWI 0.06 y una captura de Landsat 8 de abril de 2022; el aviso de nubosidad de 99.9 % indica que estos valores deben interpretarse con cautela.
+
+![img-1-crop-health.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-crop-health.png)
+
+###### 1.4. Consulta de la campaña agrícola
+
+La campaña 2026-II de papa Canchán aparece en curso con tres gastos registrados y una inversión de S/ 9,300.00. Se muestran el rendimiento, el costo por hectárea y el precio de equilibrio, junto con las opciones de editar, exportar el reporte y cerrar la campaña.
+
+![img-1-my-campaigns.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-campaigns.png)
+
+###### 1.5. Gastos registrados por categoría
+
+El libro financiero presenta S/ 2,000.00 en insumos, S/ 7,200.00 en mano de obra y S/ 100.00 en transporte, que suman S/ 9,300.00. La tabla detalla cada movimiento y permite filtrar por categoría; a la derecha se encuentra el campo de rendimiento esperado para calcular el punto de equilibrio.
+
+![img-1-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-expenses-and-earnings.png)
+
+###### 1.6. Suscripción activa e historial de pagos
+
+La cuenta muestra el Plan Semilla activo, con facturación mensual de S/ 49.00 y una cuota de cuatro parcelas. Se visualizan las fechas del periodo, un pago con estado completado y el acceso a su recibo, además de las opciones de cambiar de plan y cancelar la renovación.
+
+![img-1-my-subscription.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-subscription.png)
+
+###### 1.7. Datos iniciales para registrar una parcela
+
+El primer paso del registro recoge el nombre de la parcela, cultivo, variedad, región, fecha estimada de siembra y área declarada. La captura muestra los datos de El Mirador con papa Canchán y el botón para continuar a la delimitación del terreno en el mapa.
+
+![img-1-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-register-plot.png)
+
+###### 1.8. Configuración de la cuenta y ayuda
+
+La cuenta del agricultor reúne sus datos personales y de contacto, con acceso a la edición del perfil y al flujo de recuperación de contraseña. También permite seleccionar el idioma de la aplicación y acceder a los manuales de ayuda.
+
+![img-1-settings-and-help.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-settings-and-help.png)
+
+###### 1.9. Formulario de reporte de plagas
+
+El agricultor prepara un reporte para la Parcela El Mirador, describe la presencia de plagas y selecciona severidad alta. El formulario presenta el botón de envío y el acceso a la bandeja de reportes para continuar el seguimiento del caso.
+
+![img-2-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-consult-the-advisor.png)
+
+###### 1.10. Reporte de costos y estimación de ganancia
+
+El reporte muestra un punto de equilibrio de S/ 93.00 por saco y un costo de S/ 6,038.96 por hectárea. Con un precio ofrecido de S/ 107.00 y un rendimiento de 100 sacos, la pantalla estima una ganancia de S/ 1,400.00 y ofrece la exportación del reporte.
+
+![img-2-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-my-expenses-and-earnings.png)
+
+###### 1.11. Cálculo del punto de equilibrio
+
+Tras registrar un rendimiento esperado de 100 sacos, la vista de gastos muestra un precio mínimo de S/ 93.00 por saco para recuperar la inversión de S/ 9,300.00. El resultado aparece junto al detalle de los tres egresos de la campaña.
+
+![img-2-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-register-plot.png)
+
+###### 1.12. Panel principal del agricultor
+
+El panel de El Mirador reúne el NDVI registrado, la inversión de S/ 9,300.00 y el punto de equilibrio de S/ 93.00 por saco. Incluye accesos al mapa, las campañas y los gastos, y un gráfico de distribución de costos; el espacio del historial NDVI muestra su estado sin datos de evolución.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-main-screen.png)
 
 ##### 2. Cooperative director
 
