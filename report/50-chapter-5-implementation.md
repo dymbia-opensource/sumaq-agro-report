@@ -1699,7 +1699,88 @@ En los servicios web se avanzó en los Bounded Contexts IAM, Farming, Crop, Prof
 
 #### 5.2.4.1. Sprint Planning 4
 
+El **Sprint 4** comprende el periodo del **16 de noviembre al 4 de diciembre de 2026**, según la planificación registrada en Jira. El equipo **Dymbia** concentra esta iteración en los flujos de suscripción, gestión de socios y asesores, costos de campaña, monitoreo y certificación de cosechas para la entrega **TB2**. Participan **Olivares Lao, Gustavo Alonso; Sanca Condori, Miguel; Tejada Pumacayo, Yamil Jared; Torres Huaman, Alexis Calin; y Yarleque Ruiz, Cristina Marcela**.
+
+| Sprint # | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| Date | 2026-11-16 |
+| Time | 01:00 PM (hora de inicio del sprint registrada en Jira, hora de Lima) |
+| Location | Jira Software / GitHub |
+| Prepared By | Tejada Pumacayo, Yamil Jared |
+| Attendees (to planning meeting) | Olivares Lao, Gustavo Alonso / Sanca Condori, Miguel / Tejada Pumacayo, Yamil Jared / Torres Huaman, Alexis Calin / Yarleque Ruiz, Cristina Marcela |
+| Sprint 3 Review Summary | Se desarrolló la primera base de los RESTful Web Services con autenticación, perfiles, cooperativas, parcelas, campañas y operaciones de Crop y Certification, junto con su documentación OpenAPI. La Web Application incorporó los flujos de acceso, suscripción y gestión de cooperativas, y se actualizó la Landing Page. Para la siguiente iteración se requiere consolidar la conexión de las vistas con los servicios persistentes y continuar las historias pendientes de los sprints anteriores. |
+| Sprint 3 Retrospective Summary | La revisión del trabajo anterior identificó diferencias entre los estados de las tareas, la integración de las ramas y las funcionalidades disponibles en la aplicación. Para el Sprint 4 se prioriza coordinar los contratos entre frontend y backend, mantener los mismos identificadores y criterios de aceptación en Jira y el informe, y revisar los recorridos completos antes de cerrar las historias. La distribución por aspectos mantiene la responsabilidad de cada funcionalidad desde sus reglas de dominio hasta su uso en la Web Application. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Our focus is on enabling subscribed farmers and cooperative managers to manage campaign costs and obtain verifiable harvest quality certificates. We believe it delivers clearer production cost information to farmers and documented evidence of harvest quality to cooperative managers, supporting negotiations outside the platform. This will be confirmed when a user can activate a subscription after an approved payment, a farmer can record campaign expenses, calculate the break-even price and download a financial report, and a cooperative manager can issue a PDF quality certificate whose QR code opens its public verification. |
+| Sprint 4 Velocity | 128 Story Points planificados |
+| Sum of Story Points | 128 Story Points |
+
+El alcance seleccionado en Jira comprende **27 historias: 23 User Stories y 4 Technical Stories**. Incluye la continuidad de **US-05, US-24, US-21, US-37, US-38 y US-42**, que quedaron pendientes de iteraciones anteriores y conservan sus identificadores. La siguiente tabla utiliza los títulos y estimaciones del Product Backlog del Capítulo III.
+
+| Aspecto | Story ID | Título | Story Points |
+| :--- | :---: | :--- | :---: |
+| IAM | **US-13** | Recuperación de contraseña olvidada | 3 |
+| IAM | **US-15** | Configuración de verificación de dos factores (2FA) | 5 |
+| Subscriptions | **US-23** | Selección de plan y ciclo de facturación | 3 |
+| Subscriptions | **US-24** | Procesamiento de pagos mediante Mercado Pago | 5 |
+| Subscriptions | **US-25** | Activación o renovación de membresía y límites del plan | 3 |
+| Subscriptions | **US-26** | Cancelación de renovación y consulta de vigencia | 2 |
+| Subscriptions | **US-27** | Historial de facturación y descarga de comprobantes | 3 |
+| Subscriptions | **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | 8 |
+| Profiles | **US-19** | Invitación y vinculación de asesores agrónomos por correo | 3 |
+| Profiles | **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | 5 |
+| Profiles | **US-21** | Consulta del padrón de socios y sus parcelas | 3 |
+| Farming | **US-31** | Registro de línea base de análisis de suelo | 3 |
+| Farming | **US-35** | Cierre y congelamiento de campaña agrícola | 3 |
+| Farming | **US-37** | Registro de egresos en insumos y fertilizantes | 3 |
+| Farming | **US-38** | Registro de egresos en jornales y mano de obra | 3 |
+| Farming | **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | 8 |
+| Farming | **US-41** | Exportación de reporte financiero de campaña | 3 |
+| Farming | **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | 8 |
+| Farming | **TS-05** | Persistencia en localStorage y sincronización individual de gastos | 8 |
+| Crop | **US-42** | Programación de consulta de telemetría satelital | 5 |
+| Crop | **US-46** | Generación de alertas por pronóstico meteorológico importado | 5 |
+| Crop | **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | 8 |
+| Crop | **US-53** | Publicación y consulta de boletines regionales en la aplicación | 5 |
+| Certification | **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | 8 |
+| Certification | **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | 5 |
+| Certification | **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | 8 |
+| Landing Page | **US-05** | Demostración del producto mediante video | 2 |
+| **Total** | | | **128** |
+
+El trabajo se organiza alrededor de los recorridos de los tres segmentos: el productor registra sus gastos y consulta el punto de equilibrio; el directivo gestiona socios y asesores y emite certificados; y el agrónomo consulta las parcelas a su cargo y publica recomendaciones regionales. Los pagos se integran mediante **Mercado Pago Checkout Pro**, los correos mediante **Brevo** y las observaciones y pronósticos mediante **AgroMonitoring**. La Web Application consume los contratos del backend para cada recorrido, mientras que la Landing Page presenta el producto y su video demostrativo.
+
+---
+
 #### 5.2.4.2. Aspect Leaders and Collaborators
+
+Para el **Sprint 4**, la matriz **Leadership-and-Collaboration Matrix (LACX)** distribuye el trabajo por Bounded Context y sus vistas en la Web Application. Cada líder coordina las reglas de negocio, los servicios, los endpoints y su integración con el frontend. Los colaboradores apoyan la revisión de contratos y los recorridos que requieren información de otros contextos.
+
+Los aspectos de esta iteración son los siguientes:
+
+* **Aspect 1 — IAM:** recuperación de contraseña y configuración de verificación de dos factores (US-13 y US-15). Lidera **Miguel Sanca**.
+* **Aspect 2 — Subscriptions & Mercado Pago:** selección del plan y ciclo, checkout, confirmación y conciliación del pago, activación o renovación, límites del plan, cancelación de renovación e historial de facturación (US-23, US-24, US-25, US-26, US-27 y TS-07). Lidera **Gustavo Olivares**.
+* **Aspect 3 — Farming & Shared Kernel:** análisis de suelo, cierre de campañas, registro de gastos, rendimiento, punto de equilibrio, reporte financiero y sincronización individual de gastos registrados en localStorage (US-31, US-35, US-37, US-38, US-40, US-41, TS-03 y TS-05). Lidera **Miguel Sanca**.
+* **Aspect 4 — Crop & AgroMonitoring:** consulta de telemetría satelital, alertas a partir del pronóstico importado, correos de alertas mediante Brevo y boletines regionales dentro de la aplicación (US-42, US-46, US-47 y US-53). Lidera **Yamil Tejada**.
+* **Aspect 5 — Profiles & Cooperatives:** invitación y vinculación de agrónomos por correo, asignación y reasignación a parcelas, y consulta del padrón de socios y sus parcelas (US-19, US-20 y US-21). Lidera **Cristina Yarleque**.
+* **Aspect 6 — Certification:** emisión y descarga de certificados PDF con hash SHA-256 y QR para su verificación pública (US-60, US-61 y TS-04). Lidera **Alexis Torres**.
+
+La demostración del producto en la Landing Page (US-05) es una responsabilidad compartida: cada líder aporta el recorrido de su aspecto para el video. La revisión de los flujos completos, la documentación de los endpoints y las evidencias de despliegue también se coordinan entre los responsables de backend y frontend.
+
+##### Leadership-and-Collaboration Matrix (LACX) — Sprint 4
+
+| Team Member (Last Name, First Name) | GitHub Username | Aspect 1: IAM | Aspect 2: Subscriptions & Mercado Pago | Aspect 3: Farming & Shared Kernel | Aspect 4: Crop & AgroMonitoring | Aspect 5: Profiles & Cooperatives | Aspect 6: Certification |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Olivares Lao, Gustavo Alonso** | [GeGuMaGu25](https://github.com/GeGuMaGu25) | **C** | **L** | **C** | **C** | **C** | **C** |
+| **Sanca Condori, Miguel** | [MiguelSanca](https://github.com/MiguelSanca) | **L** | **C** | **L** | **C** | **C** | **C** |
+| **Tejada Pumacayo, Yamil Jared** | [YamilTejada](https://github.com/YamilTejada) | **C** | **C** | **C** | **L** | **C** | **C** |
+| **Torres Huaman, Alexis Calin** | [ALEXIS-TORRES-1301](https://github.com/ALEXIS-TORRES-1301) | **C** | **C** | **C** | **C** | **C** | **L** |
+| **Yarleque Ruiz, Cristina Marcela** | [Cris06luna](https://github.com/Cris06luna) | **C** | **C** | **C** | **C** | **L** | **C** |
+
+*Leyenda: **L** = Leader (Líder del Aspecto Técnico); **C** = Collaborator (Colaborador en el Desarrollo).*
+
+---
 
 #### 5.2.4.3. Sprint Backlog 4
 
