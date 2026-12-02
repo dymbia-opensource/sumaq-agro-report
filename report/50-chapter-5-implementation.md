@@ -1553,8 +1553,7 @@ Suscripción al plan Semilla e historial de pagos.
 
 El recorrido parte de la Landing Page, muestra el catálogo de planes y continúa en la aplicación con el ingreso y la selección de rol. Para el tramo autenticado, la grabación debe mostrar un flujo completo con una cuenta de demostración, por ejemplo, el registro y la consulta posterior de una parcela o de un socio de cooperativa.
 
-- **Ruta del video** `videos/sprint-3/upc-pre-202620-1asi0729-7742-dymbia-productnavigation-sprint-3.mp4`
-- **URL de Microsoft Stream** pendiente de agregar después de publicar el video.
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ---
 
