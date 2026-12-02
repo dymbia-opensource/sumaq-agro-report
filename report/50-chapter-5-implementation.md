@@ -1857,6 +1857,10 @@ El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done**
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
+Durante el **Sprint 4** se avanzó en la integración de la Web Application con los servicios del backend para gestionar suscripciones, socios y asesores, gastos de campaña y seguimiento agronómico. En el recorrido del agricultor se muestran los egresos registrados y el cálculo del punto de equilibrio; en el del directivo, la vinculación de socios y agrónomos y la preparación de lotes; y en el del asesor, la consulta de parcelas asignadas, reportes e inspecciones. La Landing Page incorporó la demostración del producto y la actualización de los integrantes del equipo.
+
+**Video de navegación del Sprint 4 (pendiente de incorporación)**: 
+
 
 ##### Landing Page
 
@@ -2072,6 +2076,50 @@ El panel de Corp Lima resume un socio activo y un agrónomo con parcelas asignad
 ![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-main-screen.png)
 
 ##### 3. Agronomic advisor
+
+Las capturas del asesor agronómico presentan la atención de los reportes de plagas, las parcelas asignadas, la consulta satelital y regional, y el seguimiento de las inspecciones. También muestran la administración del perfil y la suscripción del asesor.
+
+###### 3.1. Revisión de reportes de plagas
+
+El asesor consulta el reporte de la Parcela El Mirador enviado por el productor Yamil Tejada. La tarjeta muestra el estado pendiente, severidad alta y la descripción del problema, con accesos al seguimiento del caso y a la programación de una inspección.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-1.png)
+
+###### 3.2. Consulta satelital de la parcela asignada
+
+El asesor visualiza el polígono de El Mirador y puede alternar entre NDVI y NDWI y ajustar la opacidad de la capa. La captura presenta una observación de Landsat 8 de abril de 2022, con NDVI 0.21 y NDWI 0.06, acompañada del aviso de nubosidad elevada.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-2.png)
+
+###### 3.3. Alertas regionales y formulario de boletines
+
+La vista permite consultar la información agroclimática de Lurín y preparar un boletín con título y contenido. En la captura no hay alertas, pronósticos ni boletines registrados; el botón de publicación permanece deshabilitado mientras el formulario está vacío.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-3.png)
+
+###### 3.4. Parcelas asignadas al asesor
+
+El Mirador aparece vinculado activamente al agrónomo, con el nombre del productor y un caso pendiente de atención. Desde la tarjeta se puede abrir la consulta de casos o acceder al monitoreo del cultivo.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-4.png)
+
+###### 3.5. Perfil y datos de contacto del agrónomo
+
+La sección muestra la cuenta de Alexandro Caceres con el rol de asesor agronómico y sus datos personales y de contacto. Incluye accesos para editar la cuenta, solicitar el cambio de contraseña y seleccionar el idioma de la aplicación.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-5.png)
+
+###### 3.6. Suscripción del asesor técnico
+
+La cuenta presenta el Plan Asesor Técnico activo, con tarifa mensual de S/ 89.00 y las fechas del periodo contratado. El historial muestra un pago completado con referencia de demostración y acceso al recibo, además de las opciones de cambiar de plan o cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-6.png)
+
+###### 3.7. Seguimiento de la inspección y registro de hallazgos
+
+El asesor consulta la inspección programada para El Mirador, con su fecha de visita y responsable. La tarjeta incluye un campo para registrar los hallazgos, con un mínimo de diez caracteres, y el botón para completar la visita; en la captura la inspección todavía figura como programada.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-7.png)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
