@@ -3,19 +3,19 @@
 **Enlaces a la organización de github y sus repositorios**
 
 - **Organizacion de GitHub**
-[GitHub - SumaqAgro](https://github.com/dymbia-opensource)
+<https://github.com/dymbia-opensource>
 
 - **Repositorio del informe**
-[Informe - SumaqAgro](https://github.com/dymbia-opensource/sumaqAgro-report)
+<https://github.com/dymbia-opensource/sumaqAgro-report>
 
 - **Repositorio de la Landingpage**
-[Landing Page - SumaqAgro](https://github.com/dymbia-opensource/sumaqAgro-landing-page)
+<https://github.com/dymbia-opensource/sumaqAgro-landing-page>
 
 - **Repositorio de la Appweb**
-[Appweb - SumaqAgro](https://github.com/dymbia-opensource/sumaqAgro-appweb)
+<https://github.com/dymbia-opensource/sumaqAgro-appweb>
 
 - **Repositorio de los RESTful Web Services**
-[Backend - SumaqAgro](https://github.com/dymbia-opensource/sumaqAgro-backend)
+<https://github.com/dymbia-opensource/sumaqAgro-backend>
 
 **Actividades de elaboración del informe por entrega**
 
