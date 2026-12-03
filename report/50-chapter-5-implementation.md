@@ -2217,9 +2217,10 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
 
-Link de las entrevistas: https://tinyurl.com/sumaqagro
+Link de las entrevistas: https://tinyurl.com/svt4dhct
 
-Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQDdYvzFj0ESTKQL2tU1jv8GAVEMoWohiTJT4mc9ccfQmCo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fNBRMV
+Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQCz4eMNTPGrSKh3Ney3ffn4Aa681I6M-RU6GS_-rwUFCgw?e=fqgrEb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
 ### Entrevista 1 – Agricultor de papa (Segmento 1)
 
 | Campo | Información                     |
@@ -2230,7 +2231,7 @@ Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_
 | Ocupación | Agricultor de papa              |
 | Fecha de entrevista | 14/11/2026                      |
 | Duración | 09:07                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct) |
 | Minutaje | 00:00 – 09:07                   |
 
 #### Captura de la entrevista
@@ -2251,16 +2252,16 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 
 ### Entrevista 2 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Jeff                                              |
-| Edad | 30                                                |
-| Distrito | Ica (Santiago)                                    |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                   |
-| Duración | 05:15                                             |
-| URL del video (Microsoft Stream) |(https://tinyurl.com/sumaqagro)                                |
-| Minutaje | 09:07 - 14:22                                     |
+| Campo                            | Información                                       |
+|----------------------------------|---------------------------------------------------|
+| Nombre completo                  | Jeff                                              |
+| Edad                             | 30                                                |
+| Distrito                         | Ica (Santiago)                                    |
+| Ocupación                        | Ingeniero agrónomo y asesor técnico independiente |
+| Fecha de entrevista              | 14/11/2026                                        |
+| Duración                         | 05:15                                             |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)                    |
+| Minutaje                         | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
 
@@ -2280,16 +2281,16 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 
 ### Entrevista 3 - Directivo de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                                        |
-|---|--------------------------------------------------------|
-| **Nombre Completo** | Diego                                                  |
-| **Edad** | 30 años                                                |
-| **Distrito** | Surco                                                  |
-| **Ocupación** | Coordinador de operaciones de una cooperativa agrícola |
+| **Dato**                | **Información**                                        |
+|-------------------------|--------------------------------------------------------|
+| **Nombre Completo**     | Diego                                                  |
+| **Edad**                | 30 años                                                |
+| **Distrito**            | Surco                                                  |
+| **Ocupación**           | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
-| **Duración** | 06:05                                                  |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                           |
-| **Timing** | 14:22 - 20:25                                          |
+| **Duración**            | 06:05                                                  |
+| **URL del video**       | (https://tinyurl.com/svt4dhct)                         |
+| **Timing**              | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
 
@@ -2309,16 +2310,16 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 
 ### Entrevista 4 - Directiva de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                            |
-|---|--------------------------------------------|
-| **Nombre Completo** | Camila                                     |
-| **Edad** | 32 años                                    |
-| **Distrito** | Chorrillos                                 |
-| **Ocupación** | Administradora de una cooperativa agrícola |
+| **Dato**                | **Información**                            |
+|-------------------------|--------------------------------------------|
+| **Nombre Completo**     | Camila                                     |
+| **Edad**                | 32 años                                    |
+| **Distrito**            | Chorrillos                                 |
+| **Ocupación**           | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
-| **Duración** | 04:55                                      |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                |
-| **Timing** | 20:25 - 25:20                              |
+| **Duración**            | 04:55                                      |
+| **URL del video**       | (https://tinyurl.com/svt4dhct)             |
+| **Timing**              | 20:25 - 25:20                              |
 
 **Screenshot del video:**
 
@@ -2338,66 +2339,96 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 
 ### Entrevista 5 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Italo Raúl Pancorro Borós                         |
-| Edad | 24 años                                           |
-| Distrito | Junín - Huancayo                                  |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                        |
-| Duración | 09:30                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
-| Minutaje | 25:20 – 34:50                                     |
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Valeria Sanches                 |
+| Edad                             | 31 años                         |
+| Distrito                         | Yanahuara                       |
+| Ocupación                        | Asesor técnico independiente    |
+| Fecha de entrevista              | 14/11/2026                      |
+| Duración                         | 06:20                           |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
+| Minutaje                         | 25:20 – 31:40                   |
 
 #### Captura de la entrevista
 
-![Italo](assets/img/chapter-5/validation-interviews/validación-5.png)
+![Valeria](assets/img/chapter-5/validation-interviews/validacion-5.png)
 
 #### Resumen de Respuestas
 
-Italo cuenta con cinco años de experiencia en extensión agrícola y asistencia técnica. Supervisa entre 18 y 22 agricultores y aproximadamente 35 a 45 parcelas al mes. Actualmente registra sus visitas en cuadernos, WhatsApp y Excel, por lo que considera fundamental centralizar la información en un historial digital.
+Valeria, de 31 años, es ingeniera agrónoma y asesora técnica en Arequipa, con aproximadamente 2 años de experiencia en asistencia técnica agrícola y seguimiento de cultivos. Durante la entrevista, explicó que actualmente atiende alrededor de 4 agricultores y supervisa aproximadamente 12 parcelas al mes. Para registrar las visitas técnicas, observaciones y recomendaciones utiliza principalmente archivos de Excel y WhatsApp. Sin embargo, esta forma de trabajo presenta dificultades al momento de organizar la información y recuperar registros anteriores, debido a que se encuentran distribuidos en diferentes archivos y conversaciones.
 
-Considera que el monitoreo satelital permite detectar zonas críticas, priorizar visitas y ahorrar tiempo y combustible. Valora los indicadores de vegetación, humedad y alertas agroclimáticas como herramientas de apoyo, sin reemplazar las inspecciones en campo. Recomienda mejorar el modo offline para guardar inspecciones y recetas, adjuntar fotografías y ampliar la capacidad de parcelas del plan para asesores técnicos.
+Asimismo, señaló que una de sus principales necesidades es mejorar la planificación de las visitas técnicas y el seguimiento de los cultivos. Frente a esta situación, considera que una plataforma como SumaqAgro sería beneficiosa, ya que permitiría consultar información satelital antes de visitar las parcelas, identificar aquellas que requieren mayor atención y organizar mejor sus recorridos. También destacó la importancia de contar con indicadores como el NDVI, información sobre humedad, fechas de observación y antecedentes del cultivo, complementando estos datos con las observaciones realizadas directamente en campo.
+
+Respecto a la evaluación del prototipo, Valeria consideró muy útil el módulo de monitoreo, ya que permite obtener una referencia del estado de los cultivos e identificar posibles zonas problemáticas. También valoró positivamente la distribución de la pantalla y la facilidad para localizar parcelas mediante el buscador y las opciones de parcelas asignadas. Asimismo, destacó la importancia de contar con registros digitales de inspecciones y recomendaciones técnicas relacionados con cada parcela, pues facilitarían la consulta de antecedentes y el seguimiento de los problemas identificados en visitas anteriores.
+
+Finalmente, manifestó su disposición para utilizar SumaqAgro en sus actividades profesionales, siempre que la información se encuentre actualizada, sea fácil de consultar y la plataforma funcione correctamente. Entre sus principales recomendaciones, propuso mejorar las explicaciones de los indicadores satelitales, mostrar claramente cuándo una parcela no dispone de información y facilitar la consulta de todas las parcelas asignadas al asesor. Además, sugirió incorporar un historial de visitas técnicas y permitir guardar inspecciones y recomendaciones sin conexión a internet para sincronizarlas posteriormente. Estas observaciones reflejan su interés en contar con una herramienta que facilite el seguimiento agrícola y optimice el trabajo de los asesores técnicos.
+
+---
+
+### Entrevista 6 – Productor agrícola (Segmento 1)
+
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Juan José Razuri                |
+| Edad                             | 38 años                         |
+| Distrito                         | Huanuco                         |
+| Ocupación                        | Productor agrícola              |
+| Fecha de entrevista              | 25/11/2026                      |
+| Duración                         | 6:59                            |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
+| Minutaje                         | 31:40 - 38:39                   |
+
+#### Captura de la entrevista
+
+![Juan](assets/img/chapter-5/validation-interviews/validacion-6.png)
+
+#### Resumen de Respuestas
+
+Juan José cuenta con aproximadamente 20 años de experiencia en la agricultura y actualmente se dedica principalmente al cultivo de papa y otros productos según la temporada. Registra manualmente sus gastos de producción en cuadernos, incluyendo semillas, fertilizantes, jornales y otros insumos, lo que en ocasiones dificulta llevar un control exacto de sus inversiones. Asimismo, señala que necesita recorrer físicamente sus parcelas para conocer el estado de sus cultivos e identificar posibles problemas.
+
+Considera que SumaqAgro sería una herramienta útil porque le permitiría monitorear sus cultivos mediante imágenes satelitales, controlar los costos reales de producción por parcela y recibir alertas anticipadas sobre amenazas climáticas o fitosanitarias. Durante la evaluación del prototipo, encontró que el registro de costos era sencillo y práctico; sin embargo, tuvo algunas dificultades para interpretar los indicadores del monitoreo satelital, por lo que recomendó incorporar explicaciones más claras. Finalmente, manifestó su disposición a utilizar la plataforma, siempre que sea fácil de manejar, proporcione información confiable y permita acceder desde un celular.
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con representantes de los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se analizaron sus comentarios durante la revisión del prototipo, identificando dificultades de comprensión, navegación y organización de la información. Los hallazgos se clasificaron considerando principios de usabilidad, arquitectura de información e inclusive design, siguiendo la estructura establecida en el Anexo D.
+La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se revisaron sus comentarios durante la interacción con el prototipo, considerando aspectos relacionados con la usabilidad, la arquitectura de información y el diseño inclusivo (Inclusive Design). El objetivo fue identificar dificultades que pudieran afectar la comprensión y utilización de la plataforma, así como reconocer los aspectos que tuvieron una valoración positiva.
 
 #### Información general
 
-| Campo | Información                                                                                                                       |
-|---|-----------------------------------------------------------------------------------------------------------------------------------|
-| **Carrera** | Ingeniería de Software                                                                                                            |
-| **Curso** | Desarrollo de Aplicaciones Open Source                                                                                            |
-| **Sección** | 7742                                                                                                                              |
-| **Profesores** | Ángel Augusto Velasquez Nuñez                                                                                                     |
-| **Auditor** | El equipo de Dymbia                                                                                                               |
-| **Clientes** | Mateo (agricultor), Jeff e Italo (asesores técnicos), Diego (coordinador de operaciones) y Camila (administradora de cooperativa) |
-| **Site o App a evaluar** | SumaqAgro – Web Application                                                                                                       |
+| Campo                    | Información                                                                                                               |
+|--------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| **Carrera**              | Ingeniería de Software                                                                                                    |
+| **Curso**                | Desarrollo de Aplicaciones Open Source                                                                                    |
+| **Sección**              | 7742                                                                                                                      |
+| **Profesores**           | Ángel Augusto Velasquez Nuñez                                                                                             |
+| **Auditor**              | El equipo Dymbia                                                                                                          |
+| **Clientes**             | Mateo y Juan José Razuri (agricultores); Diego y Camila (directivos de cooperativas); Jeff y Valeria (asesores técnicos). |
+
+#### SITE o APP A EVALUAR
+
+SumaqAgro – Web Application
 
 #### Tareas a evaluar
 
-El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideran las siguientes tareas:
+El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideraron las siguientes tareas:
 
-1. Consultar las parcelas registradas y visualizar su ubicación mediante el mapa.
-2. Revisar la información geográfica y los indicadores de monitoreo satelital NDVI y NDWI.
-3. Comprender el proceso de registro y delimitación de las parcelas.
-4. Consultar la información de reportes agrícolas, inspecciones y recomendaciones técnicas.
-5. Consultar la información de productores, parcelas y documentación relacionada con la gestión y certificación de la cooperativa.
-6. Revisar la información relacionada con el registro de gastos y el seguimiento de las campañas agrícolas.
+1.  Revisar el monitoreo satelital de una parcela e interpretar el estado del cultivo.
+2.  Localizar parcelas en el mapa y consultar su información geográfica.
+3.  Registrar costos de producción y consultar resultados por parcela.
+4.  Revisar alertas agrícolas.
+5.  Consultar la información de productores y sus parcelas en el módulo de gestión y certificación.
+6.  Valorar los certificados digitales para la documentación de auditorías.
+7.  Consultar la información centralizada de calidad y trazabilidad de lote.
+8.  Visualizar la evolución histórica de los indicadores satelitales de una parcela.
+9.  Valorar los registros e informes digitales para el seguimiento de visitas técnicas y recomendaciones.
 
-No están incluidas en esta versión de la evaluación las siguientes tareas:
+No está incluida en esta versión de la evaluación la siguiente tarea:
 
-1. Registrar gastos e inspecciones sin conexión a internet y sincronizarlos posteriormente.
-2. Adjuntar fotografías a los reportes de plagas e inspecciones de campo.
-3. Generar y exportar automáticamente reportes de producción y calidad a Excel.
-4. Configurar notificaciones sobre registros pendientes o fechas de certificación.
-5. Evaluar detalladamente la vigencia, actualización y recomendaciones de las alertas agroclimáticas, debido a que las entrevistas no proporcionan evidencia suficiente sobre la interacción con estas opciones.
-6. Evaluar los procesos de compra, venta y comercialización directa de productos agrícolas, ya que no forman parte del alcance actual de SumaqAgro.
+Consulta al asesor y envío de foto de plaga
 
 #### Escala de severidad
 
-Los problemas identificados serán puntuados tomando en cuenta la siguiente escala de severidad, establecida en el Anexo D:
+Los problemas identificados serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 | Nivel | Descripción |
 |---|---|
@@ -2408,87 +2439,92 @@ Los problemas identificados serán puntuados tomando en cuenta la siguiente esca
 
 #### Tabla resumen
 
-A partir de las observaciones obtenidas durante las entrevistas, se identificaron tres oportunidades de mejora relacionadas con la comprensión de la información geográfica, la orientación durante el registro de parcelas y la organización de estas para facilitar su consulta.
+A partir de las observaciones de los entrevistados durante la evaluación del prototipo, se identificaron dos problemas relacionados principalmente con la comprensión de la información y la orientación durante el uso de la plataforma.
 
-| # | Problema | Escala de severidad | Heurística/Principio violado |
-|---|---|:---:|---|
-| 1 | Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación. | 2 | Inclusive Design: Proporciona experiencias comparables. |
-| 2 | No queda suficientemente claro que el productor es quien debe delimitar su parcela. | 2 | Usability: Ayuda y documentación. |
-| 3 | La vista de parcelas podría facilitar su consulta mediante una organización general por zonas. | 2 | Information Architecture: Is it findable? |
+| #  | Problema                                                                                                                             | Escala de severidad | Heurística/Principio violado                             |
+|----|--------------------------------------------------------------------------------------------------------------------------------------|:-------------------:|----------------------------------------------------------|
+| 1  | Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer. |          3          | Usability: Coincidencia entre el sistema y el mundo real |
+| 2  | Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado                                      |          2          | Usability: Visibilidad del estado del sistema            |
+| 3  | El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor                      |          3          | Usability: Reconocer antes que recordar                  |
+| 4  | La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel                                             |          2          | Usability: Flexibilidad y eficiencia de uso              |
 
 #### Descripción de problemas
 
-**PROBLEMA 1: Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación**
+**PROBLEMA 1: Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer**
 
-**Severidad:** 2
+Severidad: 3
 
-**Heurística violada:** Inclusive Design – Proporciona experiencias comparables.
+Heurística Violada:Usability - Coincidencia entre el sistema y el mundo real
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Mateo, agricultor de papa de 32 años, manifestó algunas dudas respecto a los números que aparecen en la información geográfica de sus parcelas. Aunque comprendió el funcionamiento general del mapa, indicó que necesitaría explicaciones más sencillas para interpretar los datos y entender si resulta conveniente visitar una parcela o qué aspectos debería revisar durante su recorrido.
+Tres de los seis entrevistados (50 %), pertenecientes a los Segmentos 1 y 3, manifestaron dificultades para interpretar la información satelital. Mateo (Segmento 1) comprendió el funcionamiento general del mapa y del registro de parcelas, pero tuvo dudas sobre los números que aparecen en la información geográfica y señaló que necesita explicaciones más sencillas para saber si conviene visitar una parcela y qué aspectos revisar durante el recorrido. Juan José (Segmento 1) indicó que al inicio le costó comprender algunos indicadores del monitoreo satelital porque no está acostumbrado a interpretar ese tipo de información, y sugirió incluir pequeñas explicaciones. Valeria (Segmento 3), si bien considera muy útil la información satelital, recomendó mejorar las explicaciones de los indicadores. Los indicadores se presentan con terminología técnica y valores numéricos, lo que dificulta la toma de decisiones de usuarios con poca experiencia tecnológica.
 
-Esta situación evidencia que la información presentada puede resultar menos comprensible para usuarios que no tienen conocimientos técnicos sobre los indicadores agrícolas. Por ello, es necesario facilitar su interpretación para que los distintos perfiles de usuarios puedan aprovechar la información del monitoreo.
+![1](assets/img/chapter-5/heuristics/heuristic-1.png)
 
-![1](assets/img/chapter-5/app-angular/img-1.12.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar pequeñas descripciones o ayudas informativas junto a los indicadores geográficos, explicando qué representa cada valor y cómo puede interpretarse. También se recomienda utilizar términos sencillos y acompañar los datos con referencias visuales que ayuden al agricultor a comprender las condiciones de su parcela. La información debe presentarse como un apoyo para orientar las visitas de campo y no como un diagnóstico definitivo del cultivo.
+Agregar a cada indicador (NDVI, humedad) un texto breve de ayuda contextual (tooltip o ícono de información) con una definición en lenguaje cotidiano. Mostrar siempre el estado cualitativo (Óptimo, Bajo Control, Alerta) junto al valor numérico, acompañado de una acción sugerida (por ejemplo, Se recomienda visitar la parcela y revisar el estado de las hojas).
 
 ---
 
-**PROBLEMA 2: No queda suficientemente claro que el productor es quien debe delimitar su parcela**
+**PROBLEMA 2: Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado**
 
-**Severidad:** 2
+Severidad:2
 
-**Heurística violada:** Usability – Ayuda y documentación.
+Heurística Violada:Usabilidad – Visibilidad del estado del sistema
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Jeff, ingeniero agrónomo y asesor técnico de 30 años, comentó que inicialmente no comprendió que el productor era quien debía delimitar su parcela. Aunque posteriormente pudo comprender el funcionamiento general de la plataforma y consultar la información geográfica, esta confusión evidencia que el proceso necesita una orientación más clara para los usuarios.
+Mateo (Segmento 1) indicó que, antes de tomar una decisión, revisaría si el aviso corresponde a su zona y si continúa vigente, y consideró importante que las alertas incluyan recomendaciones sobre las acciones a realizar y el tiempo durante el cual debe mantenerse atento a una posible afectación del cultivo. Juan José (Segmento 1) añadió que las alertas deben ser fáciles de entender. 
 
-La falta de indicaciones sobre quién debe realizar esta acción puede generar dudas durante el registro de las parcelas, especialmente entre los usuarios que ingresan por primera vez a la plataforma.
 
-**Captura de pantalla:** 
+![2](assets/img/chapter-5/heuristics/heuristic-2.png)
 
-![2](assets/img/chapter-5/app-angular/img-1.10.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar una breve explicación antes o durante el proceso de delimitación, indicando que el productor debe registrar los límites de su parcela. También se recomienda incluir instrucciones sencillas sobre cómo realizar esta acción y qué información debe completar, para que el usuario pueda continuar sin depender de explicaciones externas.
+Incluir en cada alerta la zona afectada, la fecha y hora de emisión, la vigencia (o fecha estimada de fin), el estado (vigente / finalizada) y el tiempo de atención recomendado, junto con las medidas a seguir redactadas en lenguaje sencillo.
 
 ---
 
-**PROBLEMA 3: La vista de parcelas podría facilitar su consulta mediante una organización general por zonas**
+**PROBLEMA 3: El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor**
 
-**Severidad:** 2
+Severidad: 3
 
-**Heurística violada:** Information Architecture – Is it findable?
+Heurística Violada: Usability - Reconocer antes que recordar
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Jeff señaló que sería conveniente contar con una vista general de todas las parcelas organizadas por zonas, debido a que esta distribución se ajustaría mejor a su manera de planificar las visitas técnicas. Aunque el entrevistado pudo localizar las parcelas y consultar su información geográfica, consideró que una organización general facilitaría la revisión de los terrenos que tiene bajo su responsabilidad.
+Los dos asesores entrevistados (Segmento 3) coincidieron en la necesidad de contar con un historial de visitas técnicas. Jeff señaló que dispone hoy de un cuaderno de campo, archivos de Excel y fotografías enviadas por WhatsApp, lo que dificulta recuperar antecedentes y recomendaciones de meses anteriores, y consideró que este historial sería incluso más importante que el monitoreo satelital, pues permitiría evaluar si las recomendaciones dieron resultado y disponer de evidencia ante pérdidas de cultivo. 
 
-Esta observación resulta relevante para los asesores técnicos que supervisan varios productores y parcelas ubicados en diferentes zonas, ya que necesitan identificar rápidamente los terrenos que deben visitar.
+Valeria recomendó incorporar un historial de visitas técnicas y que los registros estén relacionados con cada parcela, para conocer qué problemas se identificaron antes y qué acciones se recomendaron. 
+Esta necesidad se expresó como recomendación de mejora, por lo que indica que el historial no resultó evidente durante la sesión.
 
-**Captura de pantalla:** 
+![3](assets/img/chapter-5/heuristics/heuristic-3.png)
 
-![3](assets/img/chapter-5/app-angular/img-1.12.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar una vista general que permita visualizar las parcelas agrupadas por zonas o ubicaciones. Esta organización podría complementarse con filtros y opciones de búsqueda para facilitar la identificación de los terrenos y apoyar la planificación de las visitas técnicas.
+Incorporar en el detalle de cada parcela una línea de tiempo con las visitas, diagnósticos y recomendaciones del asesor, con acceso desde la vista de monitoreo, de modo que el asesor reconozca los antecedentes sin tener que recordarlos o buscarlos en otros medios. Incluir en el historial un indicador del resultado de cada recomendación (aplicada / sin seguimiento).
 
 ---
 
-#### Observaciones favorables de la evaluación
+**PROBLEMA 4: La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel**
 
-Además de los problemas identificados, las entrevistas permitieron reconocer aspectos positivos de la experiencia propuesta. Diego, coordinador de operaciones, y Camila, administradora de cooperativa, consideraron que la información de los productores y sus parcelas se encontraba organizada y era sencilla de consultar. Asimismo, valoraron la disponibilidad digital de los certificados como una forma de facilitar el acceso a la documentación durante las auditorías.
+Severidad: 2
 
-Por otro lado, Italo destacó que el selector y el buscador de parcelas resultaban sencillos e intuitivos. También valoró la organización del flujo de diagnóstico, programación de inspecciones y registro de recomendaciones técnicas, debido a que permite mantener información relacionada con cada productor y parcela.
+Heurística violada: Usabilidad – Flexibilidad y eficiencia de uso
 
-En general, las sesiones de validación evidenciaron que SumaqAgro presenta una organización comprensible en varios de sus módulos. Sin embargo, se identificaron oportunidades de mejora relacionadas principalmente con la interpretación de los indicadores geográficos y la orientación para consultar y registrar parcelas. Atender estas observaciones permitirá facilitar el uso de la plataforma para los distintos perfiles de usuarios.
+Problema:
+
+Los dos entrevistados del Segmento 2 coinciden en la necesidad de generar reportes y obtener la información fuera de la plataforma. Diego solicitó reportes de producción y calidad, exportar información a Excel y consultar rápidamente los registros de cada productor. Camila solicitó la generación automática de reportes, la descarga de certificados y la consulta del historial de cada productor. Actualmente ambos gestionan la información con archivos de Excel y documentos físicos, por lo que la exportación a Excel evita la doble digitación. 
+
+![4](assets/img/chapter-5/heuristics/heuristic-4.png)
+
+Recomendación:
+
+Incorporar en las vistas de productores, lotes y certificados un menú de exportación (PDF y Excel) y un reporte consolidado de producción y calidad por campaña, filtrable por productor y por lote, respetando la nomenclatura del Lenguaje Ubicuo del proyecto.
+
+---
 
 ## 5.4. Video About-the-Product
 
