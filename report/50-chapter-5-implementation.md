@@ -2251,16 +2251,16 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 
 ### Entrevista 2 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Jeff                                              |
-| Edad | 30                                                |
-| Distrito | Ica (Santiago)                                    |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                   |
-| Duración | 05:15                                             |
-| URL del video (Microsoft Stream) |(https://tinyurl.com/sumaqagro)                                |
-| Minutaje | 09:07 - 14:22                                     |
+| Campo                            | Información                                       |
+|----------------------------------|---------------------------------------------------|
+| Nombre completo                  | Jeff                                              |
+| Edad                             | 30                                                |
+| Distrito                         | Ica (Santiago)                                    |
+| Ocupación                        | Ingeniero agrónomo y asesor técnico independiente |
+| Fecha de entrevista              | 14/11/2026                                        |
+| Duración                         | 05:15                                             |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
+| Minutaje                         | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
 
@@ -2280,16 +2280,16 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 
 ### Entrevista 3 - Directivo de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                                        |
-|---|--------------------------------------------------------|
-| **Nombre Completo** | Diego                                                  |
-| **Edad** | 30 años                                                |
-| **Distrito** | Surco                                                  |
-| **Ocupación** | Coordinador de operaciones de una cooperativa agrícola |
+| **Dato**                | **Información**                                        |
+|-------------------------|--------------------------------------------------------|
+| **Nombre Completo**     | Diego                                                  |
+| **Edad**                | 30 años                                                |
+| **Distrito**            | Surco                                                  |
+| **Ocupación**           | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
-| **Duración** | 06:05                                                  |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                           |
-| **Timing** | 14:22 - 20:25                                          |
+| **Duración**            | 06:05                                                  |
+| **URL del video**       | (https://tinyurl.com/sumaqagro)                        |
+| **Timing**              | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
 
@@ -2309,16 +2309,16 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 
 ### Entrevista 4 - Directiva de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                            |
-|---|--------------------------------------------|
-| **Nombre Completo** | Camila                                     |
-| **Edad** | 32 años                                    |
-| **Distrito** | Chorrillos                                 |
-| **Ocupación** | Administradora de una cooperativa agrícola |
+| **Dato**                | **Información**                            |
+|-------------------------|--------------------------------------------|
+| **Nombre Completo**     | Camila                                     |
+| **Edad**                | 32 años                                    |
+| **Distrito**            | Chorrillos                                 |
+| **Ocupación**           | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
-| **Duración** | 04:55                                      |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                |
-| **Timing** | 20:25 - 25:20                              |
+| **Duración**            | 04:55                                      |
+| **URL del video**       | (https://tinyurl.com/sumaqagro)            |
+| **Timing**              | 20:25 - 25:20                              |
 
 **Screenshot del video:**
 
@@ -2338,41 +2338,45 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 
 ### Entrevista 5 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Italo Raúl Pancorro Borós                         |
-| Edad | 24 años                                           |
-| Distrito | Junín - Huancayo                                  |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                        |
-| Duración | 09:30                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
-| Minutaje | 25:20 – 34:50                                     |
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Valeria Sanches                 |
+| Edad                             | 31 años                         |
+| Distrito                         | Yanahuara                       |
+| Ocupación                        | Asesor técnico independiente    |
+| Fecha de entrevista              | 14/11/2026                      |
+| Duración                         | 06:20                           |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| Minutaje                         | 25:20 – 31:40                   |
 
 #### Captura de la entrevista
 
-![Italo](assets/img/chapter-5/validation-interviews/validación-5.png)
+![Valeria](assets/img/chapter-5/validation-interviews/validacion-5.png)
 
 #### Resumen de Respuestas
 
-Italo cuenta con cinco años de experiencia en extensión agrícola y asistencia técnica. Supervisa entre 18 y 22 agricultores y aproximadamente 35 a 45 parcelas al mes. Actualmente registra sus visitas en cuadernos, WhatsApp y Excel, por lo que considera fundamental centralizar la información en un historial digital.
+Valeria, de 31 años, es ingeniera agrónoma y asesora técnica en Arequipa, con aproximadamente 2 años de experiencia en asistencia técnica agrícola y seguimiento de cultivos. Durante la entrevista, explicó que actualmente atiende alrededor de 4 agricultores y supervisa aproximadamente 12 parcelas al mes. Para registrar las visitas técnicas, observaciones y recomendaciones utiliza principalmente archivos de Excel y WhatsApp. Sin embargo, esta forma de trabajo presenta dificultades al momento de organizar la información y recuperar registros anteriores, debido a que se encuentran distribuidos en diferentes archivos y conversaciones.
 
-Considera que el monitoreo satelital permite detectar zonas críticas, priorizar visitas y ahorrar tiempo y combustible. Valora los indicadores de vegetación, humedad y alertas agroclimáticas como herramientas de apoyo, sin reemplazar las inspecciones en campo. Recomienda mejorar el modo offline para guardar inspecciones y recetas, adjuntar fotografías y ampliar la capacidad de parcelas del plan para asesores técnicos.
+Asimismo, señaló que una de sus principales necesidades es mejorar la planificación de las visitas técnicas y el seguimiento de los cultivos. Frente a esta situación, considera que una plataforma como SumaqAgro sería beneficiosa, ya que permitiría consultar información satelital antes de visitar las parcelas, identificar aquellas que requieren mayor atención y organizar mejor sus recorridos. También destacó la importancia de contar con indicadores como el NDVI, información sobre humedad, fechas de observación y antecedentes del cultivo, complementando estos datos con las observaciones realizadas directamente en campo.
+
+Respecto a la evaluación del prototipo, Valeria consideró muy útil el módulo de monitoreo, ya que permite obtener una referencia del estado de los cultivos e identificar posibles zonas problemáticas. También valoró positivamente la distribución de la pantalla y la facilidad para localizar parcelas mediante el buscador y las opciones de parcelas asignadas. Asimismo, destacó la importancia de contar con registros digitales de inspecciones y recomendaciones técnicas relacionados con cada parcela, pues facilitarían la consulta de antecedentes y el seguimiento de los problemas identificados en visitas anteriores.
+
+Finalmente, manifestó su disposición para utilizar SumaqAgro en sus actividades profesionales, siempre que la información se encuentre actualizada, sea fácil de consultar y la plataforma funcione correctamente. Entre sus principales recomendaciones, propuso mejorar las explicaciones de los indicadores satelitales, mostrar claramente cuándo una parcela no dispone de información y facilitar la consulta de todas las parcelas asignadas al asesor. Además, sugirió incorporar un historial de visitas técnicas y permitir guardar inspecciones y recomendaciones sin conexión a internet para sincronizarlas posteriormente. Estas observaciones reflejan su interés en contar con una herramienta que facilite el seguimiento agrícola y optimice el trabajo de los asesores técnicos.
 
 ---
 
 ### Entrevista 6 – Productor agrícola (Segmento 1)
 
-| Campo | Información                     |
-|---|---------------------------------|
-| Nombre completo | Juan José Razuri                |
-| Edad | 35 años                         |
-| Distrito | -                               |
-| Ocupación | Productor agrícola              |
-| Fecha de entrevista | 25/11/2026                      |
-| Duración | 5:10                            |
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Juan José Razuri                |
+| Edad                             | 38 años                         |
+| Distrito                         | Huanuco                         |
+| Ocupación                        | Productor agrícola              |
+| Fecha de entrevista              | 25/11/2026                      |
+| Duración                         | 5:10                            |
 | URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
-| Minutaje | 34:50 - 40:00                   |
+| Minutaje                         | 31:40 - 36:50                   |
 
 #### Captura de la entrevista
 
