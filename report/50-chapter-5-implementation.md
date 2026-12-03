@@ -99,13 +99,13 @@ Para garantizar una colaboración fluida y estandarizada a lo largo del ciclo de
 ![GitHub Pages](assets/img/chapter-5/img-github-pages.png)
 
 ##### **Firebase**
-- **Propósito en el proyecto:** Plataforma de alojamiento en la nube de Google utilizada para el despliegue continuo (*Continuous Deployment*) y hosting de la aplicación web desarrollada con Angular, garantizando un despliegue rápido, seguro y escalable.
+- **Propósito en el proyecto:** Firebase Hosting alojó la Web Application de Angular en los Sprints 2 y 3.
 - **Ruta de Referencia:** [https://firebase.google.com](https://firebase.google.com)
 
 ![Firebase](assets/img/chapter-5/img-firebase.png)
 
 ##### **Render**
-- **Propósito en el proyecto:** Infraestructura Cloud PaaS utilizada para el despliegue continuo y alojamiento del backend RESTful desarrollado en Spring Boot, así como el aprovisionamiento del servidor de base de datos relacional MySQL en entorno de producción.
+- **Propósito en el proyecto:** Render alojó la Fake REST API del Sprint 2 y los servicios REST en Spring Boot del Sprint 3. En esta segunda etapa se aprovisionó por separado un servidor MySQL en Microsoft Azure.
 - **Ruta de Referencia:** [https://render.com](https://render.com)
 
 ![Render](assets/img/chapter-5/img-render.png)
@@ -405,10 +405,15 @@ Finalmente, se completa el proceso de publicación en producción de forma satis
 
 * **URL Oficial de Producción:** [https://sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev)
 
+#### 5.1.4.2\. Web Application y servicios REST — Amazon Web Services
 
+Para la entrega TB2 (Sprint 4), Dymbia definió la transición de la Web Application, los servicios REST y la base de datos a AWS. El entorno de los Sprints 2 y 3 queda documentado en las secciones 5.2.2.7 y 5.2.3.7. La Landing Page sigue publicada en Cloudflare Pages y sus enlaces de acceso deberán apuntar a la Web Application de la entrega una vez validada su nueva URL.
 
-
-
+| Componente | Servicio previsto para TB2 | Configuración |
+| --- | --- | --- |
+| Web Application | **AWS Amplify Hosting** | Publicar la compilación de Angular, configurar la URL HTTPS de la API y reescribir las rutas internas de la aplicación a `index.html`. |
+| RESTful Web Services | **Amazon ECS Express Mode** | Ejecutar el contenedor de Spring Boot, exponer la API por HTTPS y configurar CORS para el origen de la Web Application en Amplify Hosting. |
+| Base de datos | **Amazon Aurora MySQL** | Usar el endpoint de escritura del clúster para la conexión JDBC desde ECS. Restringir el acceso de red al backend y mantener las credenciales en la configuración del servidor. |
 
 ## 5.2. Landing Page, Services & Applications Implementation
 
@@ -1655,7 +1660,7 @@ La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. 
 El servidor flexible de Azure Database for MySQL aparece en estado `Ready` y tiene habilitado el acceso público mediante direcciones IP permitidas. La captura documenta la configuración del servicio de base de datos; por sí sola, no confirma que el backend desplegado se haya conectado correctamente.
 ![img-microsoft-azure.png](assets/img/chapter-5/sprint-3/despliegue/img-microsoft-azure.png)
 
-##### Rutas de acceso a los componentes desplegados
+##### Rutas de acceso del entorno AV2
 
 | Componente | Ruta |
 | :--- | :--- |
@@ -2129,6 +2134,10 @@ El asesor consulta la inspección programada para El Mirador, con su fecha de vi
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
+La entrega TB2 prevé publicar la Web Application en **AWS Amplify Hosting**, los servicios REST en **Amazon ECS Express Mode** y la base de datos en **Amazon Aurora MySQL**, según la configuración de la sección 5.1.4.2. La URL pública de la Landing Page en Cloudflare Pages se registra en la sección 5.1.4.1.
+
+Queda pendiente incorporar las URLs públicas de Amplify Hosting y de la API, junto con la evidencia del despliegue en AWS. La verificación debe demostrar que el acceso desde la Landing Page abre la Web Application, que esta se comunica con la API por HTTPS y que una operación de escritura se guarda en Aurora MySQL y puede consultarse de nuevo desde la aplicación.
+
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
 ## 5.3. Validation Interviews
@@ -2215,7 +2224,7 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 ### 5.3.2. Registro de Entrevistas
 
-Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
+Las entrevistas de validación se llevaron a cabo con seis usuarios, dos por cada uno de los tres segmentos objetivo. El registro incluye información de los entrevistados, capturas de video y el análisis de sus respuestas.
 
 Link de las entrevistas: <https://tinyurl.com/svt4dhct>
 
@@ -2439,7 +2448,7 @@ Los problemas identificados serán puntuados tomando en cuenta la siguiente esca
 
 #### Tabla resumen
 
-A partir de las observaciones de los entrevistados durante la evaluación del prototipo, se identificaron dos problemas relacionados principalmente con la comprensión de la información y la orientación durante el uso de la plataforma.
+A partir de las observaciones de los entrevistados durante la evaluación del prototipo, se identificaron cuatro problemas relacionados con la interpretación de los indicadores satelitales, la información de las alertas, el acceso al historial de asesoría y la exportación de reportes para cooperativas.
 
 | #  | Problema                                                                                                                             | Escala de severidad | Heurística/Principio violado                             |
 |----|--------------------------------------------------------------------------------------------------------------------------------------|:-------------------:|----------------------------------------------------------|
