@@ -1553,8 +1553,7 @@ Suscripción al plan Semilla e historial de pagos.
 
 El recorrido parte de la Landing Page, muestra el catálogo de planes y continúa en la aplicación con el ingreso y la selección de rol. Para el tramo autenticado, la grabación debe mostrar un flujo completo con una cuenta de demostración, por ejemplo, el registro y la consulta posterior de una parcela o de un socio de cooperativa.
 
-- **Ruta del video** `videos/sprint-3/upc-pre-202620-1asi0729-7742-dymbia-productnavigation-sprint-3.mp4`
-- **URL de Microsoft Stream** pendiente de agregar después de publicar el video.
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ---
 
@@ -1699,13 +1698,432 @@ En los servicios web se avanzó en los Bounded Contexts IAM, Farming, Crop, Prof
 
 #### 5.2.4.1. Sprint Planning 4
 
+El **Sprint 4** comprende el periodo del **16 de noviembre al 4 de diciembre de 2026**, según la planificación registrada en Jira. El equipo **Dymbia** concentra esta iteración en los flujos de suscripción, gestión de socios y asesores, costos de campaña, monitoreo y certificación de cosechas para la entrega **TB2**. Participan **Olivares Lao, Gustavo Alonso; Sanca Condori, Miguel; Tejada Pumacayo, Yamil Jared; Torres Huaman, Alexis Calin; y Yarleque Ruiz, Cristina Marcela**.
+
+| Sprint # | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| Date | 2026-11-16 |
+| Time | 01:00 PM (hora de inicio del sprint registrada en Jira, hora de Lima) |
+| Location | Jira Software / GitHub |
+| Prepared By | Tejada Pumacayo, Yamil Jared |
+| Attendees (to planning meeting) | Olivares Lao, Gustavo Alonso / Sanca Condori, Miguel / Tejada Pumacayo, Yamil Jared / Torres Huaman, Alexis Calin / Yarleque Ruiz, Cristina Marcela |
+| Sprint 3 Review Summary | Se desarrolló la primera base de los RESTful Web Services con autenticación, perfiles, cooperativas, parcelas, campañas y operaciones de Crop y Certification, junto con su documentación OpenAPI. La Web Application incorporó los flujos de acceso, suscripción y gestión de cooperativas, y se actualizó la Landing Page. Para la siguiente iteración se requiere consolidar la conexión de las vistas con los servicios persistentes y continuar las historias pendientes de los sprints anteriores. |
+| Sprint 3 Retrospective Summary | La revisión del trabajo anterior identificó diferencias entre los estados de las tareas, la integración de las ramas y las funcionalidades disponibles en la aplicación. Para el Sprint 4 se prioriza coordinar los contratos entre frontend y backend, mantener los mismos identificadores y criterios de aceptación en Jira y el informe, y revisar los recorridos completos antes de cerrar las historias. La distribución por aspectos mantiene la responsabilidad de cada funcionalidad desde sus reglas de dominio hasta su uso en la Web Application. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Our focus is on enabling subscribed farmers and cooperative managers to manage campaign costs and obtain verifiable harvest quality certificates. We believe it delivers clearer production cost information to farmers and documented evidence of harvest quality to cooperative managers, supporting negotiations outside the platform. This will be confirmed when a user can activate a subscription after an approved payment, a farmer can record campaign expenses, calculate the break-even price and download a financial report, and a cooperative manager can issue a PDF quality certificate whose QR code opens its public verification. |
+| Sprint 4 Velocity | 128 Story Points planificados |
+| Sum of Story Points | 128 Story Points |
+
+El alcance seleccionado en Jira comprende **27 historias: 23 User Stories y 4 Technical Stories**. Incluye la continuidad de **US-05, US-24, US-21, US-37, US-38 y US-42**, que quedaron pendientes de iteraciones anteriores y conservan sus identificadores. La siguiente tabla utiliza los títulos y estimaciones del Product Backlog del Capítulo III.
+
+| Aspecto | Story ID | Título | Story Points |
+| :--- | :---: | :--- | :---: |
+| IAM | **US-13** | Recuperación de contraseña olvidada | 3 |
+| IAM | **US-15** | Configuración de verificación de dos factores (2FA) | 5 |
+| Subscriptions | **US-23** | Selección de plan y ciclo de facturación | 3 |
+| Subscriptions | **US-24** | Procesamiento de pagos mediante Mercado Pago | 5 |
+| Subscriptions | **US-25** | Activación o renovación de membresía y límites del plan | 3 |
+| Subscriptions | **US-26** | Cancelación de renovación y consulta de vigencia | 2 |
+| Subscriptions | **US-27** | Historial de facturación y descarga de comprobantes | 3 |
+| Subscriptions | **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | 8 |
+| Profiles | **US-19** | Invitación y vinculación de asesores agrónomos por correo | 3 |
+| Profiles | **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | 5 |
+| Profiles | **US-21** | Consulta del padrón de socios y sus parcelas | 3 |
+| Farming | **US-31** | Registro de línea base de análisis de suelo | 3 |
+| Farming | **US-35** | Cierre y congelamiento de campaña agrícola | 3 |
+| Farming | **US-37** | Registro de egresos en insumos y fertilizantes | 3 |
+| Farming | **US-38** | Registro de egresos en jornales y mano de obra | 3 |
+| Farming | **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | 8 |
+| Farming | **US-41** | Exportación de reporte financiero de campaña | 3 |
+| Farming | **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | 8 |
+| Farming | **TS-05** | Persistencia en localStorage y sincronización individual de gastos | 8 |
+| Crop | **US-42** | Programación de consulta de telemetría satelital | 5 |
+| Crop | **US-46** | Generación de alertas por pronóstico meteorológico importado | 5 |
+| Crop | **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | 8 |
+| Crop | **US-53** | Publicación y consulta de boletines regionales en la aplicación | 5 |
+| Certification | **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | 8 |
+| Certification | **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | 5 |
+| Certification | **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | 8 |
+| Landing Page | **US-05** | Demostración del producto mediante video | 2 |
+| **Total** | | | **128** |
+
+El trabajo se organiza alrededor de los recorridos de los tres segmentos: el productor registra sus gastos y consulta el punto de equilibrio; el directivo gestiona socios y asesores y emite certificados; y el agrónomo consulta las parcelas a su cargo y publica recomendaciones regionales. Los pagos se integran mediante **Mercado Pago Checkout Pro**, los correos mediante **Brevo** y las observaciones y pronósticos mediante **AgroMonitoring**. La Web Application consume los contratos del backend para cada recorrido, mientras que la Landing Page presenta el producto y su video demostrativo.
+
+---
+
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
+Para el **Sprint 4**, la matriz **Leadership-and-Collaboration Matrix (LACX)** distribuye el trabajo por Bounded Context y sus vistas en la Web Application. Cada líder coordina las reglas de negocio, los servicios, los endpoints y su integración con el frontend. Los colaboradores apoyan la revisión de contratos y los recorridos que requieren información de otros contextos.
+
+Los aspectos de esta iteración son los siguientes:
+
+* **Aspect 1 — IAM:** recuperación de contraseña y configuración de verificación de dos factores (US-13 y US-15). Lidera **Miguel Sanca**.
+* **Aspect 2 — Subscriptions & Mercado Pago:** selección del plan y ciclo, checkout, confirmación y conciliación del pago, activación o renovación, límites del plan, cancelación de renovación e historial de facturación (US-23, US-24, US-25, US-26, US-27 y TS-07). Lidera **Gustavo Olivares**.
+* **Aspect 3 — Farming & Shared Kernel:** análisis de suelo, cierre de campañas, registro de gastos, rendimiento, punto de equilibrio, reporte financiero y sincronización individual de gastos registrados en localStorage (US-31, US-35, US-37, US-38, US-40, US-41, TS-03 y TS-05). Lidera **Miguel Sanca**.
+* **Aspect 4 — Crop & AgroMonitoring:** consulta de telemetría satelital, alertas a partir del pronóstico importado, correos de alertas mediante Brevo y boletines regionales dentro de la aplicación (US-42, US-46, US-47 y US-53). Lidera **Yamil Tejada**.
+* **Aspect 5 — Profiles & Cooperatives:** invitación y vinculación de agrónomos por correo, asignación y reasignación a parcelas, y consulta del padrón de socios y sus parcelas (US-19, US-20 y US-21). Lidera **Cristina Yarleque**.
+* **Aspect 6 — Certification:** emisión y descarga de certificados PDF con hash SHA-256 y QR para su verificación pública (US-60, US-61 y TS-04). Lidera **Alexis Torres**.
+
+La demostración del producto en la Landing Page (US-05) es una responsabilidad compartida: cada líder aporta el recorrido de su aspecto para el video. La revisión de los flujos completos, la documentación de los endpoints y las evidencias de despliegue también se coordinan entre los responsables de backend y frontend.
+
+##### Leadership-and-Collaboration Matrix (LACX) — Sprint 4
+
+| Team Member (Last Name, First Name) | GitHub Username | Aspect 1: IAM | Aspect 2: Subscriptions & Mercado Pago | Aspect 3: Farming & Shared Kernel | Aspect 4: Crop & AgroMonitoring | Aspect 5: Profiles & Cooperatives | Aspect 6: Certification |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Olivares Lao, Gustavo Alonso** | [GeGuMaGu25](https://github.com/GeGuMaGu25) | **C** | **L** | **C** | **C** | **C** | **C** |
+| **Sanca Condori, Miguel** | [MiguelSanca](https://github.com/MiguelSanca) | **L** | **C** | **L** | **C** | **C** | **C** |
+| **Tejada Pumacayo, Yamil Jared** | [YamilTejada](https://github.com/YamilTejada) | **C** | **C** | **C** | **L** | **C** | **C** |
+| **Torres Huaman, Alexis Calin** | [ALEXIS-TORRES-1301](https://github.com/ALEXIS-TORRES-1301) | **C** | **C** | **C** | **C** | **C** | **L** |
+| **Yarleque Ruiz, Cristina Marcela** | [Cris06luna](https://github.com/Cris06luna) | **C** | **C** | **C** | **C** | **L** | **C** |
+
+*Leyenda: **L** = Leader (Líder del Aspecto Técnico); **C** = Collaborator (Colaborador en el Desarrollo).*
+
+---
+
 #### 5.2.4.3. Sprint Backlog 4
+
+El Sprint Backlog 4 descompone las **27 historias seleccionadas en 54 tareas**, con una estimación de **218 horas**. Las tareas se distribuyen según la matriz LACX de la sección 5.2.4.2: Miguel asume IAM y Farming; Gustavo, Subscriptions; Cristina, Profiles; Yamil, Crop; y Alexis, Certification. El video del producto se coordina entre los responsables de los distintos recorridos.
+
+El seguimiento de las historias se realiza en el tablero Jira de SumaqAgro. Las historias trasladadas desde sprints anteriores mantienen su identificador; los códigos `TSK-S4-xx` identifican su desglose de tareas en este informe.
+
+El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done** indica que la tarea está implementada y su validación ha sido confirmada por el equipo; **To-do** identifica trabajo o comprobaciones pendientes. Las horas son estimaciones de planificación y no representan tiempo registrado de ejecución.
+
+| Sprint # | Sprint 4 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| **US-13** | Recuperación de contraseña olvidada | **TSK-S4-01** | Recuperación de contraseña | Generar y almacenar el hash del token temporal, enviar el enlace por correo y restablecer la contraseña mediante los endpoints de recuperación. | 5 h | Sanca Condori, Miguel | Done |
+| **US-13** | Recuperación de contraseña olvidada | **TSK-S4-02** | Vigencia y recorrido de recuperación | Validar el recorrido de recuperación desde el correo hasta el nuevo inicio de sesión, con un token de vigencia de 30 minutos y rechazo de enlaces vencidos o ya utilizados. | 3 h | Sanca Condori, Miguel | Done |
+| **US-15** | Configuración de verificación de dos factores (2FA) | **TSK-S4-03** | Configuración de segundo factor | Implementar el alta del segundo factor y la confirmación del código de vinculación conforme a los criterios de la historia. | 6 h | Sanca Condori, Miguel | To-do |
+| **US-15** | Configuración de verificación de dos factores (2FA) | **TSK-S4-04** | Verificación durante el acceso | Integrar el desafío de segundo factor en el inicio de sesión y comprobar el rechazo de códigos incorrectos. | 5 h | Sanca Condori, Miguel | To-do |
+| **US-23** | Selección de plan y ciclo de facturación | **TSK-S4-05** | Selección de plan y ciclo | Conectar el catálogo con los planes compatibles con el rol y calcular la tarifa según el ciclo seleccionado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-23** | Selección de plan y ciclo de facturación | **TSK-S4-06** | Apertura del checkout | Solicitar la sesión de pago al backend y abrir Mercado Pago en otra pestaña, conservando la referencia de la operación. | 4 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-24** | Procesamiento de pagos mediante Mercado Pago | **TSK-S4-07** | Registro del estado del pago | Consultar el pago en Mercado Pago y representar los resultados aprobado, rechazado y pendiente sin activar una suscripción por el solo retorno del navegador. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-24** | Procesamiento de pagos mediante Mercado Pago | **TSK-S4-08** | Resultado de pago en la Web App | Mostrar el resultado y conciliar el pago desde la pestaña original antes de dirigir al usuario a su espacio de trabajo. | 4 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-25** | Activación o renovación de membresía y límites del plan | **TSK-S4-09** | Activación y renovación | Aplicar el pago confirmado a la suscripción, establecer su periodo y evitar que el mismo pago se aplique dos veces. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-25** | Activación o renovación de membresía y límites del plan | **TSK-S4-10** | Límites del plan activo | Actualizar la suscripción consultada por el frontend y utilizar su cuota en el registro de parcelas. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-26** | Cancelación de renovación y consulta de vigencia | **TSK-S4-11** | Cancelación de renovación | Registrar la cancelación de la renovación conservando la fecha de término del periodo pagado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-26** | Cancelación de renovación y consulta de vigencia | **TSK-S4-12** | Consulta de vigencia | Mostrar la confirmación de cancelación y la fecha de acceso, y comprobar la vigencia de la suscripción por fecha. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-27** | Historial de facturación y descarga de comprobantes | **TSK-S4-13** | Historial de pagos | Consultar y mostrar los pagos del usuario con referencia, fecha, monto y estado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-27** | Historial de facturación y descarga de comprobantes | **TSK-S4-14** | Descarga del recibo | Generar en la Web App un recibo PDF a partir de un pago completado y descargarlo desde el historial. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | **TSK-S4-15** | Adaptador de Mercado Pago | Crear la preferencia de Checkout Pro mediante el puerto de pagos y las credenciales configuradas en el servidor. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | **TSK-S4-16** | Confirmación y conciliación | Consultar el pago al proveedor desde la confirmación, conciliación o notificación y validar propietario, referencia, monto y moneda antes de aplicarlo. | 6 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-19** | Invitación y vinculación de asesores agrónomos por correo | **TSK-S4-17** | Invitación por correo | Persistir la invitación y enviar el enlace con Brevo; vincular inmediatamente al agrónomo con cuenta existente y aceptar la invitación al registrarse una cuenta nueva con ese correo. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-19** | Invitación y vinculación de asesores agrónomos por correo | **TSK-S4-18** | Equipo técnico en la Web App | Mostrar invitaciones pendientes y aceptadas, registrar nuevas invitaciones y presentar al asesor vinculado al equipo técnico. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | **TSK-S4-19** | Asignación y reasignación | Asignar y reemplazar al agrónomo responsable de una parcela, validando que pertenezca al equipo técnico y que el directivo gestione la cooperativa. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | **TSK-S4-20** | Selección del asesor en la Web App | Cargar los asesores disponibles y enviar la asignación o reasignación desde la parcela del socio. | 3 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-S4-21** | Padrón y parcelas vinculadas | Consultar los socios de la cooperativa y recuperar las parcelas de las cuentas de productores vinculadas. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-S4-22** | Búsqueda y filtro del padrón | Permitir búsqueda por nombre o DNI, filtro por estado y consulta de las parcelas del socio seleccionado. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-31** | Registro de línea base de análisis de suelo | **TSK-S4-23** | Registro de línea base | Guardar pH, textura y materia orgánica mediante el formulario de suelo y PUT /api/v1/field-plots/{fieldPlotId}/soil-baseline, con validación de los valores. | 4 h | Sanca Condori, Miguel | Done |
+| **US-31** | Registro de línea base de análisis de suelo | **TSK-S4-24** | Recomendaciones de suelo | Mostrar la recomendación de encalado cuando el pH esté por debajo del umbral del cultivo y el aviso de materia orgánica baja en la ficha de la parcela. | 3 h | Sanca Condori, Miguel | Done |
+| **US-35** | Cierre y congelamiento de campaña agrícola | **TSK-S4-25** | Cierre de campaña | Cerrar la campaña mediante POST /api/v1/crop-campaigns/{cropCampaignId}/closures y publicar el evento de cierre. | 3 h | Sanca Condori, Miguel | Done |
+| **US-35** | Cierre y congelamiento de campaña agrícola | **TSK-S4-26** | Congelamiento del libro | Procesar el cierre para congelar el libro financiero y rechazar nuevos movimientos cuando ya está cerrado. | 4 h | Sanca Condori, Miguel | Done |
+| **US-37** | Registro de egresos en insumos y fertilizantes | **TSK-S4-27** | Persistencia de egresos | Registrar los egresos de insumos y fertilizantes en el libro de campaña con categoría, importe, fecha y descripción. | 5 h | Sanca Condori, Miguel | Done |
+| **US-37** | Registro de egresos en insumos y fertilizantes | **TSK-S4-28** | Formulario de insumos | Enviar los gastos de insumos desde la Web App y actualizar los movimientos y el total de inversión del libro. | 3 h | Sanca Condori, Miguel | Done |
+| **US-38** | Registro de egresos en jornales y mano de obra | **TSK-S4-29** | Egresos de mano de obra | Registrar gastos de jornales y mano de obra en la categoría LABOR del libro financiero. | 4 h | Sanca Condori, Miguel | Done |
+| **US-38** | Registro de egresos en jornales y mano de obra | **TSK-S4-30** | Formulario de jornales | Conectar el registro de mano de obra con los servicios del libro y reflejar el gasto en el resumen de costos. | 3 h | Sanca Condori, Miguel | Done |
+| **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | **TSK-S4-31** | Rendimiento y punto de equilibrio | Calcular el precio de equilibrio a partir del total de costos y el rendimiento registrado, validando los datos necesarios. | 5 h | Sanca Condori, Miguel | Done |
+| **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | **TSK-S4-32** | Consulta del resultado financiero | Mostrar inversión, rendimiento y precio de equilibrio en las vistas de finanzas con los datos del libro de campaña. | 4 h | Sanca Condori, Miguel | Done |
+| **US-41** | Exportación de reporte financiero de campaña | **TSK-S4-33** | Reporte financiero PDF | Construir y descargar el PDF con desglose por categoría, inversión y punto de equilibrio desde los datos del libro. | 4 h | Sanca Condori, Miguel | Done |
+| **US-41** | Exportación de reporte financiero de campaña | **TSK-S4-34** | Contenido institucional y exportación | Completar el encabezado con RUC, asociación y sello de campaña previsto en los criterios, y la exportación Excel incluida en la descripción de la historia. | 5 h | Sanca Condori, Miguel | To-do |
+| **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | **TSK-S4-35** | Endpoints del libro financiero | Exponer la consulta por libro y por campaña y el registro de egresos con sus recursos y transformaciones. | 5 h | Sanca Condori, Miguel | Done |
+| **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | **TSK-S4-36** | Endpoint de rendimiento | Procesar PUT /api/v1/campaign-ledgers/{campaignLedgerId}/yield-estimate y devolver el libro actualizado con la información necesaria para el punto de equilibrio. | 4 h | Sanca Condori, Miguel | Done |
+| **TS-05** | Persistencia en localStorage y sincronización individual de gastos | **TSK-S4-37** | Cola local de gastos | Conservar los gastos sin conexión en localStorage y mostrar las operaciones pendientes de envío en la Web App. | 4 h | Sanca Condori, Miguel | Done |
+| **TS-05** | Persistencia en localStorage y sincronización individual de gastos | **TSK-S4-38** | Sincronización y duplicados | Enviar cada gasto pendiente al recuperar conexión, retirar los envíos exitosos y utilizar clientSyncId para evitar registros duplicados en el backend. | 5 h | Sanca Condori, Miguel | Done |
+| **US-42** | Programación de consulta de telemetría satelital | **TSK-S4-39** | Consulta satelital programada | Implementar la ejecución periódica de consultas para los polígonos vinculados, según la frecuencia definida en los criterios de aceptación. | 5 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-42** | Programación de consulta de telemetría satelital | **TSK-S4-40** | Control de cuota de consultas | Implementar la cola o limitación de solicitudes al proveedor y comprobar que la ejecución programada respete su umbral de llamadas. | 4 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-46** | Generación de alertas por pronóstico meteorológico importado | **TSK-S4-41** | Importación del pronóstico | Obtener y persistir el pronóstico de AgroMonitoring para el polígono de la parcela mediante POST /api/v1/climate-forecasts/imports. | 5 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-46** | Generación de alertas por pronóstico meteorológico importado | **TSK-S4-42** | Generación de alertas regionales | Evaluar el pronóstico importado para generar alertas de heladas y estrés hídrico, y mostrar su región, severidad y vigencia en la aplicación. | 5 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | **TSK-S4-43** | Destinatarios de alertas | Procesar el evento de alerta y seleccionar a los productores con parcelas en la región cuando la severidad sea HIGH o CRITICAL. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | **TSK-S4-44** | Envío de correo con Brevo | Enviar el correo de alerta mediante el puerto EmailSender y el adaptador Brevo con la configuración del servidor. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-53** | Publicación y consulta de boletines regionales en la aplicación | **TSK-S4-45** | Publicación de boletines | Registrar el boletín regional mediante sus comandos, servicios y endpoints para su consulta en la aplicación. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-53** | Publicación y consulta de boletines regionales en la aplicación | **TSK-S4-46** | Consulta regional en la Web App | Mostrar los boletines disponibles para la región y su contenido desde las vistas de asesoría. | 3 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | **TSK-S4-47** | Emisión del certificado | Emitir el certificado de calidad del lote con número, fecha, identificador del emisor y hash SHA-256 del documento. | 5 h | Torres Huaman, Alexis Calin | Done |
+| **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | **TSK-S4-48** | Descarga del certificado PDF | Recuperar el documento por identificador y descargarlo desde la Web App con la información de calidad del lote. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | **TSK-S4-49** | QR dentro del certificado | Construir el QR con la ruta pública de verificación e incorporarlo al PDF del certificado. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | **TSK-S4-50** | Verificación pública | Resolver la consulta pública del certificado y presentar sus datos y estado en la página de verificación de la Web App. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | **TSK-S4-51** | Operación de emisión | Procesar POST /api/v1/quality-certificates, validar el emisor y el lote y registrar el certificado emitido. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | **TSK-S4-52** | Operación de descarga | Servir GET /api/v1/quality-certificates/{qualityCertificateId}/document con el documento PDF del certificado solicitado. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-05** | Demostración del producto mediante video | **TSK-S4-53** | Video en la Landing Page | Configurar el identificador QbSAPVPGZsU y su miniatura en la sección de demostración, conservando la carga del reproductor al pulsar el botón. | 2 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-05** | Demostración del producto mediante video | **TSK-S4-54** | Validación de reproducción | Comprobar la reproducción del video en el sitio publicado y su disponibilidad para visitantes sin iniciar sesión. | 1 h | Tejada Pumacayo, Yamil Jared | Done |
+
+**Total estimado: 218 horas para 54 tareas.** Los **128 Story Points** de la planificación corresponden a las historias; las horas detallan la estimación de sus tareas y no implican una conversión entre ambas unidades.
+
+---
+
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
+
+Durante el **Sprint 4** se avanzó en la integración de la Web Application con los servicios del backend para gestionar suscripciones, socios y asesores, gastos de campaña y seguimiento agronómico. En el recorrido del agricultor se muestran los egresos registrados y el cálculo del punto de equilibrio; en el del directivo, la vinculación de socios y agrónomos y la preparación de lotes; y en el del asesor, la consulta de parcelas asignadas, reportes e inspecciones. La Landing Page incorporó la demostración del producto y la actualización de los integrantes del equipo.
+
+**Video de navegación del Sprint 4**
+
+El video presenta los recorridos de la Web Application para agricultores, directivos de cooperativas y asesores agronómicos.
+
+![Video de navegación de SumaqAgro — Sprint 4](assets/img/chapter-5/sprint-4/img-navigation-sprint-4.png)
+
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
+
+##### Landing Page
+
+En este sprint se incorporó el video **About-the-Product** en la sección de demostración y se actualizó la presentación del equipo con **Alexis Torres** y **Gustavo Olivares**. La Landing Page reúne la propuesta de valor, las soluciones, los planes y la información de Dymbia. También incluye el espacio **About-the-Team**, que en la captura presentada muestra el aviso de próxima disponibilidad.
+
+###### 1. Inicio y propuesta de valor
+
+La portada presenta SumaqAgro como una herramienta para monitorear cultivos de papa y café, conocer sus costos y documentar la calidad de la cosecha. Incluye accesos a los planes, la demostración del producto y el inicio de sesión, junto con el selector de idioma.
+
+![img-1.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-1.png)
+
+###### 2. Presentación de la plataforma y del problema
+
+Se muestra una vista de referencia del panel agrícola y se explican los problemas que aborda el producto: detección tardía de riesgos, gastos dispersos y falta de registros de calidad. Las cifras del sector se presentan acompañadas de sus fuentes.
+
+![img-2.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-2.png)
+
+###### 3. Soluciones para cada segmento
+
+La sección organiza la oferta en cuatro herramientas: monitoreo de vigor y humedad, contabilidad de costos, certificación de cosechas y atención agronómica. Los controles superiores permiten seleccionar el contenido para agricultores, cooperativas o asesores.
+
+![img-3.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-3.png)
+
+###### 4. Explicación del uso de SumaqAgro
+
+El recorrido se resume en tres pasos: registrar la parcela, consultar la información satelital y utilizar los costos y certificados para tomar decisiones. Una imagen de la vista de salud del cultivo acompaña la explicación y permite reconocer la interfaz de la aplicación.
+
+![img-4.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-4.png)
+
+###### 5. Video About-the-Product
+
+Se incorporó el video **About-the-Product** para presentar el funcionamiento de SumaqAgro, desde el registro de una parcela hasta la emisión de un certificado. La sección muestra la miniatura y el botón que permite iniciar la reproducción dentro de la Landing Page, como parte de la **US-05**.
+
+![img-5.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-5.png)
+
+###### 6. Presentación de los segmentos objetivo
+
+La sección «¿A quién ayudamos?» distingue a agricultores independientes, cooperativas y asociaciones, y asesores técnicos. La captura muestra el contenido de cooperativas, centrado en compartir información de productores y cosechas, junto con los controles de selección y pausa de la presentación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-6.png)
+
+###### 7. Planes y modalidades de suscripción
+
+Se presentan los planes Semilla, Cooperativa Pro y Asesor Técnico con sus precios, límites y herramientas incluidas. El visitante puede comparar las opciones mensuales y anuales y dispone de un botón de elección para continuar con la contratación en la aplicación.
+
+![img-7.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-7.png)
+
+###### 8. Metas de impacto y testimonios
+
+La página reúne las metas de reducción de pérdidas, ahorro de tiempo y ampliación de la supervisión agrícola, junto con las tarjetas de testimonios. Esta sección comunica los beneficios esperados del producto; las cifras se presentan como metas y no como resultados medidos durante el sprint.
+
+![img-8.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-8.png)
+
+###### 9. Presentación de Dymbia y actualización del equipo
+
+Se presenta la misión y visión de Dymbia y se actualizaron las tarjetas del equipo para incluir a **Alexis Torres** y **Gustavo Olivares**, junto con **Yamil Tejada**, **Miguel Sanca** y **Cristina Yarleque**. Las tarjetas muestran la fotografía, el nombre, el rol y el acceso a GitHub de cada integrante.
+
+![img-9.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-9.png)
+
+###### 10. Espacio About-the-Team y preguntas frecuentes
+
+El bloque «Conoce a Dymbia» está destinado al video **About-the-Team**, sobre los integrantes y la construcción de SumaqAgro. En esta captura aparece el aviso «Video disponible pronto». Debajo se muestran las preguntas frecuentes sobre sensores, conectividad, cultivos, información satelital, planes y privacidad.
+
+![img-10.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-10.png)
+
+###### 11. Selección de perfil y enlaces de cierre
+
+El cierre permite elegir entre agricultor, cooperativa y asesor, y muestra el plan correspondiente; en la captura está seleccionado el Plan Semilla. El pie de página reúne accesos al producto, información del equipo, soporte, redes y políticas de términos de servicio, privacidad y cookies.
+
+![img-11.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-11.png)
+
+
+##### Web Application
+
+##### 1. Farmer
+
+Las capturas presentan el recorrido del agricultor en la Web Application: registro de parcelas, consulta del cultivo, seguimiento de campañas y gastos, atención agronómica y gestión de su cuenta y suscripción.
+
+###### 1.1. Consulta de alertas agroclimáticas
+
+El agricultor selecciona la Parcela El Mirador y consulta la información de su región, Lurín. La pantalla muestra que no hay alertas, pronósticos ni boletines registrados y ofrece la opción de importar el pronóstico de cinco días.
+
+![img-1-agricultural-alerts.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-agricultural-alerts.png)
+
+###### 1.2. Bandeja de consultas al asesor
+
+La vista reúne los reportes de plagas y permite filtrarlos por parcela, severidad y estado, además de acceder a inspecciones y recetas técnicas. En la captura no hay casos registrados y se informa que la parcela todavía no tiene un asesor asignado.
+
+![img-1-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-consult-the-advisor.png)
+
+###### 1.3. Salud del cultivo y observación satelital
+
+Se muestra el polígono de la parcela sobre el mapa, con NDVI seleccionado y controles de capa y opacidad. El panel presenta NDVI 0.21, NDWI 0.06 y una captura de Landsat 8 de abril de 2022; el aviso de nubosidad de 99.9 % indica que estos valores deben interpretarse con cautela.
+
+![img-1-crop-health.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-crop-health.png)
+
+###### 1.4. Consulta de la campaña agrícola
+
+La campaña 2026-II de papa Canchán aparece en curso con tres gastos registrados y una inversión de S/ 9,300.00. Se muestran el rendimiento, el costo por hectárea y el precio de equilibrio, junto con las opciones de editar, exportar el reporte y cerrar la campaña.
+
+![img-1-my-campaigns.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-campaigns.png)
+
+###### 1.5. Gastos registrados por categoría
+
+El libro financiero presenta S/ 2,000.00 en insumos, S/ 7,200.00 en mano de obra y S/ 100.00 en transporte, que suman S/ 9,300.00. La tabla detalla cada movimiento y permite filtrar por categoría; a la derecha se encuentra el campo de rendimiento esperado para calcular el punto de equilibrio.
+
+![img-1-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-expenses-and-earnings.png)
+
+###### 1.6. Suscripción activa e historial de pagos
+
+La cuenta muestra el Plan Semilla activo, con facturación mensual de S/ 49.00 y una cuota de cuatro parcelas. Se visualizan las fechas del periodo, un pago con estado completado y el acceso a su recibo, además de las opciones de cambiar de plan y cancelar la renovación.
+
+![img-1-my-subscription.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-subscription.png)
+
+###### 1.7. Datos iniciales para registrar una parcela
+
+El primer paso del registro recoge el nombre de la parcela, cultivo, variedad, región, fecha estimada de siembra y área declarada. La captura muestra los datos de El Mirador con papa Canchán y el botón para continuar a la delimitación del terreno en el mapa.
+
+![img-1-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-register-plot.png)
+
+###### 1.8. Configuración de la cuenta y ayuda
+
+La cuenta del agricultor reúne sus datos personales y de contacto, con acceso a la edición del perfil y al flujo de recuperación de contraseña. También permite seleccionar el idioma de la aplicación y acceder a los manuales de ayuda.
+
+![img-1-settings-and-help.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-settings-and-help.png)
+
+###### 1.9. Formulario de reporte de plagas
+
+El agricultor prepara un reporte para la Parcela El Mirador, describe la presencia de plagas y selecciona severidad alta. El formulario presenta el botón de envío y el acceso a la bandeja de reportes para continuar el seguimiento del caso.
+
+![img-2-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-consult-the-advisor.png)
+
+###### 1.10. Reporte de costos y estimación de ganancia
+
+El reporte muestra un punto de equilibrio de S/ 93.00 por saco y un costo de S/ 6,038.96 por hectárea. Con un precio ofrecido de S/ 107.00 y un rendimiento de 100 sacos, la pantalla estima una ganancia de S/ 1,400.00 y ofrece la exportación del reporte.
+
+![img-2-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-my-expenses-and-earnings.png)
+
+###### 1.11. Cálculo del punto de equilibrio
+
+Tras registrar un rendimiento esperado de 100 sacos, la vista de gastos muestra un precio mínimo de S/ 93.00 por saco para recuperar la inversión de S/ 9,300.00. El resultado aparece junto al detalle de los tres egresos de la campaña.
+
+![img-2-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-register-plot.png)
+
+###### 1.12. Panel principal del agricultor
+
+El panel de El Mirador reúne el NDVI registrado, la inversión de S/ 9,300.00 y el punto de equilibrio de S/ 93.00 por saco. Incluye accesos al mapa, las campañas y los gastos, y un gráfico de distribución de costos; el espacio del historial NDVI muestra su estado sin datos de evolución.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-main-screen.png)
+
+##### 2. Cooperative director
+
+Las capturas muestran la gestión de la cooperativa desde la cuenta del directivo: registro institucional, incorporación de socios y agrónomos, consulta de parcelas, coordinación de inspecciones, suscripción y preparación de lotes de cosecha.
+
+###### 2.1. Registro de la cooperativa
+
+El directivo completa el nombre legal, el RUC y la región de la organización. La captura presenta los datos de Corp Lima y el botón para registrar la cooperativa desde su cuenta.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-1.png)
+
+###### 2.2. Registro de un socio mediante su correo
+
+El directivo busca una cuenta de productor por correo y la aplicación recupera sus datos para incorporarla al padrón. En el formulario se confirma que la cuenta fue encontrada y se muestra el sector que acompañará el registro del socio.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-2.png)
+
+###### 2.3. Expediente del socio y sus parcelas
+
+El expediente muestra al socio activo, su DNI, sector y la Parcela El Mirador vinculada a su cuenta. En este punto la parcela todavía no tiene asesor; el control de asignación permanece deshabilitado y se indica que debe incorporarse un agrónomo desde la configuración del equipo técnico.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-3.png)
+
+###### 2.4. Preparación de una inspección de campo
+
+La pantalla permite seleccionar un reporte de plagas relacionado con El Mirador e ingresar la fecha y hora de visita. La captura muestra el formulario preparado para programar la inspección y el listado todavía sin inspecciones.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-4.png)
+
+###### 2.5. Incorporación de un agrónomo al equipo técnico
+
+La configuración muestra a Alexandro Caceres dentro del equipo técnico y confirma que se incorporó por contar con una cuenta existente. También se presenta el formulario de invitación por correo y la explicación del registro para agrónomos nuevos.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-5.png)
+
+###### 2.6. Suscripción de la cooperativa
+
+La cuenta presenta Cooperativa Pro activa, con tarifa mensual de S/ 189.00 y cuota de 50 parcelas. El historial muestra un pago completado con referencia de demostración y acceso al comprobante, junto con las opciones de cambiar el plan y cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-6.png)
+
+###### 2.7. Formulario de registro de un lote de cosecha
+
+El directivo prepara el lote 114, seleccionando al socio productor, la Parcela El Mirador, el cultivo de papa andina y la fecha de cosecha. La pantalla ofrece la opción de guardar el lote para iniciar su seguimiento de calidad; el listado aún aparece sin lotes.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-7.png)
+
+###### 2.8. Selección del agrónomo para una parcela
+
+Tras incorporar al asesor al equipo técnico, el expediente permite seleccionar a Alexandro Caceres para la Parcela El Mirador. El botón de asignación está habilitado, mientras la tarjeta todavía indica que la parcela no tiene asesor asignado.
+
+![img-8.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-8.png)
+
+###### 2.9. Confirmación de la inspección programada
+
+La aplicación confirma que la inspección se programó correctamente y presenta el registro asociado a la Parcela El Mirador. La tarjeta muestra el estado «Programada», la fecha y hora de visita y el agrónomo Alexandro Caceres como responsable.
+
+![img-9.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-9.png)
+
+###### 2.10. Panel principal de la cooperativa
+
+El panel de Corp Lima resume un socio activo y un agrónomo con parcelas asignadas. Desde las tarjetas se puede acceder al padrón y a la configuración, mientras el menú reúne las consultas de cultivo, certificados, alertas y reportes de plagas.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-main-screen.png)
+
+##### 3. Agronomic advisor
+
+Las capturas del asesor agronómico presentan la atención de los reportes de plagas, las parcelas asignadas, la consulta satelital y regional, y el seguimiento de las inspecciones. También muestran la administración del perfil y la suscripción del asesor.
+
+###### 3.1. Revisión de reportes de plagas
+
+El asesor consulta el reporte de la Parcela El Mirador enviado por el productor Yamil Tejada. La tarjeta muestra el estado pendiente, severidad alta y la descripción del problema, con accesos al seguimiento del caso y a la programación de una inspección.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-1.png)
+
+###### 3.2. Consulta satelital de la parcela asignada
+
+El asesor visualiza el polígono de El Mirador y puede alternar entre NDVI y NDWI y ajustar la opacidad de la capa. La captura presenta una observación de Landsat 8 de abril de 2022, con NDVI 0.21 y NDWI 0.06, acompañada del aviso de nubosidad elevada.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-2.png)
+
+###### 3.3. Alertas regionales y formulario de boletines
+
+La vista permite consultar la información agroclimática de Lurín y preparar un boletín con título y contenido. En la captura no hay alertas, pronósticos ni boletines registrados; el botón de publicación permanece deshabilitado mientras el formulario está vacío.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-3.png)
+
+###### 3.4. Parcelas asignadas al asesor
+
+El Mirador aparece vinculado activamente al agrónomo, con el nombre del productor y un caso pendiente de atención. Desde la tarjeta se puede abrir la consulta de casos o acceder al monitoreo del cultivo.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-4.png)
+
+###### 3.5. Perfil y datos de contacto del agrónomo
+
+La sección muestra la cuenta de Alexandro Caceres con el rol de asesor agronómico y sus datos personales y de contacto. Incluye accesos para editar la cuenta, solicitar el cambio de contraseña y seleccionar el idioma de la aplicación.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-5.png)
+
+###### 3.6. Suscripción del asesor técnico
+
+La cuenta presenta el Plan Asesor Técnico activo, con tarifa mensual de S/ 89.00 y las fechas del periodo contratado. El historial muestra un pago completado con referencia de demostración y acceso al recibo, además de las opciones de cambiar de plan o cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-6.png)
+
+###### 3.7. Seguimiento de la inspección y registro de hallazgos
+
+El asesor consulta la inspección programada para El Mirador, con su fecha de visita y responsable. La tarjeta incluye un campo para registrar los hallazgos, con un mínimo de diez caracteres, y el botón para completar la visita; en la captura la inspección todavía figura como programada.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-7.png)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
