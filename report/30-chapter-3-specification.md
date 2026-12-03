@@ -112,7 +112,7 @@ La columna de identificadores utiliza las nomenclaturas **US** (*User Story*) e 
 
 ![Jira Product Backlog](assets/img/chapter-3/jira-product-backlog.png)
 
-**Enlace al Tablero del Product Backlog (Jira):** [Tablero Jira - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
+**Enlace al Tablero del Product Backlog (Jira):** [https://sumaq-agro.atlassian.net/…/boards/2/backlog…](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
 
 | Orden | Identificador | Título                                                     | Descripción                                                                                                                                                                                              | Story Points |
 | ----- |---------------| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |

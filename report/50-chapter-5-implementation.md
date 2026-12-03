@@ -142,10 +142,10 @@ A continuación, se especifican la estructura de la organización en GitHub, las
 
 Todos los componentes de software y la documentación del proyecto están agrupados bajo una organización pública en GitHub. Se ha asignado un repositorio independiente para cada producto digital de la solución, incluyendo las suites de pruebas unitarias e integración en el caso de los servicios web:
 
-* **Organización Oficial en GitHub:** https://github.com/dymbia-opensource
+* **Organización Oficial en GitHub:** <https://github.com/dymbia-opensource>
 
 
-* **Repositorio del Landing Page (Sitio Web Estático):** https://github.com/dymbia-opensource/sumaqAgro-landing-page
+* **Repositorio del Landing Page (Sitio Web Estático):** <https://github.com/dymbia-opensource/sumaqAgro-landing-page>
 
 
 * **Repositorio de Web Services (RESTful API backend):**  *Próximamente*
@@ -154,7 +154,7 @@ Todos los componentes de software y la documentación del proyecto están agrupa
 * **Repositorio de Frontend Web Application:**  *Próximamente*
 
 
-* **Repositorio del Informe del Proyecto (Project Report):**  https://github.com/dymbia-opensource/sumaqAgro-report
+* **Repositorio del Informe del Proyecto (Project Report):**  <https://github.com/dymbia-opensource/sumaqAgro-report>
 
 
 ---
@@ -470,7 +470,7 @@ En esta sección se detalla el **Sprint Backlog** correspondiente al **Sprint 1*
 
 
 **URL Público del Tablero:**
-[Tablero Jira - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
+[https://sumaq-agro.atlassian.net/…/boards/2/backlog…](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
 
 ##### Tabla de Descomposición de Historias de Usuario y Tareas Técnicas (Sprint Backlog 1)
 
@@ -575,7 +575,7 @@ Para evidenciar el correcto comportamiento de los componentes interactivos, el m
   ![Captura del Video Demostrativo de Navegación](assets/img/chapter-5/video-preview-landing-page.png)
 
 * **Enlace de Reproducción (Microsoft Stream):**
-  [Video "Video de Exposición AV1"](https://goo.su/pK90M9)
+  <https://goo.su/pK90M9>
 
 ---
 
@@ -928,7 +928,7 @@ Para evidenciar el funcionamiento de la Web Application de SumaqAgro, se present
 
 ![Vista Previa del Video Demostrativo](assets/img/chapter-5/img-about-the-product-app.png)
 
-* **Enlace de Reproducción (Microsoft Stream):** [Video "Video de Exposición AV1"](https://upcedupe-my.sharepoint.com/personal/u202422128_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202422128%5Fupc%5Fedu%5Fpe%2FDocuments%2FRecording%2D20261009%5F092557%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E418bacb5%2D22ff%2D4d75%2Daa54%2Db24e02149c8b)
+* **Enlace de Reproducción (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/…/stream.aspx…](https://upcedupe-my.sharepoint.com/personal/u202422128_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202422128%5Fupc%5Fedu%5Fpe%2FDocuments%2FRecording%2D20261009%5F092557%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E418bacb5%2D22ff%2D4d75%2Daa54%2Db24e02149c8b)
 
 
 #### 5.2.2.6. Services Documentation Evidence for Sprint Review
@@ -1078,8 +1078,8 @@ La Web Application dispone de los siguientes dominios:
 
 | Tipo | Dirección |
 | :--- | :--- |
-| Dominio principal | https://sumaqagro-appweb.web.app |
-| Dominio alternativo | https://sumaqagro-appweb.firebaseapp.com |
+| Dominio principal | <https://sumaqagro-appweb.web.app> |
+| Dominio alternativo | <https://sumaqagro-appweb.firebaseapp.com> |
 
 ###### Evidencia de publicación en Firebase Hosting
 
@@ -1109,7 +1109,7 @@ El comando de inicio utiliza el puerto asignado por Render y permite atender pet
 
 La URL base configurada para el servicio es:
 
-**https://sumaqagro-fake-api.onrender.com/api/v1/db**
+**<https://sumaqagro-fake-api.onrender.com/api/v1/db>**
 
 ![fake-api](assets/img/chapter-5/sprint-2/img-fake-api.png)
 
@@ -1253,7 +1253,7 @@ La documentación OpenAPI (TS-06) y el video demostrativo (US-05) son responsabi
 El objetivo principal del **Sprint 3** es construir y documentar la primera versión de los RESTful Web Services de SumaqAgro con persistencia en MySQL y autenticación JWT, y adaptar la Web Application a los nuevos flujos de autenticación, suscripción, perfil y cooperativa. Las historias seleccionadas se descompusieron en **52 tareas** (201 horas), complementadas con **3 tareas transversales** (12 horas), sumando una estimación total de **213 horas**. El seguimiento se realizó en el tablero de Jira Software del proyecto.
 
 **URL Público del Tablero:**
-[Tablero Jira - SumaqAgro (Sprint 3)](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2)
+[https://sumaq-agro.atlassian.net/…/boards/2](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2)
 
 El estado de cada tarea refleja el avance registrado en los repositorios al cierre del sprint: **Done** indica que la funcionalidad está integrada en la rama `develop`; **To-Review** indica que la funcionalidad está publicada en su rama `feature/*` y pendiente de revisión e integración; **In-Process** indica trabajo iniciado sin rama publicada completa; y **To-do** indica trabajo aún no iniciado.
 
@@ -1553,7 +1553,7 @@ Suscripción al plan Semilla e historial de pagos.
 
 El recorrido parte de la Landing Page, muestra el catálogo de planes y continúa en la aplicación con el ingreso y la selección de rol. Para el tramo autenticado, la grabación debe mostrar un flujo completo con una cuenta de demostración, por ejemplo, el registro y la consulta posterior de una parcela o de un socio de cooperativa.
 
-**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/…?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ---
 
@@ -1563,9 +1563,9 @@ Los RESTful Web Services incorporan SpringDoc OpenAPI para exponer los contratos
 
 ![img-swagger.png](assets/img/chapter-5/sprint-3/swagger-img.png)
 
-- **Repositorio de Web Services** [sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform)
-- **Documentación del entorno configurado** [Swagger UI en Render](https://sumaq-agro-platform.onrender.com/swagger-ui/index.html) y [OpenAPI JSON en Render](https://sumaq-agro-platform.onrender.com/v3/api-docs).
-- **Documentación para ejecución local** [Swagger UI local](http://localhost:8080/swagger-ui/index.html) y [OpenAPI JSON local](http://localhost:8080/v3/api-docs).
+- **Repositorio de Web Services** <https://github.com/dymbia-opensource/sumaq-agro-platform>
+- **Documentación del entorno configurado** <https://sumaq-agro-platform.onrender.com/swagger-ui/index.html> y <https://sumaq-agro-platform.onrender.com/v3/api-docs>.
+- **Documentación para ejecución local** <http://localhost:8080/swagger-ui/index.html> y <http://localhost:8080/v3/api-docs>.
 
 ##### Operaciones por Bounded Context
 
@@ -1618,10 +1618,10 @@ Se probó la operación `POST /api/v1/tokens` en Swagger UI con una cuenta de de
 
 | Commit | Fecha | Evidencia |
 | :--- | :--- | :--- |
-| [`29d88a3`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/29d88a3) | 06/11/2026 | Incorpora el controlador REST para la emisión del token de sesión. |
-| [`a9f341d`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a9f341d) | 06/11/2026 | Incorpora el controlador REST de registro de cuentas. |
-| [`1527e9f`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1527e9f) | 08/11/2026 | Incorpora los endpoints REST de perfiles. |
-| [`2647bfc`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2647bfc) | 12/11/2026 | Añade anotaciones Swagger para las operaciones de importación y consulta satelital en la rama `feature/crop-agromonitoring-satellite`. |
+| [https://github.com/…/commit/29d88a3](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/29d88a3) | 06/11/2026 | Incorpora el controlador REST para la emisión del token de sesión. |
+| [https://github.com/…/commit/a9f341d](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a9f341d) | 06/11/2026 | Incorpora el controlador REST de registro de cuentas. |
+| [https://github.com/…/commit/1527e9f](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1527e9f) | 08/11/2026 | Incorpora los endpoints REST de perfiles. |
+| [https://github.com/…/commit/2647bfc](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2647bfc) | 12/11/2026 | Añade anotaciones Swagger para las operaciones de importación y consulta satelital en la rama `feature/crop-agromonitoring-satellite`. |
 
 ---
 
@@ -1632,20 +1632,20 @@ La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. 
 ##### Landing Page en Cloudflare Pages
 
 1. Se reorganizó el sitio estático bajo el directorio `public/`, con sus páginas legales, estilos, scripts y recursos.
-2. La versión [`v3.2.0`](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [`752c5f9`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
+2. La versión [https://github.com/…/tree/v3.2.0](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [https://github.com/…/commit/752c5f9](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
 3. Se comprobó el acceso al sitio publicado y el destino de **Sign In**, que conduce a Firebase Hosting. La captura del panel muestra un despliegue de producción desde `main`, con el commit `9635011`, procedente de `release/v3.0.1`; por ello, no acredita por sí sola el despliegue de `v3.2.0`.
    ![img-cloudflare.png](assets/img/chapter-5/sprint-3/despliegue/img-cloudflare.png)
 ##### Web Application en Firebase Hosting
 
 1. El proyecto `sumaqagro-appweb` está vinculado mediante `.firebaserc`. La compilación con `npm run build` genera el contenido en `dist/sumaqAgro-appweb/browser`, directorio indicado en `firebase.json`.
 2. La publicación usa `firebase deploy --only hosting`. Firebase redirige las rutas internas a `index.html`, de modo que Angular resuelva enlaces como `/demo-access`.
-3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
+3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [https://github.com/…/commit/e70e5ff](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
    ![img-firebase.png](assets/img/chapter-5/sprint-3/despliegue/img-firebase.png)
 
 
 ##### RESTful Web Services en Render
 
-1. El commit [`6526e03`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
+1. El commit [https://github.com/…/commit/6526e03](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
 2. Para usar la conexión MySQL de producción se debe activar el perfil con `SPRING_PROFILES_ACTIVE=prod`. Este perfil lee las variables de entorno de la base de datos, JWT, CORS y AgroMonitoring. `FRONTEND_ORIGIN` debe coincidir con el origen publicado de Firebase.
 3. El panel de Render muestra un despliegue exitoso desde el commit `2bfab12` y los registros indican que el servicio quedó disponible. Además, `POST /api/v1/tokens` respondió con HTTP `200` en Swagger UI, como se evidencia en la sección 5.2.3.6.
    ![img-rende.png](assets/img/chapter-5/sprint-3/despliegue/img-rende.png)
@@ -1659,9 +1659,9 @@ El servidor flexible de Azure Database for MySQL aparece en estado `Ready` y tie
 
 | Componente | Ruta |
 | :--- | :--- |
-| Landing Page | https://sumaqagro-landing-page.pages.dev/ |
-| Web Application | https://sumaqagro-appweb.web.app/demo-access |
-| RESTful Web Services (Render / Swagger UI) | https://sumaq-agro-platform.onrender.com/swagger-ui/index.html |
+| Landing Page | <https://sumaqagro-landing-page.pages.dev/> |
+| Web Application | <https://sumaqagro-appweb.web.app/demo-access> |
+| RESTful Web Services (Render / Swagger UI) | <https://sumaq-agro-platform.onrender.com/swagger-ui/index.html> |
 | Base de datos (Azure MySQL) | `sumaqagro-mysql.mysql.database.azure.com:3306` |
 
 ---
@@ -1771,11 +1771,11 @@ La demostración del producto en la Landing Page (US-05) es una responsabilidad 
 
 | Team Member (Last Name, First Name) | GitHub Username | Aspect 1: IAM | Aspect 2: Subscriptions & Mercado Pago | Aspect 3: Farming & Shared Kernel | Aspect 4: Crop & AgroMonitoring | Aspect 5: Profiles & Cooperatives | Aspect 6: Certification |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Olivares Lao, Gustavo Alonso** | [GeGuMaGu25](https://github.com/GeGuMaGu25) | **C** | **L** | **C** | **C** | **C** | **C** |
-| **Sanca Condori, Miguel** | [MiguelSanca](https://github.com/MiguelSanca) | **L** | **C** | **L** | **C** | **C** | **C** |
-| **Tejada Pumacayo, Yamil Jared** | [YamilTejada](https://github.com/YamilTejada) | **C** | **C** | **C** | **L** | **C** | **C** |
-| **Torres Huaman, Alexis Calin** | [ALEXIS-TORRES-1301](https://github.com/ALEXIS-TORRES-1301) | **C** | **C** | **C** | **C** | **C** | **L** |
-| **Yarleque Ruiz, Cristina Marcela** | [Cris06luna](https://github.com/Cris06luna) | **C** | **C** | **C** | **C** | **L** | **C** |
+| **Olivares Lao, Gustavo Alonso** | <https://github.com/GeGuMaGu25> | **C** | **L** | **C** | **C** | **C** | **C** |
+| **Sanca Condori, Miguel** | <https://github.com/MiguelSanca> | **L** | **C** | **L** | **C** | **C** | **C** |
+| **Tejada Pumacayo, Yamil Jared** | <https://github.com/YamilTejada> | **C** | **C** | **C** | **L** | **C** | **C** |
+| **Torres Huaman, Alexis Calin** | <https://github.com/ALEXIS-TORRES-1301> | **C** | **C** | **C** | **C** | **C** | **L** |
+| **Yarleque Ruiz, Cristina Marcela** | <https://github.com/Cris06luna> | **C** | **C** | **C** | **C** | **L** | **C** |
 
 *Leyenda: **L** = Leader (Líder del Aspecto Técnico); **C** = Collaborator (Colaborador en el Desarrollo).*
 
@@ -1864,7 +1864,7 @@ El video presenta los recorridos de la Web Application para agricultores, direct
 
 ![Video de navegación de SumaqAgro — Sprint 4](assets/img/chapter-5/sprint-4/img-navigation-sprint-4.png)
 
-**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/…?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ##### Landing Page
 
@@ -2217,9 +2217,9 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
 
-Link de las entrevistas: https://tinyurl.com/svt4dhct
+Link de las entrevistas: <https://tinyurl.com/svt4dhct>
 
-Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQCz4eMNTPGrSKh3Ney3ffn4Aa681I6M-RU6GS_-rwUFCgw?e=fqgrEb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+Enlace directo en Microsoft Stream: [https://upcedupe-my.sharepoint.com/:v:/…?e=fqgrEb](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQCz4eMNTPGrSKh3Ney3ffn4Aa681I6M-RU6GS_-rwUFCgw?e=fqgrEb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ### Entrevista 1 – Agricultor de papa (Segmento 1)
 
@@ -2231,7 +2231,7 @@ Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_
 | Ocupación | Agricultor de papa              |
 | Fecha de entrevista | 14/11/2026                      |
 | Duración | 09:07                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct) |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct> |
 | Minutaje | 00:00 – 09:07                   |
 
 #### Captura de la entrevista
@@ -2260,7 +2260,7 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 | Ocupación                        | Ingeniero agrónomo y asesor técnico independiente |
 | Fecha de entrevista              | 14/11/2026                                        |
 | Duración                         | 05:15                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)                    |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>                    |
 | Minutaje                         | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
@@ -2289,7 +2289,7 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 | **Ocupación**           | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
 | **Duración**            | 06:05                                                  |
-| **URL del video**       | (https://tinyurl.com/svt4dhct)                         |
+| **URL del video**       | <https://tinyurl.com/svt4dhct>                         |
 | **Timing**              | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
@@ -2318,7 +2318,7 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 | **Ocupación**           | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
 | **Duración**            | 04:55                                      |
-| **URL del video**       | (https://tinyurl.com/svt4dhct)             |
+| **URL del video**       | <https://tinyurl.com/svt4dhct>             |
 | **Timing**              | 20:25 - 25:20                              |
 
 **Screenshot del video:**
@@ -2347,7 +2347,7 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 | Ocupación                        | Asesor técnico independiente    |
 | Fecha de entrevista              | 14/11/2026                      |
 | Duración                         | 06:20                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>  |
 | Minutaje                         | 25:20 – 31:40                   |
 
 #### Captura de la entrevista
@@ -2376,7 +2376,7 @@ Finalmente, manifestó su disposición para utilizar SumaqAgro en sus actividade
 | Ocupación                        | Productor agrícola              |
 | Fecha de entrevista              | 25/11/2026                      |
 | Duración                         | 6:59                            |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>  |
 | Minutaje                         | 31:40 - 38:39                   |
 
 #### Captura de la entrevista
@@ -2539,7 +2539,7 @@ El video "About the Product" presenta la propuesta de valor de SumaqAgro, el pro
 | **Duración** | 1 minuto 45 segundos |
 | **Fecha de Grabación** | 15/11/2026 |
 | **URL YouTube** | [https://youtu.be/QbSAPVPGZsU](https://youtu.be/QbSAPVPGZsU) |
-| **URL Microsoft Stream** | [Video About-the-Product en Microsoft Stream](https://upcedupe-my.sharepoint.com/personal/u20241e417_upc_edu_pe/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fupcedupe-my.sharepoint.com%2Fpersonal%2Fu20241e417_upc_edu_pe%2Fdocuments%2Fvideo+project+5.mp4%3Fweb%3D1&correlation=d6324fa2-10ee-e000-3696-d4d5f11b65eb&Type=item&name=4d49010d-13d2-4a1e-99b9-1143a1033fdc&listItemId=144&listItemUniqueId=83413582-5dac-44f5-9849-855dd2146e07&allowautoredirecttosource=true) |
+| **URL Microsoft Stream** | [https://upcedupe-my.sharepoint.com/…/AccessDenied.aspx…](https://upcedupe-my.sharepoint.com/personal/u20241e417_upc_edu_pe/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fupcedupe-my.sharepoint.com%2Fpersonal%2Fu20241e417_upc_edu_pe%2Fdocuments%2Fvideo+project+5.mp4%3Fweb%3D1&correlation=d6324fa2-10ee-e000-3696-d4d5f11b65eb&Type=item&name=4d49010d-13d2-4a1e-99b9-1143a1033fdc&listItemId=144&listItemUniqueId=83413582-5dac-44f5-9849-855dd2146e07&allowautoredirecttosource=true) |
 
 **Screenshot del video:**
 
