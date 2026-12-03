@@ -2217,9 +2217,10 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
 
-Link de las entrevistas: https://tinyurl.com/sumaqagro
+Link de las entrevistas: https://tinyurl.com/svt4dhct
 
-Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQDdYvzFj0ESTKQL2tU1jv8GAVEMoWohiTJT4mc9ccfQmCo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fNBRMV
+Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQCz4eMNTPGrSKh3Ney3ffn4Aa681I6M-RU6GS_-rwUFCgw?e=fqgrEb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
 ### Entrevista 1 – Agricultor de papa (Segmento 1)
 
 | Campo | Información                     |
@@ -2230,7 +2231,7 @@ Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_
 | Ocupación | Agricultor de papa              |
 | Fecha de entrevista | 14/11/2026                      |
 | Duración | 09:07                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct) |
 | Minutaje | 00:00 – 09:07                   |
 
 #### Captura de la entrevista
@@ -2259,7 +2260,7 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 | Ocupación                        | Ingeniero agrónomo y asesor técnico independiente |
 | Fecha de entrevista              | 14/11/2026                                        |
 | Duración                         | 05:15                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)                    |
 | Minutaje                         | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
@@ -2288,7 +2289,7 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 | **Ocupación**           | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
 | **Duración**            | 06:05                                                  |
-| **URL del video**       | (https://tinyurl.com/sumaqagro)                        |
+| **URL del video**       | (https://tinyurl.com/svt4dhct)                         |
 | **Timing**              | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
@@ -2317,7 +2318,7 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 | **Ocupación**           | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
 | **Duración**            | 04:55                                      |
-| **URL del video**       | (https://tinyurl.com/sumaqagro)            |
+| **URL del video**       | (https://tinyurl.com/svt4dhct)             |
 | **Timing**              | 20:25 - 25:20                              |
 
 **Screenshot del video:**
@@ -2346,7 +2347,7 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 | Ocupación                        | Asesor técnico independiente    |
 | Fecha de entrevista              | 14/11/2026                      |
 | Duración                         | 06:20                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
 | Minutaje                         | 25:20 – 31:40                   |
 
 #### Captura de la entrevista
@@ -2374,13 +2375,13 @@ Finalmente, manifestó su disposición para utilizar SumaqAgro en sus actividade
 | Distrito                         | Huanuco                         |
 | Ocupación                        | Productor agrícola              |
 | Fecha de entrevista              | 25/11/2026                      |
-| Duración                         | 5:10                            |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
-| Minutaje                         | 31:40 - 36:50                   |
+| Duración                         | 6:59                            |
+| URL del video (Microsoft Stream) | (https://tinyurl.com/svt4dhct)  |
+| Minutaje                         | 31:40 - 38:39                   |
 
 #### Captura de la entrevista
 
-falta
+![Juan](assets/img/chapter-5/validation-interviews/validacion-6.png)
 
 #### Resumen de Respuestas
 
@@ -2421,7 +2422,7 @@ El alcance de esta evaluación comprende la revisión de la experiencia de los u
 8.  Visualizar la evolución histórica de los indicadores satelitales de una parcela.
 9.  Valorar los registros e informes digitales para el seguimiento de visitas técnicas y recomendaciones.
 
-No están incluida en esta versión de la evaluación las siguiente tarea:
+No está incluida en esta versión de la evaluación la siguiente tarea:
 
 Consulta al asesor y envío de foto de plaga
 
@@ -2478,12 +2479,11 @@ Problema:
 Mateo (Segmento 1) indicó que, antes de tomar una decisión, revisaría si el aviso corresponde a su zona y si continúa vigente, y consideró importante que las alertas incluyan recomendaciones sobre las acciones a realizar y el tiempo durante el cual debe mantenerse atento a una posible afectación del cultivo. Juan José (Segmento 1) añadió que las alertas deben ser fáciles de entender. 
 
 
-![1](assets/img/chapter-5/heuristics/heuristic-2.png)
+![2](assets/img/chapter-5/heuristics/heuristic-2.png)
 
 Recomendación:
 
 Incluir en cada alerta la zona afectada, la fecha y hora de emisión, la vigencia (o fecha estimada de fin), el estado (vigente / finalizada) y el tiempo de atención recomendado, junto con las medidas a seguir redactadas en lenguaje sencillo.
-
 
 ---
 
@@ -2500,7 +2500,7 @@ Los dos asesores entrevistados (Segmento 3) coincidieron en la necesidad de cont
 Valeria recomendó incorporar un historial de visitas técnicas y que los registros estén relacionados con cada parcela, para conocer qué problemas se identificaron antes y qué acciones se recomendaron. 
 Esta necesidad se expresó como recomendación de mejora, por lo que indica que el historial no resultó evidente durante la sesión.
 
-![1](assets/img/chapter-5/heuristics/heuristic-3.png)
+![3](assets/img/chapter-5/heuristics/heuristic-3.png)
 
 Recomendación:
 
@@ -2518,7 +2518,7 @@ Problema:
 
 Los dos entrevistados del Segmento 2 coinciden en la necesidad de generar reportes y obtener la información fuera de la plataforma. Diego solicitó reportes de producción y calidad, exportar información a Excel y consultar rápidamente los registros de cada productor. Camila solicitó la generación automática de reportes, la descarga de certificados y la consulta del historial de cada productor. Actualmente ambos gestionan la información con archivos de Excel y documentos físicos, por lo que la exportación a Excel evita la doble digitación. 
 
-![1](assets/img/chapter-5/heuristics/heuristic-4.png)
+![4](assets/img/chapter-5/heuristics/heuristic-4.png)
 
 Recomendación:
 
