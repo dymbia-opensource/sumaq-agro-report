@@ -2132,6 +2132,110 @@ El asesor consulta la inspección programada para El Mirador, con su fecha de vi
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
+Durante el Sprint 4, se documentaron operaciones REST de recuperación de contraseña, gestión de cooperativas y asesores, suscripciones y pagos, libro financiero, alertas agroclimáticas y certificación de cosechas. El backend de SumaqAgro se implementa en Java con Spring Boot. La especificación OpenAPI se consulta mediante Swagger UI.
+
+- **Swagger UI local** — <http://localhost:8080/swagger-ui/index.html>
+- **Especificación OpenAPI local** — <http://localhost:8080/v3/api-docs>
+- **Repositorio de Web Services** — <https://github.com/dymbia-opensource/sumaq-agro-platform>
+
+##### Operaciones documentadas por bounded context
+
+Las rutas son relativas a `/api/v1`. Por ejemplo, para consultar un libro de campaña se llama a `GET http://localhost:8080/api/v1/crop-campaigns/12/campaign-ledger`. Las operaciones protegidas requieren un token Bearer y los cuerpos indicados como JSON se envían con `Content-Type: application/json`. Los ejemplos se abrevian y usan datos ficticios. La especificación contiene los esquemas completos.
+
+###### IAM
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/requestReset> |
+| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
+
+###### Profiles
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
+| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getInvitations> |
+| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
+| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
+| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
+| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getMembers> |
+| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
+
+###### Subscriptions
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <http://localhost:8080/swagger-ui/index.html#/Plans/getAllPlans> |
+| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
+| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
+| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/confirmPayment> |
+| US-24, TS-07 | Recibir notificación del proveedor | `POST /payment-notifications` | Consulta con `type=payment` y `data.id`, o JSON de notificación de Mercado Pago. | `200 OK`, sin cuerpo. Acusa recibo de la notificación. La activación se comprueba consultando la suscripción. | <https://github.com/dymbia-opensource/sumaq-agro-platform/blob/develop/src/main/java/com/dymbia/sumaqagro/platform/subscriptions/interfaces/rest/PaymentNotificationsController.java> |
+| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMySubscription> |
+| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
+| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMyPayments> |
+
+###### Farming
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <http://localhost:8080/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
+| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <http://localhost:8080/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
+| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
+| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
+| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
+| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
+
+###### Crop
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
+| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
+| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <http://localhost:8080/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
+| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
+| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
+
+###### Certification
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
+| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
+| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/download> |
+| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <http://localhost:8080/swagger-ui/index.html#/Public%20Traceability/verify> |
+
+La sincronización local de **TS-05** envía los egresos individualmente al mismo endpoint de registro. El envío de las alertas por Brevo de **US-47** se activa desde el backend al generarse una alerta que corresponde notificar. El webhook de **TS-07** se documenta con el controlador de Spring Boot. La especificación local consultada no lo muestra.
+
+##### Cambios de contrato y commits del sprint
+
+Las rutas de recuperación pasaron de `/request` y `/reset` a `/requests` y `/resets`. La cancelación usa `/subscriptions/me/cancellation`. La descarga de certificados incorpora `qualityCertificateId` en la ruta y la reasignación de un asesor pasa a `POST /agronomist-assignments/{assignmentId}/reassignments`.
+
+| Commit | Evidencia en el repositorio |
+| --- | --- |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9324cc2> | Documentación OpenAPI de operaciones y recursos de Farming. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de73> | Documentación de operaciones en Swagger y ajustes de acceso. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/570f162> | Ajuste de nombres de rutas y subrecursos REST. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/bd6ae90> | Ajuste de métodos HTTP para operaciones de actualización y acciones. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d124394> | Actualización de las rutas de recuperación de contraseña. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/83e2d49> | Estandarización de rutas de egresos, importaciones y pagos simulados. |
+
+En la especificación local, Swagger enumera `200` para solicitar y restablecer la contraseña y para emitir un certificado. Los controladores de `develop` implementan respectivamente `202`, `204` y `201`, que son los códigos consignados en la tabla.
+
+##### Evidencia de ejecución en Swagger UI
+
+![Vista general de Swagger UI de SumaqAgro](assets/img/chapter-5/sprint-4/services-documentation/swagger-overview.png)
+
+La vista general muestra la API `sumaqagro-backend` en Swagger UI y los grupos de operaciones visibles en la captura, como Users, Harvest Batches y Pest Reports.
+
+![Respuesta del libro financiero de la campaña 1 en Swagger UI](assets/img/chapter-5/sprint-4/services-documentation/swagger-campaign-ledger-response.png)
+
+Se ejecutó `GET /api/v1/crop-campaigns/1/campaign-ledger` en el entorno local. El servidor devolvió `200 OK` con el libro de la campaña, los egresos registrados y un total de inversión de **S/ 965**. En esta ejecución, la respuesta muestra un rendimiento esperado de `0`, un rendimiento real sin valor y un precio de equilibrio de `0`.
+
+![Respuesta de la verificación pública del certificado de calidad en Swagger UI](assets/img/chapter-5/sprint-4/services-documentation/swagger-public-traceability-response.png)
+
+Se ejecutó `GET /api/v1/public/traceability` con el número de certificado `12564` y su hash. El servidor respondió con `200 OK`, `status: ACTIVE` y `authentic: true`. La respuesta identificó el lote `2777` de papa andina de la Parcela Los Sauces, en Junín.
+
+
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
 La entrega TB2 prevé publicar la Web Application en **AWS Amplify Hosting**, los servicios REST en **Amazon ECS Express Mode** y la base de datos en **Amazon Aurora MySQL**, según la configuración de la sección 5.1.4.2. La URL pública de la Landing Page en Cloudflare Pages se registra en la sección 5.1.4.1.
