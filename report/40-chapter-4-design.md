@@ -1511,124 +1511,103 @@ Las políticas del Design-Level EventStorming se implementaron en los RESTful We
 
 ### 4.6.2. Software Architecture Context Diagram
 
-En esta sección se presenta el Diagrama de Contexto del Sistema (Nivel 1 del modelo C4), que delimita las fronteras de la plataforma **SumaqAgro** y muestra cómo se relaciona con sus usuarios y con los servicios externos de terceros que necesita para operar. El modelado se desarrolló con el enfoque *Diagrams as Code*: los cinco diagramas C4 de esta sección se generan desde un solo archivo en Structurizr DSL, guardado en el repositorio del informe en `docs/software-architecture.dsl`.
+El diagrama de contexto (nivel 1 del modelo C4) sitúa a **SumaqAgro Platform** en el centro. La plataforma ayuda a gestionar parcelas y campañas agrícolas, monitorear la salud del cultivo, coordinar la asistencia técnica y certificar lotes de cosecha. La vista muestra a las personas que usan SumaqAgro y a los sistemas externos con los que se comunica.
 
 **Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
 
-![C4 Model - Diagrama de Contexto del Sistema (Nivel 1)](assets/img/chapter-4/c4/c4-system-context-diagram.png)
+![SumaqAgro System Context Diagram](assets/img/chapter-4/c4/c4-context.png)
 
-#### Explicación del Diagrama de Contexto
+#### Actores
 
-El diagrama sitúa en el centro a **SumaqAgro Platform**, plataforma web de agricultura de precisión que no requiere hardware en campo y que integra el monitoreo del cultivo, los costos de campaña, la gestión de cooperativas y la certificación de la cosecha para las cadenas de papa andina y café de especialidad.
+* **Farmer.** Registra y delimita parcelas, lleva el control de los gastos de campaña, monitorea el cultivo y reporta plagas.
+* **Cooperative director.** Administra socios y asesores agronómicos de la cooperativa y certifica lotes de cosecha.
+* **Agronomic advisor.** Atiende reportes de plagas, gestiona inspecciones de campo y emite recetas técnicas.
+* **Visitor.** Consulta las características y planes en el sitio público y puede verificar un certificado de cosecha por código QR sin iniciar sesión.
 
-##### 1. Actores y Usuarios del Dominio
+#### Sistemas externos
 
-* **Agricultural Producer (Productor Agrícola):** Registra y delimita sus parcelas, revisa el vigor (NDVI) y la humedad (NDWI) de su cultivo y el pronóstico del clima, registra los gastos de insumos, jornales y fletes de cada campaña, reporta plagas a su agrónomo y paga su plan *Semilla*.
-* **Cooperative Director (Directivo de Cooperativa):** Registra la cooperativa, administra el padrón de socios y su equipo técnico de agrónomos, asigna un agrónomo a cada parcela de los socios, califica los lotes de cosecha y emite sus certificados de calidad. Paga el plan *Cooperativa Pro*.
-* **Technical Field Advisor (Asesor Técnico de Campo):** Ingeniero agrónomo que atiende los reportes de plagas de las parcelas a su cargo, programa y completa inspecciones de campo, y emite recetas técnicas. Paga el plan *Asesor Técnico*.
-* **Visitor (Visitante):** Persona sin cuenta que navega la Landing Page para conocer la propuesta de valor y los planes, o que escanea el código QR de un certificado para verificar en línea su autenticidad y la procedencia del lote.
-
-##### 2. Sistemas Externos e Integraciones
-
-* **AgroMonitoring API:** Servicio satelital y meteorológico que guarda el polígono de cada parcela y devuelve, mediante JSON sobre HTTPS, las imágenes con los índices NDVI y NDWI y el pronóstico del clima de 5 días. Al importar el pronóstico, el sistema evalúa las temperaturas y la lluvia para emitir alertas regionales de helada y estrés hídrico. Las reglas por caída del NDVI quedan pendientes.
-* **Mercado Pago:** Plataforma de pagos que cobra los planes de suscripción mediante *Checkout Pro*. El sistema crea la preferencia de pago, el usuario paga en Mercado Pago y este confirma cada pago mediante un *webhook*. Antes de activar el plan, el sistema vuelve a consultar el pago en Mercado Pago y verifica el titular, el monto y la moneda.
-* **Brevo:** Servicio de correo transaccional que el sistema usa, mediante su API HTTPS, para enviar el enlace de recuperación de contraseña, la invitación que recibe un agrónomo cuando una cooperativa lo agrega a su equipo técnico y las alertas agroclimáticas graves.
+* **AgroMonitoring API.** Registra los polígonos de las parcelas y proporciona observaciones satelitales, índices NDVI y NDWI y pronósticos meteorológicos.
+* **Esri ArcGIS Online.** Proporciona las imágenes satelitales, los límites geográficos y los nombres de lugares de la vista Satélite híbrido.
+* **OpenStreetMap Standard Tile Service.** Proporciona las teselas del mapa de calles para la delimitación de parcelas y el monitoreo del cultivo.
+* **Mercado Pago.** Procesa los pagos de suscripción mediante Checkout Pro y notifica a SumaqAgro los cambios en su estado.
+* **Brevo.** Envía correos de recuperación de contraseña, invitaciones a asesores y alertas agroclimáticas.
 
 ### 4.6.3. Software Architecture Container Diagrams
 
-En esta sección se presenta el Diagrama de Contenedores (Nivel 2 del modelo C4) de **SumaqAgro**. Muestra las unidades que se despliegan y ejecutan por separado, la responsabilidad de cada una, las tecnologías elegidas y los protocolos con los que se comunican entre sí y con los sistemas externos.
+El diagrama de contenedores (nivel 2 del modelo C4) muestra cómo se distribuyen las responsabilidades de SumaqAgro entre el sitio público, los archivos de la aplicación, el frontend, el backend y la base de datos.
 
-**Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
+**Herramienta utilizada:** Structurizr (Structurizr DSL).
 
-![C4 Model - Diagrama de Contenedores (Nivel 2)](assets/img/chapter-4/c4/c4-container-diagram.png)
+![SumaqAgro Container Diagram](assets/img/chapter-4/c4/c4-containers.png)
 
-#### Asignación de Responsabilidades y Decisiones Tecnológicas
+#### Contenedores
 
-El sistema está conformado por cinco contenedores:
+| Contenedor | Tecnología y responsabilidad |
+| --- | --- |
+| **Website** | Sitio público desarrollado con HTML, CSS y JavaScript y publicado en Cloudflare Pages. Presenta SumaqAgro, sus funciones y sus planes. Sus enlaces de acceso apuntan a **Static Content**. |
+| **Static Content** | Directorio publicado en Firebase Hosting. Entrega al navegador el HTML, CSS, JavaScript y demás recursos compilados de la aplicación Angular. |
+| **Web Application** | Aplicación de una sola página desarrollada con Angular y TypeScript. Gestiona la interacción con los usuarios y la verificación pública de certificados. Usa Leaflet para mostrar mapas y dibujar los límites de las parcelas. |
+| **RESTful Web Service** | Aplicación Java con Spring Boot y Spring Data JPA. Expone la API REST de SumaqAgro y ejecuta la lógica de autenticación, suscripciones, gestión agrícola, monitoreo, asesoría y certificación. |
+| **Database** | Base de datos MySQL que guarda cuentas, suscripciones, registros de cooperativas, parcelas, campañas, observaciones y certificados. |
 
-* **Landing Page:** Sitio web estático desarrollado con HTML5, CSS3 y JavaScript, publicado en Cloudflare Pages. Presenta la propuesta de valor, los planes *Semilla*, *Cooperativa Pro* y *Asesor Técnico* y el video *About the Product*. Sus botones de llamada a la acción llevan a cada segmento a su vista en la Web Application. No se comunica con los RESTful Web Services.
-* **Static Content:** Carpeta con los archivos compilados de la Web Application (HTML, CSS, JavaScript e imágenes), publicada en Firebase Hosting. Desde aquí el navegador de cada usuario descarga la aplicación Angular, incluida la vista pública que abre el visitante al escanear un código QR.
-* **Web Application:** *Single Page Application* desarrollada con Angular 22, TypeScript, Angular Material y ngx-translate, disponible en inglés y español. Se organiza por bounded context y consume los RESTful Web Services enviando el token JWT en cada petición. Los gastos de campaña que el productor registra sin conexión se guardan en una cola local y se envían cuando vuelve la conexión.
-* **RESTful Web Services:** Aplicación desarrollada con Java 27, Spring Boot 4.1, Spring Data JPA y Spring Security, publicada en Render. Contiene la lógica de negocio de los 6 bounded contexts y el Shared Kernel con arquitectura en capas (*interfaces*, *application*, *domain* e *infrastructure*), autentica con tokens JWT, responde los errores con *Problem Details* (RFC 9457) y documenta sus endpoints con OpenAPI (Swagger UI).
-* **Database:** Base de datos relacional MySQL que guarda las tablas de los 6 bounded contexts. Cada bounded context lee y escribe solo sus propias tablas.
+#### Comunicación
 
-#### Protocolos de Interoperabilidad y Comunicación
-
-* **Acceso de Usuarios:** Los usuarios entran por HTTPS. El visitante navega la Landing Page y desde ella pasa al registro en la Web Application; los usuarios registrados cargan la Web Application desde el Static Content.
-* **Web Application a RESTful Web Services:** JSON sobre HTTPS, con el token Bearer JWT en cada petición.
-* **RESTful Web Services a Database:** Controlador JDBC de MySQL.
-* **RESTful Web Services a Servicios Externos:** JSON sobre HTTPS con AgroMonitoring API, Mercado Pago y Brevo. Mercado Pago, además, notifica cada pago llamando a un *webhook* de los RESTful Web Services.
+* Los usuarios cargan la aplicación desde **Static Content** por HTTPS. El visitante también puede llegar a la aplicación mediante un enlace del **Website** o el código QR de un certificado.
+* **Web Application** envía peticiones JSON sobre HTTPS a **RESTful Web Service**. El backend lee y escribe en MySQL mediante JDBC.
+* El navegador carga por HTTPS las teselas de **Esri ArcGIS Online** y **OpenStreetMap** mediante Leaflet. También abre el checkout de **Mercado Pago** con la URL obtenida del backend.
+* **RESTful Web Service** se comunica con **AgroMonitoring API**, **Mercado Pago** y **Brevo**. Mercado Pago envía las notificaciones de pago al backend mediante un *webhook*.
 
 ### 4.6.4. Software Architecture Components Diagrams
 
-En esta sección se presentan los Diagramas de Componentes (Nivel 3 del modelo C4) de los contenedores que contienen lógica: la **Landing Page**, la **Web Application** y los **RESTful Web Services**. Cada diagrama muestra cómo se divide internamente el contenedor, la responsabilidad de cada componente y cómo se relacionan entre sí y con el exterior.
+Los diagramas de componentes (nivel 3 del modelo C4) detallan **Website**, **Web Application** y **RESTful Web Service** en vistas independientes. Cada vista muestra los componentes dentro de su contenedor y las personas, contenedores o sistemas externos con los que se relacionan.
 
-**Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
+**Herramienta utilizada:** Structurizr (Structurizr DSL).
 
-#### 4.6.4.1. Landing Page Container Components Diagram
+El nivel 3 descompone los tres contenedores que tienen componentes de aplicación. **Static Content** corresponde al directorio de Firebase Hosting que distribuye los archivos compilados. **Database** corresponde al almacén relacional MySQL al que accede el backend mediante Spring Data JPA y JDBC. La vista de contenedores documenta ambos almacenes, sus tecnologías y sus relaciones.
 
-La Landing Page es un sitio estático liviano, pensado para cargar rápido en dispositivos móviles con redes rurales 3G/4G.
+#### 4.6.4.1. Website Container Components Diagram
 
-![C4 Model - Diagrama de Componentes de la Landing Page (Nivel 3)](assets/img/chapter-4/c4/c4-components-landing-diagram.png)
+![SumaqAgro Website Component Diagram](assets/img/chapter-4/c4/c4-component-website.png)
 
-##### Desglose de Componentes de la Landing Page:
+* **Navigation & Hero Component.** Presenta la navegación, la propuesta de valor y las llamadas a la acción del sitio.
+* **Pricing & Plans Catalog Component.** Presenta los planes *Semilla*, *Cooperativa Pro* y *Asesor Técnico* para que el visitante pueda comparar sus características.
 
-* **`Navigation & Hero Component`:** Barra de navegación responsiva, propuesta de valor para la papa andina y el café de especialidad, y las llamadas a la acción que abren la Web Application en la vista de cada segmento.
-* **`Pricing & Plans Catalog Component`:** Comparación de los planes *Semilla*, *Cooperativa Pro* y *Asesor Técnico*, con enlace al registro en la Web Application.
+Ambos componentes se implementan con HTML, CSS y JavaScript. La navegación permite llegar a la sección de planes dentro del sitio y ambos componentes enlazan por HTTPS a la página de acceso alojada en **Static Content**.
 
-#### 4.6.4.2. Web Application Container Components Diagram (Angular SPA)
+#### 4.6.4.2. Web Application Container Components Diagram
 
-La Web Application se organiza por bounded context siguiendo DDD. Cada componente del diagrama es una carpeta de `src/app` con las mismas capas: `domain` (entidades y commands), `application` (store con *signals*), `infrastructure` (fachada de la API, endpoints, requests, responses y assemblers) y `presentation` (vistas y componentes). La carpeta `shared` contiene lo que usan todos los contextos.
+![SumaqAgro Web Application Component Diagram](assets/img/chapter-4/c4/c4-component-web-application.png)
 
-![C4 Model - Diagrama de Componentes de la Web Application (Nivel 3)](assets/img/chapter-4/c4/c4-components-webapp-diagram.png)
+| Componente | Responsabilidad |
+| --- | --- |
+| **Account Access** | Registro, inicio de sesión, recuperación de contraseña y estado de sesión. |
+| **Profiles and Cooperative Workspace** | Configuración de perfiles, gestión de cooperativas y socios, y asignación de asesores. |
+| **Subscription and Checkout UI** | Catálogo de planes, acceso al checkout de Mercado Pago, resultado del pago e historial de cobros. |
+| **Plot and Campaign Workspace** | Delimitación de parcelas con Leaflet, gestión de campañas y registro de gastos. |
+| **Crop Monitoring and Advisory UI** | Visualización de índices y pronósticos, alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas. |
+| **Harvest Certification UI** | Gestión de lotes de cosecha y certificados, incluida la verificación pública por código QR. |
+| **Application Shell** | Estructura común de la aplicación, navegación según el rol y selección de idioma. |
 
-##### Desglose de Componentes de la Web Application:
+Los componentes se implementan con Angular y TypeScript y solicitan datos al contenedor **RESTful Web Service** mediante JSON sobre HTTPS. **Application Shell** consulta la sesión de **Account Access** para mostrar la navegación según el rol. **Plot and Campaign Workspace** consulta el cupo de parcelas en **Subscription and Checkout UI**, y **Harvest Certification UI** usa los datos de cooperativas y socios del componente **Profiles and Cooperative Workspace**. **Plot and Campaign Workspace** y **Crop Monitoring and Advisory UI** usan Leaflet para cargar los mapas base de Esri y OpenStreetMap. **Subscription and Checkout UI** abre el checkout alojado en Mercado Pago.
 
-* **`IAM Component`** (`src/app/iam`): Registro, inicio de sesión y recuperación de contraseña. Contiene el *guard* que protege las rutas privadas según la sesión y el rol, y el *interceptor* que agrega el token JWT a cada petición.
-* **`Profiles Component`** (`src/app/profiles`): Configuración de la cuenta, registro de la cooperativa, padrón de socios, equipo técnico de agrónomos y asignación de un agrónomo a cada parcela.
-* **`Subscriptions and Payments Component`** (`src/app/subscriptions`): Catálogo de planes, pago con Mercado Pago, resultado del pago e historial de cobros.
-* **`Field Management Component`** (`src/app/farming`): Registro de parcelas con el mapa para delimitar el polígono (Leaflet), campañas agrícolas y libro de costos con gráficos (Chart.js), incluida la cola de gastos registrados sin conexión.
-* **`Crop Health Component`** (`src/app/crop`): Mapa con los índices NDVI y NDWI (Leaflet), pronóstico del clima, alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas.
-* **`Harvest Certification Component`** (`src/app/certification`): Lotes de cosecha, calificación de calibres de papa y catación de café, certificados de calidad y la vista pública de verificación por código QR.
-* **`Shared Component`** (`src/app/shared`): *Layout* con el menú según el rol, selector de idioma, clases base para llamar a la API y manejo de errores.
+#### 4.6.4.3. RESTful Web Service Container Components Diagram
 
-##### Relaciones entre Componentes:
+![SumaqAgro RESTful Web Service Component Diagram](assets/img/chapter-4/c4/c4-component-restful-web-service.png)
 
-* **Usuarios:** el productor usa Field Management, Crop Health y Subscriptions and Payments; el directivo usa Profiles, Harvest Certification y Subscriptions and Payments; el agrónomo usa Crop Health y Subscriptions and Payments; y el visitante se registra en IAM o verifica un certificado en Harvest Certification.
-* **IAM:** los demás componentes revisan la sesión y el rol del usuario con el *guard* de IAM antes de abrir sus rutas, y Shared lee el rol desde IAM para mostrar el menú que le corresponde.
-* **Lecturas entre contextos:** Crop Health y Profiles leen las parcelas desde el store de Field Management; Harvest Certification lee la cooperativa y sus socios desde Profiles; y Field Management lee el cupo de parcelas del plan desde Subscriptions and Payments.
-* **RESTful Web Services:** cada componente llama solo al componente de su mismo bounded context en el backend, con JSON sobre HTTPS. Subscriptions and Payments, además, lleva al usuario a pagar a Mercado Pago.
+Una sola aplicación Java con Spring Boot expone la API REST. Las cajas con el sufijo **API** representan grupos de controladores Spring MVC que reciben peticiones HTTP y las delegan en los servicios de aplicación. Los adaptadores en Java encapsulan las llamadas HTTP a los servicios externos. El diagrama reúne estas responsabilidades en seis *bounded contexts*.
 
-#### 4.6.4.3. RESTful API Backend Container Components Diagram (Spring Boot)
+| Bounded context | Grupos de controladores REST | Servicios de aplicación | Adaptadores externos |
+| --- | --- | --- | --- |
+| **IAM** | Accounts and Sign-in API, Password Recovery API | Identity and Access Services | Password Reset Email Adapter |
+| **Profiles** | Profiles and Cooperatives API | Profile and Cooperative Services | — |
+| **Subscriptions** | Plans and Subscriptions API, Payment Checkout API, Payment Notifications API | Subscription and Payment Services | Mercado Pago Payment Gateway |
+| **Farming** | Field Plots API, Crop Campaigns API, Campaign Ledger API | Plot and Campaign Services | AgroMonitoring Polygon Adapter |
+| **Crop** | Crop Monitoring API, Technical Advisory API | Crop Monitoring and Advisory Services | AgroMonitoring Data Adapters |
+| **Certification** | Harvest Certification API, Public Traceability API | Harvest Certification Services | — |
 
-Los RESTful Web Services también se organizan por bounded context. Cada componente del diagrama es un paquete de `com.dymbia.sumaqagro.platform` con cuatro capas: `interfaces` (controllers REST, resources, assemblers y la fachada ACL que ofrece a otros contextos), `application` (*command services*, *query services*, *event handlers* y servicios de salida), `domain` (agregados, entidades, *value objects*, commands, queries, events e interfaces de repositorio) e `infrastructure` (adaptadores JPA y clientes de servicios externos). El Shared Kernel agrupa lo que todos comparten.
+Por ejemplo, **Web Application** envía las peticiones de parcelas a **Field Plots API**, que delega las operaciones en **Plot and Campaign Services**. Este servicio registra los polígonos en AgroMonitoring mediante **AgroMonitoring Polygon Adapter**. En el flujo de pagos, **Payment Checkout API** recibe las peticiones de la aplicación web y **Payment Notifications API** recibe el *webhook* de Mercado Pago. Ambas delegan sus operaciones a **Subscription and Payment Services**.
 
-![C4 Model - Diagrama de Componentes del API Backend (Nivel 3)](assets/img/chapter-4/c4/c4-components-backend-diagram.png)
-
-##### Desglose de Componentes del Backend:
-
-* **`IAM Component`** (`iam`): Registro, inicio de sesión con JWT, roles y recuperación de contraseña. Cifra las contraseñas con BCrypt.
-* **`Profiles Component`** (`profiles`): Perfiles, cooperativas, padrón de socios, invitaciones a agrónomos y asignación de agrónomos a las parcelas.
-* **`Subscriptions and Payments Component`** (`subscriptions`): Planes, suscripciones, pagos con Mercado Pago y cupos de cada plan.
-* **`Field Management Component`** (`farming`): Parcelas y sus polígonos, campañas agrícolas, libro de costos y precio de equilibrio.
-* **`Crop Health Component`** (`crop`): Observaciones satelitales, pronóstico del clima, alertas agroclimáticas, reportes de plagas, inspecciones de campo y recetas técnicas.
-* **`Harvest Certification Component`** (`certification`): Lotes de cosecha, calificación de calibres de papa y catación de café, certificados de calidad con código QR y su verificación pública.
-* **`Shared Kernel Component`** (`shared`): Clase base de los agregados, `Result` y `ApplicationError`, *Problem Details* (RFC 9457), publicador de *domain events*, puerto de envío de correos, i18n y configuración de OpenAPI.
-
-##### Relaciones entre Componentes:
-
-* **Consultas mediante ACL (facades):** los bounded contexts no leen las tablas de otros; se consultan mediante la fachada `*ContextFacade` que cada uno publica en `interfaces/acl`, y cada consumidor la envuelve en su propio servicio `External*Service`.
-  * IAM crea el perfil y acepta las invitaciones del agrónomo en Profiles al registrarse un usuario.
-  * Profiles busca cuentas por correo y revisa sus roles en IAM, lee el dueño de cada parcela en Field Management y revisa los cupos de socios y de asesorías en Subscriptions and Payments.
-  * Field Management revisa el cupo de parcelas en Subscriptions and Payments y la pertenencia del productor a la cooperativa en Profiles.
-  * Crop Health lee los polígonos, regiones y dueños de las parcelas en Field Management, y el correo de los productores a alertar en IAM.
-  * Harvest Certification valida la cooperativa y sus socios en Profiles, y lee la parcela de origen de cada lote en Field Management.
-* **Domain events:** cada bounded context reacciona a sus propios eventos con *event handlers* (por ejemplo, `CropCampaignStartedEvent` abre el libro de costos y `AgroclimaticAlertIssuedEvent` envía la alerta por correo), como se detalla en la implementación de las políticas de la sección 4.6.1.
-* **Sistemas externos:**
-  * Subscriptions and Payments crea el pago en Mercado Pago y recibe su confirmación por *webhook*.
-  * Field Management registra los polígonos de las parcelas en AgroMonitoring, y Crop Health obtiene de AgroMonitoring las imágenes, los índices y el pronóstico del clima.
-  * El Shared Kernel envía los correos de IAM, Profiles y Crop Health mediante la API de Brevo.
-* **Shared Kernel y base de datos:** todos los componentes usan las clases base del Shared Kernel, y leen y escriben en MySQL mediante JDBC.
+**Shared Kernel** reúne contratos y utilidades que usan los contextos. **Transactional Email Adapter** envía por Brevo las invitaciones de **Profiles** y las alertas de **Crop**. **IAM** usa **Password Reset Email Adapter** para la recuperación de contraseña. Los servicios de aplicación leen y escriben sus datos en MySQL a través de la capa de persistencia.
 
 ## 4.7. Software Object-Oriented Design
 
