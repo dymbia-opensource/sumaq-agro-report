@@ -2244,6 +2244,83 @@ Queda pendiente incorporar las URLs públicas de Amplify Hosting y de la API, ju
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
+En el **Sprint 4**, el equipo actualizó los enlaces de acceso del WebSite y coordinó cambios en la Web Application y los Web Services para registrar gastos y rendimientos, consultar imágenes satelitales y verificar certificados. En el libro de campaña, por ejemplo, ambos trabajos se complementaron: los servicios incorporaron las operaciones de registro y consulta, y la aplicación las conectó con las vistas que usa el agricultor.
+
+El equipo también actualizó el informe con la documentación de los servicios, las evidencias de los recorridos de la aplicación y los resultados de la validación.
+
+##### Aportes del equipo
+
+La tabla resume los commits registrados por cada integrante para la revisión del **Sprint 4**. Incluye cambios de código, pruebas, configuración y documentación. El conteo excluye los commits de fusión.
+
+| Integrante | WebSite | Web Application | Web Services | Informe | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Gustavo Alonso Olivares Lao | 0 | 25 | 24 | 0 | 49 |
+| Miguel Sanca Condori | 1 | 53 | 65 | 12 | 131 |
+| Yamil Jared Tejada Pumacayo | 0 | 22 | 17 | 23 | 62 |
+| Alexis Calin Torres Huaman | 0 | 1 | 2 | 0 | 3 |
+| Cristina Marcela Yarleque Ruiz | 0 | 0 | 0 | 7 | 7 |
+| **Total del equipo** | **1** | **101** | **108** | **42** | **252** |
+
+En GitHub, algunos aportes aparecen con el nombre de usuario de su autor. Gustavo figura como `GeGuMaGu25` y Cristina como `Cris06luna`.
+
+##### WebSite
+
+Repositorio del WebSite. <https://github.com/dymbia-opensource/sumaq-agro-website>
+
+**Miguel Sanca** actualizó los enlaces de las tarjetas de planes para llevar al usuario a la pantalla de inicio de sesión de SumaqAgro. El cambio se integró mediante la rama `feature/plan-cta-login`. <https://github.com/dymbia-opensource/sumaq-agro-website/commit/c29548997e34f8c787e98e4139930ce81e2a6d4a>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-website/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-website/graphs/contributors>
+
+![GitHub Insights Contributors del WebSite durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/website-contributors.png)
+
+![Historial de commits de develop del WebSite durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/website-commits.png)
+
+##### Web Application
+
+- **Gustavo Olivares** configuró Angular ESLint, migró las pruebas a Karma y Jasmine e incorporó el pie de página con enlaces legales en los recorridos de autenticación, suscripción y verificación pública. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/bc642f6b76bbc1059052e533371982c90d19f389>
+- **Miguel Sanca** conectó el registro de gastos y rendimientos con el libro de campaña, incorporó la gestión de invitaciones del equipo técnico y ajustó el retorno de Mercado Pago para conciliar el pago y abrir el panel. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/407861efc1744482da23f6ce4532aada1b84016f> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/a1015766000d58d16f4db1087af1240853d39a4f> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8cf6628ba527c072f80aec1dc10d3b29a81ab6ef>
+- **Yamil Tejada** implementó la carga de imágenes satelitales y actualizó las rutas que consume la aplicación para recuperar la contraseña. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e1b86672d0dcea5fee42c6a4981e31b938ff72f8> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/c18a0b0015ce03bfeb546e9c5afa7f6c3c152379>
+- **Alexis Torres** corrigió la superposición del título en la vista pública de verificación del certificado. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8ab265272e08d49ed7170cd97a6761afeacd25d>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-web-app/graphs/contributors>
+
+
+![GitHub Insights Contributors de Web Application durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-app-contributors.png)
+
+![Historial de commits de develop de Web Application durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-app-commits.png)
+
+
+##### RESTful Web Services
+
+- **Gustavo Olivares** añadió pruebas para la emisión de tokens y la recuperación de contraseña, y publicó el evento de integración que comunica a Crop la vinculación del polígono de una parcela en Farming. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/56367bed93075e1db383ed50938f2acadf42713a> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2b2d3819d918bb3b11da8dc1fb23fbaf1cf1002a>
+- **Miguel Sanca** implementó los endpoints del libro de campaña y la conciliación del checkout. También actualizó la documentación OpenAPI y los controles de acceso de los endpoints del directivo. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/03c2581098857e17556014d9e2f226560668c34a> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/905931b4831db39b6b6e36cbee28087234408391> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de737db93c46d6439b63c011660d818c8cd7c>
+- **Yamil Tejada** implementó la consulta de imágenes satelitales y añadió el sector a los datos de los socios que devuelve el servicio de cooperativas. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/e87358c720c66b958a4de27d9472b06efba90963> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/f69909392bf9cd7d9def76a906ba3fff195a6c7d>
+- **Alexis Torres** configuró el origen de la URL pública mediante una variable de entorno y actualizó el QR del certificado para que abra la pantalla de verificación de la Web Application. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d322a77d316ed6bb16df794d85c77d64ff7c3f6f> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/68c94a27639ebd23926e53c9485ad986dfbcb63e>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-platform/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-platform/graphs/contributors>
+
+![GitHub Insights Contributors de RESTful Web Services durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-services-contributors.png)
+
+![Historial de commits de develop de RESTful Web Services durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-services-commits.png)
+
+##### Informe del proyecto
+
+El equipo registró **42 commits** en el informe durante el Sprint 4. El historial también incluye un commit de apoyo a la compilación con Mermaid, atribuido a la cuenta externa al equipo `Drago0724`. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/a89bbde105878980ff6c6bd124798cde919b98aa>
+
+- **Miguel Sanca** documentó la arquitectura, actualizó el diseño de base de datos y añadió la documentación de los servicios REST del Sprint 4. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/4b37b40b234b0344ef05b7c0e337b97c5fcfbbda> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/e0c9bbda5df9dd4cd9621d07b64b00441f662d7e> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/d2b8e7f70b1a362afd82f3981c616f5d35a5fd19>
+- **Yamil Tejada** documentó la planificación del Sprint 4 y añadió descripciones, imágenes y un video de navegación de la Web Application. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/b7694d0e4b6dd06c6cf254571138a15520a75209> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/742c1a58e2f4c7c1e6f4b4ed66aafa9c4f70128c> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/6392bfdf564879579e3b8de93d2333370f515215>
+- **Cristina Yarleque** realizó **siete commits**. Documentó la evaluación heurística de SumaqAgro, actualizó las entrevistas de validación y sus enlaces a videos, e incorporó capturas como evidencia en el capítulo 5. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/116f2151c08ff358f6e6f902da693d3ba8ca5aaf> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/16be3b87023ece69cd529670921bad7a531a89f6> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/e28a0fa2d1f6c89a40acad8c2ae55eb48f842c93>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-report/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-report/graphs/contributors>
+
+![GitHub Insights Contributors del informe de SumaqAgro](assets/img/chapter-5/sprint-4/collaboration/report-contributors.png)
+
+![Historial de commits de develop del informe durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/report-commits.png)
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
