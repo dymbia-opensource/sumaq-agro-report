@@ -2394,34 +2394,36 @@ La evaluación según heurísticas se realizó a partir de las sesiones de valid
 
 #### Información general
 
-| Campo                    | Información                                                                                                             |
-|--------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| **Carrera**              | Ingeniería de Software                                                                                                  |
-| **Curso**                | Desarrollo de Aplicaciones Open Source                                                                                  |
-| **Sección**              | 7742                                                                                                                    |
-| **Profesores**           | Ángel Augusto Velasquez Nuñez                                                                                           |
-| **Auditor**              | El equipo Dymbia                                                                                                        |
-| **Clientes**             | Mateo y Juan José Razuri (agricultores); Diego y Camila (directivos de cooperativas); Jeff e Italo (asesores técnicos). |
-| **Site o App a evaluar** | SumaqAgro – Web Application                                                                                             |
+| Campo                    | Información                                                                                                               |
+|--------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| **Carrera**              | Ingeniería de Software                                                                                                    |
+| **Curso**                | Desarrollo de Aplicaciones Open Source                                                                                    |
+| **Sección**              | 7742                                                                                                                      |
+| **Profesores**           | Ángel Augusto Velasquez Nuñez                                                                                             |
+| **Auditor**              | El equipo Dymbia                                                                                                          |
+| **Clientes**             | Mateo y Juan José Razuri (agricultores); Diego y Camila (directivos de cooperativas); Jeff y Valeria (asesores técnicos). |
+
+#### SITE o APP A EVALUAR
+
+SumaqAgro – Web Application
 
 #### Tareas a evaluar
 
 El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideraron las siguientes tareas:
 
-1. Consultar las parcelas registradas y visualizar su ubicación y delimitación en el mapa.
-2. Revisar los indicadores de monitoreo satelital NDVI y NDWI, así como la información sobre el estado de los cultivos.
-3. Comprender el proceso de registro y delimitación de parcelas.
-4. Registrar y consultar los costos de producción asociados a cada parcela y campaña agrícola.
-5. Consultar la información de los productores y sus parcelas mediante el módulo de gestión y certificación.
-6. Revisar los reportes de plagas, programar inspecciones y consultar las recomendaciones técnicas.
-7. Consultar la información histórica de los indicadores satelitales para apoyar la planificación de las visitas técnicas.
+1.  Revisar el monitoreo satelital de una parcela e interpretar el estado del cultivo.
+2.  Localizar parcelas en el mapa y consultar su información geográfica.
+3.  Registrar costos de producción y consultar resultados por parcela.
+4.  Revisar alertas agrícolas.
+5.  Consultar la información de productores y sus parcelas en el módulo de gestión y certificación.
+6.  Valorar los certificados digitales para la documentación de auditorías.
+7.  Consultar la información centralizada de calidad y trazabilidad de lote.
+8.  Visualizar la evolución histórica de los indicadores satelitales de una parcela.
+9.  Valorar los registros e informes digitales para el seguimiento de visitas técnicas y recomendaciones.
 
-No están incluidas en esta versión de la evaluación las siguientes tareas:
+No están incluida en esta versión de la evaluación las siguiente tarea:
 
-1. Registrar gastos, inspecciones y recetas técnicas sin conexión a internet y sincronizarlos posteriormente.
-2. Adjuntar fotografías a los reportes de plagas e inspecciones de campo.
-3. Generar y exportar automáticamente reportes de producción y calidad a Excel.
-4. Configurar notificaciones sobre registros pendientes o fechas relacionadas con las certificaciones.
+Consulta al asesor y envío de foto de plaga
 
 #### Escala de severidad
 
@@ -2438,66 +2440,89 @@ Los problemas identificados serán puntuados tomando en cuenta la siguiente esca
 
 A partir de las observaciones de los entrevistados durante la evaluación del prototipo, se identificaron dos problemas relacionados principalmente con la comprensión de la información y la orientación durante el uso de la plataforma.
 
-| # | Problema                                                                                                                      | Escala de severidad | Heurística/Principio violado |
-|---|-------------------------------------------------------------------------------------------------------------------------------|:---:|---|
-| 1 | Los indicadores del monitoreo satelital no cuentan con explicaciones suficientemente claras para facilitar su interpretación. | 2 | Inclusive Design: Proporciona experiencias comparables. |
-| 2 | No queda suficientemente claro que el productor es quien debe realizar la delimitación de su parcela.                         | 2 | Usability: Ayuda y documentación. |
+| #  | Problema                                                                                                                             | Escala de severidad | Heurística/Principio violado                             |
+|----|--------------------------------------------------------------------------------------------------------------------------------------|:-------------------:|----------------------------------------------------------|
+| 1  | Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer. |          3          | Usability: Coincidencia entre el sistema y el mundo real |
+| 2  | Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado                                      |          2          | Usability: Visibilidad del estado del sistema            |
+| 3  | El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor                      |          3          | Usability: Reconocer antes que recordar                  |
+| 4  | La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel                                             |          2          | Usability: Flexibilidad y eficiencia de uso              |
 
 #### Descripción de problemas
 
-**PROBLEMA 1: Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación**
+**PROBLEMA 1: Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer**
 
-**Severidad:** 2
+Severidad: 3
 
-**Heurística violada:** Inclusive Design – Proporciona experiencias comparables.
+Heurística Violada:Usability - Coincidencia entre el sistema y el mundo real
 
-**Problema:**
+Problema:
 
-Durante las sesiones de validación, Mateo y Juan José, agricultores del segmento 1, manifestaron algunas dificultades para interpretar los indicadores que aparecen en el módulo de monitoreo satelital. Aunque ambos comprendieron la información general que presenta el mapa, señalaron que ciertos valores necesitan explicaciones más sencillas para conocer qué representan y cómo pueden utilizarlos para evaluar el estado de sus cultivos.
+Tres de los seis entrevistados (50 %), pertenecientes a los Segmentos 1 y 3, manifestaron dificultades para interpretar la información satelital. Mateo (Segmento 1) comprendió el funcionamiento general del mapa y del registro de parcelas, pero tuvo dudas sobre los números que aparecen en la información geográfica y señaló que necesita explicaciones más sencillas para saber si conviene visitar una parcela y qué aspectos revisar durante el recorrido. Juan José (Segmento 1) indicó que al inicio le costó comprender algunos indicadores del monitoreo satelital porque no está acostumbrado a interpretar ese tipo de información, y sugirió incluir pequeñas explicaciones. Valeria (Segmento 3), si bien considera muy útil la información satelital, recomendó mejorar las explicaciones de los indicadores. Los indicadores se presentan con terminología técnica y valores numéricos, lo que dificulta la toma de decisiones de usuarios con poca experiencia tecnológica.
 
-Esta situación puede dificultar la experiencia de los agricultores que no cuentan con conocimientos técnicos sobre indicadores satelitales, como el NDVI y el NDWI. Por ello, la información debería presentarse de manera que pueda ser comprendida por usuarios con diferentes niveles de experiencia.
+![1](assets/img/chapter-5/heuristics/heuristic-1.png)
 
-![1](assets/img/chapter-5/)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar pequeñas explicaciones junto a los indicadores del monitoreo satelital, utilizando un lenguaje sencillo para indicar qué representa cada valor y cómo puede interpretarse. También se recomienda incluir ayudas visuales que permitan comprender mejor la información y utilizarla como referencia para decidir qué parcelas necesitan una revisión en campo.
+Agregar a cada indicador (NDVI, humedad) un texto breve de ayuda contextual (tooltip o ícono de información) con una definición en lenguaje cotidiano. Mostrar siempre el estado cualitativo (Óptimo, Bajo Control, Alerta) junto al valor numérico, acompañado de una acción sugerida (por ejemplo, Se recomienda visitar la parcela y revisar el estado de las hojas).
 
 ---
 
-**PROBLEMA 2: No queda suficientemente claro que el productor es quien debe delimitar su parcela**
+**PROBLEMA 2: Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado**
 
-**Severidad:** 2
+Severidad:2
 
-**Heurística violada:** Usability – Ayuda y documentación.
+Heurística Violada:Usabilidad – Visibilidad del estado del sistema
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Jeff, ingeniero agrónomo y asesor técnico, comentó que inicialmente no comprendió que el productor era quien debía delimitar su parcela. Aunque pudo localizar las parcelas y consultar su información geográfica, esta observación evidencia que el proceso de delimitación necesita instrucciones más claras para orientar a los usuarios.
+Mateo (Segmento 1) indicó que, antes de tomar una decisión, revisaría si el aviso corresponde a su zona y si continúa vigente, y consideró importante que las alertas incluyan recomendaciones sobre las acciones a realizar y el tiempo durante el cual debe mantenerse atento a una posible afectación del cultivo. Juan José (Segmento 1) añadió que las alertas deben ser fáciles de entender. 
 
-Esta falta de orientación puede generar dudas durante el registro de nuevas parcelas, especialmente entre los usuarios que ingresan por primera vez a la plataforma y no conocen los pasos que deben seguir.
 
-**Captura de pantalla:** 
+![1](assets/img/chapter-5/heuristics/heuristic-2.png)
 
-![2](assets/img/chapter-5/)
+Recomendación:
 
-**Recomendación:**
+Incluir en cada alerta la zona afectada, la fecha y hora de emisión, la vigencia (o fecha estimada de fin), el estado (vigente / finalizada) y el tiempo de atención recomendado, junto con las medidas a seguir redactadas en lenguaje sencillo.
 
-Incorporar una breve explicación antes de iniciar la delimitación, indicando que el productor es responsable de registrar los límites de su parcela. Asimismo, se recomienda presentar instrucciones sencillas durante el proceso para explicar cómo realizar esta acción y qué pasos debe completar el usuario.
 
 ---
 
-#### Observaciones favorables de la evaluación
+**PROBLEMA 3: El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor**
 
-Los problemas identificados, las entrevistas permitieron reconocer aspectos positivos en la experiencia propuesta por SumaqAgro.
+Severidad: 3
 
-En el módulo de gestión y certificación, Diego y Camila consideraron que la información de los productores y sus parcelas se encontraba organizada y era sencilla de consultar. También valoraron la disponibilidad de los certificados digitales, debido a que permitiría acceder a la documentación con mayor rapidez durante las auditorías.
+Heurística Violada: Usability - Reconocer antes que recordar
 
-Por otro lado, Jeff e Italo destacaron la facilidad para localizar las parcelas mediante el selector y el buscador, así como consultar su información geográfica. Italo también valoró positivamente el flujo de diagnóstico, programación de inspecciones y registro de recomendaciones técnicas, ya que permite mantener organizada la información por productor y parcela.
+Problema:
 
-En el módulo de costos de producción, Juan José consideró sencillo registrar y consultar los gastos asociados a cada parcela, señalando que esta organización podría facilitar el control de sus inversiones durante una campaña agrícola.
+Los dos asesores entrevistados (Segmento 3) coincidieron en la necesidad de contar con un historial de visitas técnicas. Jeff señaló que dispone hoy de un cuaderno de campo, archivos de Excel y fotografías enviadas por WhatsApp, lo que dificulta recuperar antecedentes y recomendaciones de meses anteriores, y consideró que este historial sería incluso más importante que el monitoreo satelital, pues permitiría evaluar si las recomendaciones dieron resultado y disponer de evidencia ante pérdidas de cultivo. 
 
-En general, las evaluaciones permitieron identificar que SumaqAgro presenta una experiencia favorable en la consulta de parcelas, la gestión de información y el registro de costos. No obstante, es necesario mejorar las explicaciones de los indicadores satelitales y la orientación durante la delimitación de parcelas para facilitar el uso de la plataforma por parte de los distintos perfiles de usuarios.
+Valeria recomendó incorporar un historial de visitas técnicas y que los registros estén relacionados con cada parcela, para conocer qué problemas se identificaron antes y qué acciones se recomendaron. 
+Esta necesidad se expresó como recomendación de mejora, por lo que indica que el historial no resultó evidente durante la sesión.
+
+![1](assets/img/chapter-5/heuristics/heuristic-3.png)
+
+Recomendación:
+
+Incorporar en el detalle de cada parcela una línea de tiempo con las visitas, diagnósticos y recomendaciones del asesor, con acceso desde la vista de monitoreo, de modo que el asesor reconozca los antecedentes sin tener que recordarlos o buscarlos en otros medios. Incluir en el historial un indicador del resultado de cada recomendación (aplicada / sin seguimiento).
+
+---
+
+**PROBLEMA 4: La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel**
+
+Severidad: 2
+
+Heurística violada: Usabilidad – Flexibilidad y eficiencia de uso
+
+Problema:
+
+Los dos entrevistados del Segmento 2 coinciden en la necesidad de generar reportes y obtener la información fuera de la plataforma. Diego solicitó reportes de producción y calidad, exportar información a Excel y consultar rápidamente los registros de cada productor. Camila solicitó la generación automática de reportes, la descarga de certificados y la consulta del historial de cada productor. Actualmente ambos gestionan la información con archivos de Excel y documentos físicos, por lo que la exportación a Excel evita la doble digitación. 
+
+![1](assets/img/chapter-5/heuristics/heuristic-4.png)
+
+Recomendación:
+
+Incorporar en las vistas de productores, lotes y certificados un menú de exportación (PDF y Excel) y un reporte consolidado de producción y calidad por campaña, filtrable por productor y por lote, respetando la nomenclatura del Lenguaje Ubicuo del proyecto.
 
 ---
 
