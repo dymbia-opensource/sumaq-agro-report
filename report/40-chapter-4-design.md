@@ -1536,7 +1536,7 @@ El diagrama de contexto (nivel 1 del modelo C4) sitúa a **SumaqAgro Platform** 
 
 El diagrama de contenedores (nivel 2 del modelo C4) muestra cómo se distribuyen las responsabilidades de SumaqAgro entre el sitio público, los archivos de la aplicación, el frontend, el backend y la base de datos.
 
-La referencia a Firebase Hosting corresponde a los Sprints 2 y 3. Para la entrega TB2, los archivos de Angular se publicarán en AWS Amplify Hosting, los servicios REST se ejecutarán en Amazon ECS Express Mode y la persistencia MySQL se alojará en Amazon Aurora MySQL. La configuración prevista se describe en la sección 5.1.4.2.
+En la TB2, Firebase Hosting distribuye los archivos de Angular. El backend de Spring Boot y MySQL se alojan en Railway. La configuración de despliegue se describe en la sección 5.1.4.2.
 
 **Herramienta utilizada:** Structurizr (Structurizr DSL).
 
@@ -1547,10 +1547,10 @@ La referencia a Firebase Hosting corresponde a los Sprints 2 y 3. Para la entreg
 | Contenedor | Tecnología y responsabilidad |
 | --- | --- |
 | **Website** | Sitio público desarrollado con HTML, CSS y JavaScript y publicado en Cloudflare Pages. Presenta SumaqAgro, sus funciones y sus planes. Sus enlaces de acceso apuntan a **Static Content**. |
-| **Static Content** | Distribuye al navegador el HTML, CSS, JavaScript y demás archivos compilados de Angular. Firebase Hosting alojó este directorio en los Sprints 2 y 3. Para TB2 se utilizará AWS Amplify Hosting. |
+| **Static Content** | Distribuye al navegador el HTML, CSS, JavaScript y demás archivos compilados de Angular. Firebase Hosting aloja estos archivos en la TB2. |
 | **Web Application** | Aplicación de una sola página desarrollada con Angular y TypeScript. Gestiona la interacción con los usuarios y la verificación pública de certificados. Usa Leaflet para mostrar mapas y dibujar los límites de las parcelas. |
-| **RESTful Web Service** | Aplicación Java con Spring Boot y Spring Data JPA. Expone la API REST de SumaqAgro y ejecuta la lógica de autenticación, suscripciones, gestión agrícola, monitoreo, asesoría y certificación. |
-| **Database** | Base de datos MySQL que guarda cuentas, suscripciones, registros de cooperativas, parcelas, campañas, observaciones y certificados. |
+| **RESTful Web Service** | Aplicación Java con Spring Boot y Spring Data JPA. Expone la API REST de SumaqAgro y ejecuta la lógica de autenticación, suscripciones, gestión agrícola, monitoreo, asesoría y certificación. Se ejecuta en Railway. |
+| **Database** | Base de datos MySQL en Railway que guarda cuentas, suscripciones, registros de cooperativas, parcelas, campañas, observaciones y certificados. |
 
 #### Comunicación
 
