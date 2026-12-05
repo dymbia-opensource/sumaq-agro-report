@@ -30,13 +30,11 @@ Proyecto
 
 **Integrantes**
 
-| Código | Apellidos y Nombres |
-| --- | --- |
-| U202216448 | Olivares Lao, Gustavo Alonso |
-| U20241E057 | Sanca Condori, Miguel |
-| U20241H037 | Tejada Pumacayo, Yamil Jared |
-| U20241G152 | Torres Huaman, Alexis Calin |
-| U20241F859 | Yarleque Ruiz, Cristina Marcela |
+Olivares Lao, Gustavo Alonso\
+Sanca Condori, Miguel\
+Tejada Pumacayo, Yamil Jared\
+Torres Huaman, Alexis Calin\
+Yarleque Ruiz, Cristina Marcela
 
 **Período 202620**
 
