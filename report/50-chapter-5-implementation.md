@@ -405,15 +405,15 @@ Finalmente, se completa el proceso de publicación en producción de forma satis
 
 * **URL Oficial de Producción:** [https://sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev)
 
-#### 5.1.4.2\. Web Application y servicios REST — Amazon Web Services
+#### 5.1.4.2\. Web Application y servicios REST - Firebase Hosting y Railway
 
-Para la entrega TB2 (Sprint 4), Dymbia definió la transición de la Web Application, los servicios REST y la base de datos a AWS. El entorno de los Sprints 2 y 3 queda documentado en las secciones 5.2.2.7 y 5.2.3.7. La Landing Page sigue publicada en Cloudflare Pages y sus enlaces de acceso deberán apuntar a la Web Application de la entrega una vez validada su nueva URL.
+Para la TB2, el equipo mantuvo el Website en Cloudflare Pages y publicó la compilación de Angular en **Firebase Hosting**. El backend en Spring Boot y la base de datos **MySQL** se alojaron como servicios del mismo proyecto en **Railway**. AWS fue el entorno previsto al inicio del sprint. La evidencia del entorno utilizado para la entrega se presenta en la sección 5.2.4.7.
 
-| Componente | Servicio previsto para TB2 | Configuración |
+| Componente | Servicio para TB2 | Configuración |
 | --- | --- | --- |
-| Web Application | **AWS Amplify Hosting** | Publicar la compilación de Angular, configurar la URL HTTPS de la API y reescribir las rutas internas de la aplicación a `index.html`. |
-| RESTful Web Services | **Amazon ECS Express Mode** | Ejecutar el contenedor de Spring Boot, exponer la API por HTTPS y configurar CORS para el origen de la Web Application en Amplify Hosting. |
-| Base de datos | **Amazon Aurora MySQL** | Usar el endpoint de escritura del clúster para la conexión JDBC desde ECS. Restringir el acceso de red al backend y mantener las credenciales en la configuración del servidor. |
+| Web Application | **Firebase Hosting** | Publica la compilación de Angular desde `dist/sumaqAgro-appweb/browser`. La configuración de Hosting reescribe las rutas de la aplicación a `index.html`. La compilación de producción apunta a la API de Railway por HTTPS. |
+| RESTful Web Services | **Railway** | Ejecuta SumaqAgro Platform en Spring Boot y expone la API por HTTPS. La URL pública se usa como servidor en la documentación OpenAPI. |
+| Base de datos | **MySQL en Railway** | Persiste los datos que administra el backend. Spring Boot establece la conexión JDBC mediante los parámetros configurados en el entorno del servicio. |
 
 ## 5.2. Landing Page, Services & Applications Implementation
 
@@ -2208,6 +2208,7 @@ El asesor consulta la inspección programada para El Mirador, con su fecha de vi
 Durante el Sprint 4, se documentaron operaciones REST de recuperación de contraseña, gestión de cooperativas y asesores, suscripciones y pagos, libro financiero, alertas agroclimáticas y certificación de cosechas. El backend de SumaqAgro se implementa en Java con Spring Boot. La especificación OpenAPI se consulta mediante Swagger UI.
 
 - **Swagger UI del backend desplegado en Railway** — <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html>
+- **Especificación OpenAPI en Railway** — <https://sumaq-agro-platform-production.up.railway.app/v3/api-docs>
 - **Swagger UI local** — <http://localhost:8080/swagger-ui/index.html>
 - **Especificación OpenAPI local** — <http://localhost:8080/v3/api-docs>
 - **Repositorio de Web Services** — <https://github.com/dymbia-opensource/sumaq-agro-platform>
@@ -2220,63 +2221,63 @@ Las rutas son relativas a `/api/v1`. Por ejemplo, para consultar un libro de cam
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/requestReset> |
-| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
+| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/requestReset> |
+| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
 
 ###### Profiles
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
-| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getInvitations> |
-| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
-| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
-| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
-| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getMembers> |
-| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
+| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
+| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getInvitations> |
+| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
+| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
+| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
+| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getMembers> |
+| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
 
 ###### Subscriptions
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <http://localhost:8080/swagger-ui/index.html#/Plans/getAllPlans> |
-| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
-| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
-| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/confirmPayment> |
+| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Plans/getAllPlans> |
+| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
+| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
+| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/confirmPayment> |
 | US-24, TS-07 | Recibir notificación del proveedor | `POST /payment-notifications` | Consulta con `type=payment` y `data.id`, o JSON de notificación de Mercado Pago. | `200 OK`, sin cuerpo. Acusa recibo de la notificación. La activación se comprueba consultando la suscripción. | <https://github.com/dymbia-opensource/sumaq-agro-platform/blob/develop/src/main/java/com/dymbia/sumaqagro/platform/subscriptions/interfaces/rest/PaymentNotificationsController.java> |
-| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMySubscription> |
-| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
-| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMyPayments> |
+| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMySubscription> |
+| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
+| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMyPayments> |
 
 ###### Farming
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <http://localhost:8080/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
-| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <http://localhost:8080/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
-| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
-| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
-| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
-| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
+| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
+| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
+| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
+| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
+| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
+| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
 
 ###### Crop
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
-| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
-| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <http://localhost:8080/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
-| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
-| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
+| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
+| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
+| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
+| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
+| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
 
 ###### Certification
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
-| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
-| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/download> |
-| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <http://localhost:8080/swagger-ui/index.html#/Public%20Traceability/verify> |
+| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
+| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
+| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/download> |
+| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Public%20Traceability/verify> |
 
 La sincronización local de **TS-05** envía los egresos individualmente al mismo endpoint de registro. El envío de las alertas por Brevo de **US-47** se activa desde el backend al generarse una alerta que corresponde notificar. El webhook de **TS-07** se documenta con el controlador de Spring Boot. La especificación local consultada no lo muestra.
 
@@ -2312,9 +2313,46 @@ Se ejecutó `GET /api/v1/public/traceability` con el número de certificado `125
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-La entrega TB2 prevé publicar la Web Application en **AWS Amplify Hosting**, los servicios REST en **Amazon ECS Express Mode** y la base de datos en **Amazon Aurora MySQL**, según la configuración de la sección 5.1.4.2. La URL pública de la Landing Page en Cloudflare Pages se registra en la sección 5.1.4.1.
+Durante el Sprint 4 se publicó el frontend en Firebase Hosting y se configuraron los servicios de Spring Boot y MySQL en Railway. El Website mantuvo su publicación en Cloudflare Pages y sirve como punto de entrada a la aplicación.
 
-Queda pendiente incorporar las URLs públicas de Amplify Hosting y de la API, junto con la evidencia del despliegue en AWS. La verificación debe demostrar que el acceso desde la Landing Page abre la Web Application, que esta se comunica con la API por HTTPS y que una operación de escritura se guarda en Aurora MySQL y puede consultarse de nuevo desde la aplicación.
+| Producto o servicio | Plataforma | Acceso |
+| --- | --- | --- |
+| Website | Cloudflare Pages | <https://sumaqagro-landing-page.pages.dev/> |
+| Web Application | Firebase Hosting | <https://sumaqagro-appweb.web.app/> |
+| RESTful Web Services | Railway | API: <https://sumaq-agro-platform-production.up.railway.app/api/v1> · Swagger UI: <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html> |
+| Base de datos | MySQL en Railway | Conexión JDBC desde el backend. |
+
+##### Website en Cloudflare Pages
+
+El sitio público sirve los archivos estáticos y enlaza al acceso de la aplicación alojada en Firebase. La configuración de Cloudflare Pages está descrita en la sección 5.1.4.1.
+
+<!--
+![Despliegue de producción del Website en Cloudflare Pages](assets/img/chapter-5/sprint-4/deployment-evidence/cloudflare-pages-deployment.png)
+-->
+
+##### Web Application en Firebase Hosting
+
+Se publicó la compilación de Angular en el proyecto `sumaqagro-appweb`. El panel de Hosting muestra la revisión activa y los dominios asignados. El navegador descarga allí los archivos de la aplicación, que envía sus solicitudes a la API de Railway por HTTPS.
+
+![Versión publicada y dominios de la Web Application en Firebase Hosting](assets/img/chapter-5/sprint-4/deployment-evidence/firebase-hosting-release.png)
+
+##### Web Services y MySQL en Railway
+
+En el entorno `production` del proyecto `sumaq-agro` se configuraron los servicios `sumaq-agro-platform` y `MySQL`. La vista **Deployments** identifica como activo y exitoso el despliegue del backend procedente de GitHub. La vista **Architecture** muestra ambos servicios en línea. La vista **Database → Data** muestra las tablas de la aplicación, entre ellas `field_plots`, `crop_campaigns` y `expense_entries`.
+
+![Despliegue activo del backend en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-backend-deployment.png)
+
+![Servicios del backend y MySQL en línea en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-architecture.png)
+
+![Tablas de SumaqAgro en MySQL de Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-mysql-tables.png)
+
+##### Verificación de la persistencia
+
+Queda pendiente adjuntar la evidencia de una operación de escritura y lectura en el entorno publicado. La prueba consiste en registrar un gasto de ejemplo en el libro de campaña desde la Web Application y volver a consultarlo después de recargar, con la sincronización en línea confirmada.
+
+<!--
+![Gasto de prueba consultado después de recargar la aplicación publicada](assets/img/chapter-5/sprint-4/deployment-evidence/campaign-expense-persistence.png)
+-->
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
