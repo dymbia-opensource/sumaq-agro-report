@@ -405,15 +405,15 @@ Finalmente, se completa el proceso de publicación en producción de forma satis
 
 * **URL Oficial de Producción:** [https://sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev)
 
-#### 5.1.4.2\. Web Application y servicios REST — Amazon Web Services
+#### 5.1.4.2\. Web Application y servicios REST - Firebase Hosting y Railway
 
-Para la entrega TB2 (Sprint 4), Dymbia definió la transición de la Web Application, los servicios REST y la base de datos a AWS. El entorno de los Sprints 2 y 3 queda documentado en las secciones 5.2.2.7 y 5.2.3.7. La Landing Page sigue publicada en Cloudflare Pages y sus enlaces de acceso deberán apuntar a la Web Application de la entrega una vez validada su nueva URL.
+Para la TB2, el equipo mantuvo el Website en Cloudflare Pages y publicó la compilación de Angular en **Firebase Hosting**. El backend en Spring Boot y la base de datos **MySQL** se alojaron como servicios del mismo proyecto en **Railway**. AWS fue el entorno previsto al inicio del sprint. La evidencia del entorno utilizado para la entrega se presenta en la sección 5.2.4.7.
 
-| Componente | Servicio previsto para TB2 | Configuración |
+| Componente | Servicio para TB2 | Configuración |
 | --- | --- | --- |
-| Web Application | **AWS Amplify Hosting** | Publicar la compilación de Angular, configurar la URL HTTPS de la API y reescribir las rutas internas de la aplicación a `index.html`. |
-| RESTful Web Services | **Amazon ECS Express Mode** | Ejecutar el contenedor de Spring Boot, exponer la API por HTTPS y configurar CORS para el origen de la Web Application en Amplify Hosting. |
-| Base de datos | **Amazon Aurora MySQL** | Usar el endpoint de escritura del clúster para la conexión JDBC desde ECS. Restringir el acceso de red al backend y mantener las credenciales en la configuración del servidor. |
+| Web Application | **Firebase Hosting** | Publica la compilación de Angular desde `dist/sumaqAgro-appweb/browser`. La configuración de Hosting reescribe las rutas de la aplicación a `index.html`. La compilación de producción apunta a la API de Railway por HTTPS. |
+| RESTful Web Services | **Railway** | Ejecuta SumaqAgro Platform en Spring Boot y expone la API por HTTPS. La URL pública se usa como servidor en la documentación OpenAPI. |
+| Base de datos | **MySQL en Railway** | Persiste los datos que administra el backend. Spring Boot establece la conexión JDBC mediante los parámetros configurados en el entorno del servicio. |
 
 ## 5.2. Landing Page, Services & Applications Implementation
 
@@ -1859,6 +1859,79 @@ El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done**
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
+Durante el Sprint 4, el trabajo en los tres productos se concentró en conectar el acceso desde el Website con los recorridos de la Web Application y la API REST. Los principales cambios abarcaron el registro de gastos y rendimientos de campaña, la conciliación de suscripciones con Mercado Pago, la gestión de socios y asesores, el monitoreo satelital y la verificación pública de certificados.
+
+Las tablas muestran commits representativos de implementación, integración, pruebas y configuración incorporados a `develop` entre el 16 de noviembre y el 4 de diciembre de 2026. La columna Branch identifica la rama que incorporó el cambio a `develop`, según el historial de fusiones. Las fechas corresponden al registro de cada commit en hora de Lima. El símbolo — indica que el mensaje del commit carece de cuerpo.
+
+##### Website
+
+Los botones del catálogo de planes se actualizaron para dirigir al visitante al inicio de sesión de SumaqAgro.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-website | `feature/plan-cta-login` | [`c295489`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/c29548997e34f8c787e98e4139930ce81e2a6d4a) | feat(pricing): update plan contact links to redirect users to sign-in page | — | 2026-11-24 |
+
+##### Web Application
+
+La aplicación Angular incorporó la recuperación de contraseña, el registro de gastos y rendimientos mediante el libro de campaña y el flujo de pago con Mercado Pago. También se integraron la búsqueda de socios por correo, la gestión del equipo técnico y la visualización de imágenes satelitales. Se ajustaron los recorridos de certificación, se migraron las pruebas a Karma y Jasmine y se configuró el consumo de la API en Railway.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-web-app | `feature/iam-platform-alignment` | [`0ce8be0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/0ce8be02cb473f0fcf1840daf601630612d0081b) | feat(password-recovery): implement password recovery and reset API endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/farming-campaign-ledger` | [`407861e`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/407861efc1744482da23f6ce4532aada1b84016f) | feat(farming): record expenses and yields through the campaign ledger endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/farming-campaign-ledger` | [`4820c72`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/4820c72f8fa4c04c898ed7150276f30f13e1bb2f) | feat(crop): add forecast import functionality and improve UI elements | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/platform-changed-endpoints` | [`d8fba58`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8fba58170c3c79628e2be12c5b85f0e12f048a5) | fix(certification): update document retrieval and download methods to use ID | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/subscriptions-mercado-pago` | [`88558dd`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/88558ddb0557d9bb53a9e575da7c9ffe1bc3b3e7) | feat(subscriptions): pay with Mercado Pago and show the payment result page | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-onboarding` | [`9d9abb0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/9d9abb001fdf8b1fb37ca166a74eec88d4e1f81d) | feat(profiles): look up producers by email and link member accounts | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-onboarding` | [`a101576`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/a1015766000d58d16f4db1087af1240853d39a4f) | feat(profiles): implement technical team management and invitation system | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/ui-review-fixes` | [`d4449a5`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d4449a583c74c90d3cb30cf1ec304cf73c15d124) | feat(certificates): add loading indicator and improve quality category translation | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/automatic-satellite-observation-import` | [`8aa6aa9`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8aa6aa97591fd252f8df2b0b12b2f07fce205431) | feat(crop): implement request for latest satellite observation import | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/satellite-index-imagery` | [`e1b8667`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e1b86672d0dcea5fee42c6a4981e31b938ff72f8) | feat(crop): add satellite imagery store for managing imagery data and loading logic | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/satellite-index-imagery` | [`57f40f8`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/57f40f885f2e94e65673d8ae328e4940fb62920d) | feat(crop): enhance satellite imagery controls and error handling | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/public-verification-footer` | [`35d2016`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/35d201674ec214ed91ad9fb045eb7e16e48fc0f2) | feat(certification): show legal footer on the public certificate verification page | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/karma-jasmine-tests` | [`bc642f6`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/bc642f6b76bbc1059052e533371982c90d19f389) | build: replace vitest with karma and jasmine as in the reference app | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-endpoints` | [`c18a0b0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/c18a0b0015ce03bfeb546e9c5afa7f6c3c152379) | fix(password-recovery): update endpoint URLs for password recovery requests | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/certification-verification-title` | [`d8ab265`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8ab265272e08d49ed7170cd97a6761afeacd25d) | fix(certification): keep the verification page title lines from overlapping | — | 2026-11-29 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/align-api-routes` | [`8cf6628`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8cf6628ba527c072f80aec1dc10d3b29a81ab6ef) | fix(subscriptions): reconcile checkout payments and open the dashboard | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-data-agronomist` | [`b0ac8bd`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/b0ac8bdf46f6ec9f0fc2d97b3cb9cdf2ccae94fc) | feat(profiles): add sector field to farmer profile and update validation logic | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-data-agronomist` | [`8ba3558`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8ba355853acbe9515db7aed4a1a53c7a1eba764a) | feat(profiles): add profile completion dialog for plot registration | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-footer` | [`b5cc66c`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/b5cc66c8c116a790be6e10b03a00c0406941f588) | feat(footer): enhance footer with API documentation links and integration details | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/config-railway-api` | [`dbe0b0b`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/dbe0b0b7ca6ddcf7be433ef69e9ca52bd57827e6) | fix(environment): update API base URL and add documentation link | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/flat-layer-folders` | [`616a3c0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/616a3c07db065539de93e7f8978e65cfd0794b7d) | refactor: flatten domain and infrastructure folders and move routes to presentation | Follow the layout of the reference application: domain/model and infrastructure without subfolders, *-api-endpoint.ts, *-assembler.ts and *-response.ts file names, and &lt;context&gt;.routes.ts inside presentation. | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/stores-through-api` | [`8ebd40a`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8ebd40ae3bf58e948aa1bac1c23155ae7d08b806) | refactor(farming): reach the offline queue and cost reports through the farming api | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-members-template` | [`9d0c97b`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/9d0c97bc1602265433eeaea630f28d4e62ef8cf1) | fix(profiles): remove unneeded optional chaining on cooperative members | — | 2026-12-04 |
+
+##### Web Services
+
+El backend de Spring Boot añadió las operaciones y la persistencia del libro de campaña, la confirmación y conciliación de pagos y la gestión de invitaciones a asesores. También se incorporaron la importación de pronósticos y observaciones satelitales, las alertas por correo con Brevo y el enlace del QR de certificados a la vista pública de verificación.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-platform | `feature/faming-crop-campaign` | [`c257634`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/c257634ca3533274d6c3e524a191ba7f5e6bbe9f) | feat(crop-campaign): add CropCampaignId record and ExpenseCategory enum for cost ledger management | — | 2026-11-17 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-aggregates-alignment` | [`9364474`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/93644740c8cb585ddb9fd4ad3245423135136986) | refactor(farming): store the soil baseline as an embeddable and rename persistence converters | — | 2026-11-20 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`1c08efa`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1c08efad40549fecf8523dfb8602b72b402e50b3) | feat(campaign-ledger): add unit tests for Campaign Ledger | — | 2026-11-20 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`03c2581`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/03c2581098857e17556014d9e2f226560668c34a) | feat(campaign-ledger): add campaign ledger REST endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`464479a`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/464479a8373a4ef12c8efcca0d16c139f92f34a9) | feat(campaign-ledger): add command, query services and campaign event handlers | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/crop-agromonitoring-weather` | [`a0f0bf0`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a0f0bf0cef67b6bb069e16ac72f19fdf1438c034) | feat(crop): import climate forecasts and issue frost and water stress alerts | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/subscriptions-mercadopago` | [`5ea4388`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/5ea43881e45a3ae7bebd91445a691cf1d5cc217a) | feat(subscriptions): pay plans with Mercado Pago and confirm payments | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/profiles-brevo-invitation` | [`9bd20b4`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9bd20b4de4ac05742d5cba0697edb6c0c8ede0aa) | feat(profiles): send the agronomist invitation email with Brevo | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/crop-email-alerts` | [`eafb866`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/eafb8661bda4c72edf2feaff7a4b03b8d41cf23a) | feat(crop): email serious agroclimatic alerts to the producers of the region | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/notifications-brevo-only` | [`74e1655`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/74e1655a496d20ec99e173ac91b872987e33ad7d) | refactor(notifications): remove Twilio and keep alerts by email with Brevo | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/cooperative-onboarding` | [`153d7b4`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/153d7b46ea8b28506ca3ed3874af02fb0e681362) | feat(profiles): link members by email, list the technical team and look up producers for the director | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-platform | `feature/cooperative-onboarding` | [`6265274`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/62652741bc8bc223050f7bc7a95205cd511eb0c8) | feat(profiles): implement acceptance of agronomist invitations to join cooperative teams | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-platform | `feature/api-hardening` | [`9d0de73`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de737db93c46d6439b63c011660d818c8cd7c) | fix(api): secure the director endpoints, hide private profile data and document every endpoint in Swagger | — | 2026-11-24 |
+| dymbia-opensource/sumaq-agro-platform | `feature/automatic-satellite-observation-import` | [`1671961`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/16719617097b17bd0133bbcef87cdc27cbc5ad24) | feat(crop): add endpoint to import the latest satellite observation for a plot | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-platform | `feature/satellite-index-imagery` | [`e87358c`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/e87358c720c66b958a4de27d9472b06efba90963) | feat(crop): implement controller and resource for satellite observation imagery retrieval | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-platform | `feature/field-plot-polygon-integration-event` | [`2b2d381`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2b2d3819d918bb3b11da8dc1fb23fbaf1cf1002a) | feat(farming): publish the field plot polygon linked integration event | Farming translates its FieldPlotPolygonLinkedEvent into a public integration event in interfaces/events, as the reference platform does with ProfileCreatedIntegrationEvent. | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/password-recovery-command-service` | [`00face9`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/00face98559cf96748b80694aa05acd3ae3be529) | refactor(iam): move password recovery logic into its command service implementation | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-endpoints` | [`d124394`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d12439455e03747fbba05a4881077245ad5e65b7) | fix(endpoint): rename password recovery paths | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/password-recovery-command-service` | [`266f90b`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/266f90beeec543ee56a71106d4265266dac7df1f) | test(iam): cover the password recovery command service | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/certification-public-verification-page` | [`68c94a2`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/68c94a27639ebd23926e53c9485ad986dfbcb63e) | fix(certification): open the web application verification page from the certificate QR | — | 2026-11-29 |
+| dymbia-opensource/sumaq-agro-platform | `feature/align-adrs` | [`83e2d49`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/83e2d498182ef065fd62e44e8ef29d80f579794c) | feat(api): standardize expense, import, and simulated payment routes | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-platform | `feature/align-adrs` | [`905931b`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/905931b4831db39b6b6e36cbee28087234408391) | feat(payment): add reconcile checkout command and implementation | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-data-agronomist` | [`f699093`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/f69909392bf9cd7d9def76a906ba3fff195a6c7d) | feat(cooperatives): include sector information in cooperative member details | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-subscriptions` | [`58d76b1`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/58d76b1892293bed149b52799b22653be2c04a54) | feat(subscriptions): update authentication principal handling in checkout and payment routes | — | 2026-12-02 |
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
 Durante el **Sprint 4** se avanzó en la integración de la Web Application con los servicios del backend para gestionar suscripciones, socios y asesores, gastos de campaña y seguimiento agronómico. En el recorrido del agricultor se muestran los egresos registrados y el cálculo del punto de equilibrio; en el del directivo, la vinculación de socios y agrónomos y la preparación de lotes; y en el del asesor, la consulta de parcelas asignadas, reportes e inspecciones. La Landing Page incorporó la demostración del producto y la actualización de los integrantes del equipo.
@@ -2134,6 +2207,8 @@ El asesor consulta la inspección programada para El Mirador, con su fecha de vi
 
 Durante el Sprint 4, se documentaron operaciones REST de recuperación de contraseña, gestión de cooperativas y asesores, suscripciones y pagos, libro financiero, alertas agroclimáticas y certificación de cosechas. El backend de SumaqAgro se implementa en Java con Spring Boot. La especificación OpenAPI se consulta mediante Swagger UI.
 
+- **Swagger UI del backend desplegado en Railway** — <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html>
+- **Especificación OpenAPI en Railway** — <https://sumaq-agro-platform-production.up.railway.app/v3/api-docs>
 - **Swagger UI local** — <http://localhost:8080/swagger-ui/index.html>
 - **Especificación OpenAPI local** — <http://localhost:8080/v3/api-docs>
 - **Repositorio de Web Services** — <https://github.com/dymbia-opensource/sumaq-agro-platform>
@@ -2146,63 +2221,63 @@ Las rutas son relativas a `/api/v1`. Por ejemplo, para consultar un libro de cam
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/requestReset> |
-| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <http://localhost:8080/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
+| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/requestReset> |
+| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
 
 ###### Profiles
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
-| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getInvitations> |
-| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
-| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
-| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <http://localhost:8080/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
-| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/getMembers> |
-| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <http://localhost:8080/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
+| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
+| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getInvitations> |
+| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
+| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
+| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
+| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getMembers> |
+| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
 
 ###### Subscriptions
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <http://localhost:8080/swagger-ui/index.html#/Plans/getAllPlans> |
-| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
-| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
-| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/confirmPayment> |
+| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Plans/getAllPlans> |
+| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
+| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
+| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/confirmPayment> |
 | US-24, TS-07 | Recibir notificación del proveedor | `POST /payment-notifications` | Consulta con `type=payment` y `data.id`, o JSON de notificación de Mercado Pago. | `200 OK`, sin cuerpo. Acusa recibo de la notificación. La activación se comprueba consultando la suscripción. | <https://github.com/dymbia-opensource/sumaq-agro-platform/blob/develop/src/main/java/com/dymbia/sumaqagro/platform/subscriptions/interfaces/rest/PaymentNotificationsController.java> |
-| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMySubscription> |
-| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
-| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <http://localhost:8080/swagger-ui/index.html#/Subscriptions/getMyPayments> |
+| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMySubscription> |
+| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
+| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMyPayments> |
 
 ###### Farming
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <http://localhost:8080/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
-| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <http://localhost:8080/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
-| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
-| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
-| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
-| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <http://localhost:8080/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
+| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
+| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
+| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
+| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
+| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
+| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
 
 ###### Crop
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
-| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <http://localhost:8080/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
-| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <http://localhost:8080/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
-| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
-| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <http://localhost:8080/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
+| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
+| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
+| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
+| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
+| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
 
 ###### Certification
 
 | Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
 | --- | --- | --- | --- | --- | --- |
-| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
-| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
-| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <http://localhost:8080/swagger-ui/index.html#/Quality%20Certificates/download> |
-| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <http://localhost:8080/swagger-ui/index.html#/Public%20Traceability/verify> |
+| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
+| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
+| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/download> |
+| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Public%20Traceability/verify> |
 
 La sincronización local de **TS-05** envía los egresos individualmente al mismo endpoint de registro. El envío de las alertas por Brevo de **US-47** se activa desde el backend al generarse una alerta que corresponde notificar. El webhook de **TS-07** se documenta con el controlador de Spring Boot. La especificación local consultada no lo muestra.
 
@@ -2238,9 +2313,42 @@ Se ejecutó `GET /api/v1/public/traceability` con el número de certificado `125
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-La entrega TB2 prevé publicar la Web Application en **AWS Amplify Hosting**, los servicios REST en **Amazon ECS Express Mode** y la base de datos en **Amazon Aurora MySQL**, según la configuración de la sección 5.1.4.2. La URL pública de la Landing Page en Cloudflare Pages se registra en la sección 5.1.4.1.
+Durante el Sprint 4 se publicó el frontend en Firebase Hosting y se configuraron los servicios de Spring Boot y MySQL en Railway. El Website mantuvo su publicación en Cloudflare Pages y sirve como punto de entrada a la aplicación.
 
-Queda pendiente incorporar las URLs públicas de Amplify Hosting y de la API, junto con la evidencia del despliegue en AWS. La verificación debe demostrar que el acceso desde la Landing Page abre la Web Application, que esta se comunica con la API por HTTPS y que una operación de escritura se guarda en Aurora MySQL y puede consultarse de nuevo desde la aplicación.
+| Producto o servicio | Plataforma | Acceso |
+| --- | --- | --- |
+| Website | Cloudflare Pages | <https://sumaqagro-landing-page.pages.dev/> |
+| Web Application | Firebase Hosting | <https://sumaqagro-appweb.web.app/> |
+| RESTful Web Services | Railway | API: <https://sumaq-agro-platform-production.up.railway.app/api/v1> · Swagger UI: <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html> |
+| Base de datos | MySQL en Railway | Conexión JDBC desde el backend. |
+
+##### Website en Cloudflare Pages
+
+El sitio público sirve los archivos estáticos y enlaza al acceso de la aplicación alojada en Firebase. La configuración de Cloudflare Pages está descrita en la sección 5.1.4.1.
+
+![Despliegue de producción del Website en Cloudflare Pages](assets/img/chapter-5/sprint-4/deployment-evidence/cloudflare-pages-deployment.png)
+
+##### Web Application en Firebase Hosting
+
+Se publicó la compilación de Angular en el proyecto `sumaqagro-appweb`. El panel de Hosting muestra la revisión activa y los dominios asignados. El navegador descarga allí los archivos de la aplicación, que envía sus solicitudes a la API de Railway por HTTPS.
+
+![Versión publicada y dominios de la Web Application en Firebase Hosting](assets/img/chapter-5/sprint-4/deployment-evidence/firebase-hosting-release.png)
+
+##### Web Services y MySQL en Railway
+
+En el entorno `production` del proyecto `sumaq-agro` se configuraron los servicios `sumaq-agro-platform` y `MySQL`. La vista **Deployments** identifica como activo y exitoso el despliegue del backend procedente de GitHub. La vista **Architecture** muestra ambos servicios en línea. La vista **Database → Data** muestra las tablas de la aplicación, entre ellas `field_plots`, `crop_campaigns` y `expense_entries`.
+
+![Despliegue activo del backend en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-backend-deployment.png)
+
+![Servicios del backend y MySQL en línea en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-architecture.png)
+
+![Tablas de SumaqAgro en MySQL de Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-mysql-tables.png)
+
+##### Verificación de la persistencia
+
+Queda pendiente adjuntar la evidencia de una operación de escritura y lectura en el entorno publicado. La prueba consiste en registrar un gasto de ejemplo en el libro de campaña desde la Web Application y volver a consultarlo después de recargar, con la sincronización en línea confirmada.
+
+![Gasto de prueba consultado después de recargar la aplicación publicada](assets/img/chapter-5/sprint-4/deployment-evidence/campaign-expense-persistence.png)
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
