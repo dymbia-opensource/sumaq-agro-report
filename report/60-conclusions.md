@@ -26,3 +26,30 @@
 4. **Realizar un piloto durante una campaña de papa andina y café de especialidad.** Empezar con el hito del Impact Mapping de formalizar un convenio piloto con una cooperativa y certificar 20 lotes en los primeros cuatro meses. Registrar al inicio las pérdidas reportadas, el tiempo de consolidación documental y las hectáreas atendidas por asesor. Durante la campaña, hacer seguimiento al registro activo de lotes, al uso del libro de costos, a la retención mensual, al tiempo de consolidación, a la cobertura de los asesores y al uso de certificados en auditorías y negociaciones. Comparar los resultados con la línea base antes de ampliar el piloto y ajustar los planes de suscripción.
 
 ## Video About-the-Team
+
+En **About-the-Team**, el equipo Dymbia explica cómo organizó los cuatro sprints de SumaqAgro y qué cambió después de cada retrospectiva. La primera parte muestra la planificación en Jira, la coordinación en Discord y la integración del trabajo en GitHub. En la segunda parte, los cinco integrantes cuentan qué aportaron y qué aprendieron al trabajar con los demás módulos del producto.
+
+| Campo | Detalle |
+| :--- | :--- |
+| Entrega | TB2 · Sprint 4 |
+| Archivo | `upc-pre-202620-1asi0729-7742-dymbia-about-the-team-sprint-4.mp4` |
+| Duración | 10 min 01 s |
+| Microsoft Stream | [https://upcedupe-my.sharepoint.com/…/stream.aspx](https://upcedupe-my.sharepoint.com/personal/u20241g152_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu20241g152%5Fupc%5Fedu%5Fpe%2FDocuments%2FV%C3%ADdeos%2FATT%2Fupc%2Dpre%2D202620%2D1asi0729%2D7742%2Ddymbia%2Dabout%2Dthe%2Dteam%2Dsprint%2D4%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed59e846a%2D7404%2D4c08%2Db01b%2Dc65a267ad4c5) |
+| YouTube | <https://www.youtube.com/watch?v=7oh5t_QflqM> |
+| Landing Page | <https://sumaqagro-landing-page.pages.dev/#about-team> |
+
+![img-about-the-team.png](assets/img/img-about-the-team.png)
+
+### Contenido del video
+
+| Inicio | Contenido |
+| :--- | :--- |
+| 00:00:00 | Presentación de Dymbia y organización del trabajo por sprints. |
+| 00:00:40 | Sprints 1 y 2. Publicación del sitio web y primera demostración del recorrido entre el agricultor y el asesor. |
+| 00:01:27 | Sprint 3. Integración de la API REST con Spring Boot y MySQL, documentación en Swagger y acuerdos de integración. |
+| 00:02:33 | Sprint 4. Incorporación de Gustavo y Alexis, distribución del trabajo y retrospectiva sobre integración, despliegue y validación. |
+| 00:04:28 | **Gustavo Olivares.** Documentación del backend, pruebas de IAM y configuración de ESLint, Karma y Jasmine para el frontend. |
+| 00:05:18 | **Miguel Sanca.** Diseño de la arquitectura, implementación de Farming e integración de los servicios externos. |
+| 00:06:29 | **Yamil Tejada.** Coordinación del equipo, gestión de Jira y desarrollo del monitoreo de cultivos en Angular y Spring Boot. |
+| 00:07:35 | **Alexis Torres.** Certificación de cosechas y ajuste del QR para abrir la pantalla pública de verificación. |
+| 00:08:38 | **Cristina Yarleque.** Desarrollo de perfiles, cooperativas y asignaciones de agrónomos, con aportes al frontend y al informe. |

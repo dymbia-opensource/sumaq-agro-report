@@ -1946,7 +1946,7 @@ El video presenta los recorridos de la Web Application para agricultores, direct
 
 ##### Landing Page
 
-En este sprint se incorporó el video **About-the-Product** en la sección de demostración y se actualizó la presentación del equipo con **Alexis Torres** y **Gustavo Olivares**. La Landing Page reúne la propuesta de valor, las soluciones, los planes y la información de Dymbia. También incluye el espacio **About-the-Team**, que en la captura presentada muestra el aviso de próxima disponibilidad.
+En este sprint se incorporó el video **About-the-Product** en la sección de demostración y se actualizó la presentación del equipo con **Alexis Torres** y **Gustavo Olivares**. La Landing Page reúne la propuesta de valor, las soluciones, los planes y la información de Dymbia. La versión final del Website incorpora el video **About-the-Team** en el bloque «Conoce a Dymbia».
 
 ###### 1. Inicio y propuesta de valor
 
@@ -2004,7 +2004,7 @@ Se presenta la misión y visión de Dymbia y se actualizaron las tarjetas del eq
 
 ###### 10. Espacio About-the-Team y preguntas frecuentes
 
-El bloque «Conoce a Dymbia» está destinado al video **About-the-Team**, sobre los integrantes y la construcción de SumaqAgro. En esta captura aparece el aviso «Video disponible pronto». Debajo se muestran las preguntas frecuentes sobre sensores, conectividad, cultivos, información satelital, planes y privacidad.
+La captura muestra el bloque «Conoce a Dymbia» y las preguntas frecuentes. Se tomó antes de incorporar el video **About-the-Team**, que puede reproducirse en la versión final del Website. Los enlaces y la secuencia del video se detallan en Conclusiones.
 
 ![img-10.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-10.png)
 
