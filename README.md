@@ -13,21 +13,22 @@ Official repository for managing, collaboratively writing, and sequentially comp
 
 ### Source Code Repositories
 
-- **Project Report:** [sumaq-agro-report](https://github.com/dymbia-opensource/sumaq-agro-report)
-- **Landing Page:** [sumaqAgro-landing-page](https://github.com/dymbia-opensource/sumaqAgro-landing-page)
-- **Web Application:** [sumaq-agro-web-app](https://github.com/dymbia-opensource/sumaq-agro-web-app)
-- **RESTful Web Services:** [sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform)
+- **Project Report:** <https://github.com/dymbia-opensource/sumaq-agro-report>
+- **Website:** <https://github.com/dymbia-opensource/sumaq-agro-website>
+- **Web Application:** <https://github.com/dymbia-opensource/sumaq-agro-web-app>
+- **RESTful Web Services:** <https://github.com/dymbia-opensource/sumaq-agro-platform>
 
-### Deployed Products
+### TB2 Deployment
 
-- **Landing Page (Cloudflare Pages):** [sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev/)
-- **Web Application (Firebase Hosting):** [sumaqagro-appweb.web.app](https://sumaqagro-appweb.web.app)
-- **RESTful API Documentation (Swagger UI on Render):** [sumaq-agro-platform.onrender.com/swagger-ui](https://sumaq-agro-platform.onrender.com/swagger-ui/index.html)
+- **Website (Cloudflare Pages):** <https://sumaqagro-landing-page.pages.dev/>
+- **Web Application (Firebase Hosting):** <https://sumaqagro-appweb.web.app>
+- **RESTful Web Services (Railway):** <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html> · <https://sumaq-agro-platform-production.up.railway.app/v3/api-docs>
+- **Database:** MySQL on Railway, accessed through the RESTful Web Services.
 
 ### Project Management and Design
 
-- **Product Backlog Board (Jira):** [Jira Board - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
-- **Event Storming Workspace (Miro):** [Event Storming Board on Miro](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
+- **Product Backlog Board (Jira):** <https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible>
+- **Event Storming Workspace (Miro):** [https://miro.com/welcomeonboard/…](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
 
 ---
 
@@ -68,9 +69,9 @@ Official repository for managing, collaboratively writing, and sequentially comp
 ## Solution Architecture and Technology Stack
 
 * **Domain-Driven Design (DDD):** Strategic decomposition into six Bounded Contexts (IAM, Profiles, Subscriptions and Payments, Farming, Crop Health, and Harvest Certification) plus a Shared Kernel, and tactical modeling with Aggregates, Entities, Value Objects, Commands, Queries, and Domain Events.
-* **RESTful Web Services (Spring Boot 4.1 / Java 27):** Layered architecture per bounded context (Interfaces, Application, Domain, Infrastructure) with CQRS, Anti-Corruption Layers between contexts, Spring Data JPA persistence on MySQL, Spring Security with JWT, RFC 9457 Problem Details, and OpenAPI documentation. Deployed on Render.
+* **RESTful Web Services (Spring Boot 4.1 / Java 27):** Layered architecture per bounded context (Interfaces, Application, Domain, Infrastructure) with CQRS, Anti-Corruption Layers between contexts, Spring Data JPA persistence on MySQL, Spring Security with JWT, RFC 9457 Problem Details, and OpenAPI documentation. The backend and MySQL run on Railway.
 * **Web Application (Angular 22 SPA):** Organized by bounded context with Angular Material, signal-based stores, ngx-translate (English and Spanish), and ARIA attributes for accessibility. Deployed on Firebase Hosting.
-* **Landing Page:** Static website built with HTML5, CSS3, and vanilla JavaScript, deployed on Cloudflare Pages.
+* **Website:** Static website built with HTML5, CSS3, and vanilla JavaScript, deployed on Cloudflare Pages.
 * **Third-Party Services:** AgroMonitoring (satellite imagery, plot polygons, and weather), Mercado Pago (payments), and Brevo (transactional email).
 * **Diagrams-as-Code:** C4 Model (Context, Containers, and Components) with Structurizr DSL, and class diagrams with PlantUML.
 
