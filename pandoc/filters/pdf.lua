@@ -10,7 +10,8 @@
     5. Anchos en px de las imágenes -> porcentaje del ancho de línea.
        Las imágenes sin ancho se escalan según su tamaño en píxeles y las
        capturas de celular (verticales) se limitan en alto para que no
-       ocupen una página completa.
+       ocupen una página completa. Ninguna imagen supera el alto de la
+       página (por ejemplo, los diagramas de clases largos).
     6. Imágenes solas en un párrafo -> centradas. Varias capturas de celular
        en el mismo párrafo (líneas contiguas) -> una fila, lado a lado.
     7. Cada encabezado de nivel 1 (# ...) inicia en una página nueva.
@@ -28,6 +29,7 @@ local MAX_PX = 650  -- ancho (px) que se considera 100% del ancho de línea
 local LINE_CM = 15.9  -- ancho de línea en cm (A4 con márgenes de 2.54 cm)
 local CAP_PHONE_CM = 11  -- alto máximo de una captura de celular (~media página)
 local CAP_LONG_CM = 19     -- alto máximo de una captura de celular con scroll largo
+local CAP_PAGE_CM = 21     -- alto máximo de cualquier imagen (deja espacio para el texto alt)
 local ROW_GAP = 1.5        -- separación (%) entre capturas en una misma fila
 
 local function latex(s) return pandoc.RawBlock('latex', s) end
@@ -111,6 +113,8 @@ local function normalize_width(img)
     if pw <= 800 and ratio > 2.4 then cap = CAP_LONG_CM
     elseif pw <= 800 and ratio >= 1.8 then cap = CAP_PHONE_CM end
     if cap and pct then pct = math.min(pct, cap / ratio / LINE_CM * 100) end
+    -- Ninguna imagen puede ser más alta que la página (diagramas largos)
+    if pct then pct = math.min(pct, CAP_PAGE_CM / ratio / LINE_CM * 100) end
   end
   local attrs = {}
   if pct then
@@ -198,9 +202,53 @@ local function in_toc(el)
   return false
 end
 
+-- plain = true: tabla sin bordes ni filetes (lista de integrantes de la carátula)
+local function cover_table(tbl, plain)
+  local lines = plain and {
+    '\\par\\medskip\\begingroup\\setlength{\\tabcolsep}{9pt}\\renewcommand{\\arraystretch}{1.2}',
+    '\\begin{tabular}{ll}'
+  } or {
+    '\\par\\medskip\\begingroup\\setlength{\\tabcolsep}{9pt}\\renewcommand{\\arraystretch}{1.55}',
+    '\\begin{tabular}{|l|l|}', '\\hline'
+  }
+  local function add_rows(rows, header)
+    for _, row in ipairs(rows) do
+      local cells = {}
+      for _, cell in ipairs(row.cells) do
+        local content = pandoc.write(pandoc.Pandoc(cell.contents), 'latex'):gsub('%s+$', '')
+        cells[#cells + 1] = header and ('\\textbf{' .. content .. '}') or content
+      end
+      lines[#lines + 1] = table.concat(cells, ' & ') .. (plain and ' \\\\' or ' \\\\ \\hline')
+    end
+  end
+  add_rows(tbl.head.rows, true)
+  for _, body in ipairs(tbl.bodies) do add_rows(body.body, false) end
+  lines[#lines + 1] = '\\end{tabular}\\par\\endgroup'
+  return latex(table.concat(lines, '\n'))
+end
+
 local pass2 = {
-  -- ::: {.center} ... ::: -> contenido centrado (carátula)
   Div = function(el)
+    if el.classes:includes('report-cover') then
+      local out = { latex('\\hypersetup{pageanchor=false}\\begin{titlepage}\\thispagestyle{empty}\\setstretch{1.15}\\begin{center}') }
+      for index, group in ipairs(el.content) do
+        if index > 1 then out[#out + 1] = latex('\\par\\vfill') end
+        if group.t == 'Div' and group.classes:includes('cover-group') then
+          local is_title = group.classes:includes('cover-title')
+          if is_title then out[#out + 1] = latex('\\begingroup\\LARGE') end
+          for _, block in ipairs(group.content) do
+            out[#out + 1] = block.t == 'Table' and cover_table(block) or block
+          end
+          if is_title then out[#out + 1] = latex('\\par\\endgroup') end
+        elseif group.t == 'Table' then
+          out[#out + 1] = cover_table(group, true)
+        else
+          out[#out + 1] = group
+        end
+      end
+      out[#out + 1] = latex('\\end{center}\\end{titlepage}\\pagenumbering{arabic}\\hypersetup{pageanchor=true}')
+      return out
+    end
     if el.classes:includes('center') then
       local out = { latex('\\begingroup\\setstretch{1}\\begin{center}') }
       for _, b in ipairs(el.content) do out[#out + 1] = b end

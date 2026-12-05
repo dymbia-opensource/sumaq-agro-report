@@ -149,7 +149,7 @@ Con el fin de asegurar que la plataforma sea inclusiva para todos los perfiles d
 
 ### 4.1.3. Mobile Style Guidelines
 
-Esta sección define las pautas de la aplicación móvil de **SumaqAgro**, diseñada en Figma para Android (frame de 360 × 800 px) y pensada para el uso en campo con una sola mano. Hereda la identidad visual de las secciones anteriores. [Ver diseño en Figma](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332).
+Esta sección define las pautas de la aplicación móvil de **SumaqAgro**, diseñada en Figma para Android (frame de 360 × 800 px) y pensada para el uso en campo con una sola mano. Hereda la identidad visual de las secciones anteriores. El diseño está disponible en [https://www.figma.com/design/…?node-id=898-10332](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332).
 
 **a) Patrones de navegación:** Se emplea una *Bottom Navigation Bar* fija con cinco destinos (Inicio, Monitoreo, Finanzas, Alertas y Perfil), con íconos y etiquetas visibles, complementada con un botón de acción flotante (*FAB*) para la acción principal de Finanzas (“Anotar gasto”). Las vistas de detalle y los formularios usan una flecha de retroceso en la barra superior.
 
@@ -687,6 +687,7 @@ Presenta un pie de página sobre fondo oscuro que agrupa el logotipo de SumaqAgr
 ## 4.4. Web Applications UX/UI Design
 
 Esta sección presenta y sustenta la arquitectura de interacción y el diseño visual de la plataforma SaaS de SumaqAgro, desarrollada por la startup Dymbia.
+
 ### 4.4.1. Web Applications Wireframes
 
 #### Desktop Web Browser
@@ -712,13 +713,13 @@ A continuación, se presentan los wireframes principales de la aplicación web c
 ![wireframe-app-asesor](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-asesor.png)
 ![wireframe-app-certificate](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-certificate.png)
 
-**Agricultural Alerts:** Este módulo centraliza la vigilancia agroclimática y sanitaria de las parcelas del productor (US-13, US-31), estructurándose a través de una secuencia de tarjetas informativas que detallan el incidente detectado (tales como caídas críticas de vigor foliar, estrés hídrico o riesgos de helada); cada reporte integra un panel de medidas técnicas detalladas, la cronología temporal de tareas requeridas para mitigar la anomalía y un indicador de plan de acción finalizado con confirmación de cumplimiento en campo, permitiendo auditar y cerrar el ciclo de contingencia del cultivo de manera ordenada y oportuna.
+**Agricultural Alerts:** La vista reúne el pronóstico meteorológico, las alertas de helada y estrés hídrico generadas durante su importación (US-46) y los boletines publicados para la región de la parcela (US-53). Las alertas HIGH o CRITICAL se envían por correo mediante Brevo cuando el servicio está habilitado (US-47). Los avisos por caída del NDVI y el cierre de planes de acción del diseño inicial quedan pendientes.
 ![wireframe-app-alert](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert.png)
 ![wireframe-app-statistics](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-statistics.png)
 ![wireframe-app-alert-report](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert-report.png)
 ![wireframe-app-alert-modal](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-alert-modal.png)
 
-- **Settings and Help:** Esta vista técnica expone los parámetros operativos y de soporte del productor a través de un contenedor modal organizado en pestañas contextuales (*Tabs*), permitiendo la actualización de datos agronómicos del predio (nombre de la parcela, tipo de cultivo y área declarada), la gestión de información de contacto (teléfono y credenciales de acceso) y el acceso a manuales interactivos de usuario con línea directa de asistencia técnica; asimismo, el módulo integra la funcionalidad de **Offline Mode**, respaldada por la historia técnica TS-05, la cual permite al agricultor alternar conscientemente hacia un modo de trabajo en almacenamiento local para registrar labores e insumos en sectores profundos de la chacra donde la señal celular desaparece por completo, garantizando que los datos queden retenidos en la memoria del navegador y se sincronicen de manera diferida y automática una vez recuperada la cobertura de red.
+- **Settings and Help:** La configuración reúne los datos de la cuenta y los accesos a las funciones del productor. El soporte offline de TS-05 se aplica a los gastos de campaña registrados con la aplicación ya cargada: se guardan en `localStorage` y se envían individualmente cuando vuelve la conexión o el usuario solicita sincronizar. No se requiere activar manualmente un modo offline.
 ![wireframe-app-config-account](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-config-account.png)
 ![wireframe-app-offline](assets/img/chapter-4/applications-design/wireframe/desktop/wireframe-app-offline.png)
 
@@ -742,7 +743,7 @@ Consolidado contable que clasifica los egresos en insumos, mano de obra y transp
 ![Wireframe W-03: Finanzas de Campaña](assets/img/chapter-4/applications-design/wireframe/mobile/wireframe-finanzas-campana.png)
 
 ##### W-04: Centro de Alertas Agroclimáticas y Sanitarias
-Bandeja cronológica y categorizada que despacha advertencias tempranas ante caídas súbitas en el verdor foliar, estrés por sequía o pronósticos meteorológicos adversos (heladas).
+Bandeja regional que presenta las alertas de helada y estrés hídrico generadas a partir del pronóstico meteorológico importado, junto con su severidad y recomendaciones.
 
 ![Wireframe W-04: Alertas Agrícolas](assets/img/chapter-4/applications-design/wireframe/mobile/wireframe-alertas-agricolas.png)
 
@@ -772,7 +773,7 @@ Flujo de acceso e identificación institucional que permite a agricultores y ase
 
 * **Dimensionamiento de Áreas Táctiles (*Touch Targets*):** Conforme a las recomendaciones internacionales de accesibilidad móvil (WCAG / a11y), los botones de confirmación, campos de formulario y controles de navegación cuentan con dimensiones mínimas de 48 × 48 dp/px, evitando pulsaciones accidentales por parte de agricultores que operan el dispositivo con guantes o dedos fatigados por faenas de campo.
 * **Reducción de la Sobrecarga Cognitiva:** Se eliminaron las tablas extensas de escritorio, reemplazándolas por listas condensadas y estados cualitativos claros ("Óptimo", "Bajo Control", "Alerta") que acompañan a las cifras científicas (como el valor numérico de NDVI), facilitando la interpretación técnica a productores de baja escolaridad.
-* **Soporte de Arquitectura *Offline-First*:** Las pantallas de cabecera incorporan un indicador persistente de conectividad (*Connected / Offline Mode*). Esto brinda retroalimentación clara de que las anotaciones de jornales e insumos en la chacra se almacenan de forma local en la memoria del dispositivo y se transmitirán sin pérdida al recobrar cobertura celular.
+* **Soporte de Arquitectura *Offline-First*:** Las pantallas de cabecera incorporan un indicador persistente de conectividad (*Connected / Offline Mode*). Esto brinda retroalimentación clara de que las anotaciones de jornales e insumos en la chacra se almacenan de forma local en la memoria del dispositivo y se enviarán al recobrar la conexión; los gastos que fallen permanecerán pendientes en la cola local.
 * **Simplificación en la Entrada de Datos:** Los formularios de campo priorizan campos numéricos automáticos, menús desplegables preestablecidos y captura fotográfica de recibos, disminuyendo al mínimo la necesidad de redactar textos extensos sobre el teclado virtual.
 
 #### Alineación con la Arquitectura de Información
@@ -836,17 +837,17 @@ El flujo inicia en la sección Padrón de Socios, donde se muestra una tabla con
 
 El flujo inicia en la sección Costos, donde se muestra una tabla con los datos registrados. Al seleccionar la opción “Auditar usuario”, se accede a una vista que presenta el listado completo de los últimos asientos contables reportados. Posteriormente, al presionar el botón “Ver” en la columna “Comprobante” del registro correspondiente, se despliega una ventana modal que permite revisar y configurar la información necesaria para gestionar correctamente el balance financiero.
 
-**Wireflow 4: Monitoreo de salud foliar y despacho de alerta agroclimática en SMS**
+**Wireflow 4: Monitoreo de parcelas y notificación de alertas agroclimáticas por correo**
 * User Persona: Cristian Santana (Segmento 2: Gerente de Operaciones de Cooperativa Agraria).
-* User Goal 4: Supervisar la salud vegetativa de los predios afiliados mediante mapas satelitales y despachar avisos preventivos por SMS a los socios para mitigar pérdidas por sequías o plagas.
+* User Goal 4: Consultar las parcelas y sus índices satelitales y recibir por correo las alertas regionales de helada o estrés hídrico generadas al importar el pronóstico meteorológico.
 
 ![Wireflow2 User Goal 4](assets/img/chapter-4/wireflows/wireflow2-ug4.png)
 
-El flujo inicia en la sección Salud de Parcelas, donde se muestra un mapa con las parcelas y sus respectivos estados. Al seleccionar una parcela marcada en rojo, se despliega su información, incluyendo los datos del socio y el estado actual de su terreno. Posteriormente, al presionar el botón “Despachar Alerta SMS a Socio”, se abre una ventana donde se muestra el mensaje que será enviado al socio. Finalmente, al seleccionar “Enviar Alerta SMS Ahora”, se envía la notificación y se muestra un mensaje de confirmación, indicando que la alerta fue enviada correctamente.
+La imagen conserva el wireflow original, que proponía envío manual por SMS. En el alcance ajustado del Sprint 4, el usuario consulta las parcelas y las alertas de su región. Al importar el pronóstico, el backend evalúa las condiciones de helada y estrés hídrico y guarda las alertas correspondientes; las de severidad HIGH o CRITICAL se notifican por correo mediante Brevo a productores con parcelas en esa región, si el envío está habilitado. Los controles de envío manual por SMS del diseño original quedan fuera de esta versión.
 
-**Wireflow 1: Emisión y transmisión de boletín fitosanitario regional**
+**Wireflow 1: Publicación y consulta de boletín fitosanitario regional**
 * User Persona: Juan Antonio Morales (Segmento 3: Asesor Agrónomo y Técnico de Campo).
-* User Goal 1: Redactar y despachar masivamente un boletín fitosanitario de alerta regional a todos los productores de un valle o cuenca para prevenir la propagación de plagas epidémicas.
+* User Goal 1: Publicar un boletín fitosanitario para una región y permitir que sus recomendaciones se consulten dentro de la aplicación.
 
 ![Wireflow3 User Goal 1](assets/img/chapter-4/wireflows/wireflow3-ug1.png)
 
@@ -854,11 +855,11 @@ El flujo inicia en el panel principal del tercer segmento, donde el usuario sele
 
 **Wireflow 2: Agendamiento y confirmación de visitas de inspección en campo**
 * User Persona: Juan Antonio Morales (Segmento 3: Asesor Agrónomo y Técnico de Campo).
-* User Goal 2: Programar salidas de inspección técnica presencial en un calendario interactivo para estructurar las rutas de viaje entre fundos rurales y notificar automáticamente al agricultor la fecha y hora de la visita.
+* User Goal 2: Programar salidas de inspección técnica presencial en un calendario interactivo para estructurar las rutas de viaje entre fundos rurales y consultar la fecha y hora registradas de cada visita.
 
 ![Wireflow3 User Goal 2](assets/img/chapter-4/wireflows/wireflow3-ug2.png)
 
-El flujo inicia en la sección **Agendamiento de Visitas de Campo**, donde el asesor puede visualizar sus visitas programadas y seleccionar la opción para agregar una nueva. Al hacerlo, se abre un formulario donde deberá completar los datos del productor, la parcela, el motivo de la visita, la fecha, el horario y la ubicación. Finalmente, al confirmar el registro, se envía una notificación por SMS al agricultor y la nueva visita aparece en la lista de visitas programadas.
+El flujo inicia en la sección **Agendamiento de Visitas de Campo**, donde el asesor puede visualizar sus visitas programadas y seleccionar la opción para agregar una nueva. Al hacerlo, se abre un formulario donde deberá completar los datos del productor, la parcela, el motivo de la visita, la fecha, el horario y la ubicación. Finalmente, al confirmar el registro, la nueva visita aparece en la lista de visitas programadas. El envío de SMS del diseño original no forma parte de la versión final.
 
 ### 4.4.3. Web Applications Mock-ups
 
@@ -1005,7 +1006,7 @@ En esta sección se presentan los mockups de la aplicación web de **SumaqAgro**
 
 Los mock-ups de la aplicación móvil se elaboraron en Figma (página *Mobile*) sobre un frame Android de 360 × 800 px, a partir de los wireframes móviles y aplicando las Mobile Style Guidelines de la sección 4.1.3. A continuación se presentan las pantallas principales del productor.
 
-[Ver página Mobile en Figma](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332)
+Página Mobile en Figma: [https://www.figma.com/design/…?node-id=898-10332](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332)
 
 **Aplicación del Design System, principios de diseño e inclusión:** Se usa la misma paleta teal/verde, las tipografías Poppins e Inter y el espaciado base 8 px de la web. La jerarquía visual destaca la tarjeta de *Salud Foliar* en teal oscuro, seguida de *Gasto Total* y *Precio para no perder*. Las tarjetas agrupan los datos relacionados (proximidad y región común), la navegación inferior de cinco destinos queda en la zona del pulgar y las acciones principales usan botones de ancho completo. Para la inclusión se emplean áreas táctiles de 48 px, contraste AA, estados cualitativos junto a las cifras (por ejemplo "Optimal"), formularios con chips y foto de recibo en lugar de texto largo, y un indicador de conexión visible para el modo sin conexión. Las etiquetas respetan la arquitectura de información de la sección 4.2.
 
@@ -1158,7 +1159,7 @@ Para cada User Goal se modela la ruta de éxito principal (*happy path*) junto c
   6. El agricultor presiona **"Volver a Alertas Agrícolas"**, regresando al panel donde el aviso pasa a estado de evento mitigado.
 * **Unhappy Paths (Rutas alternativas y de excepción):**
   * *Intento de finalización prematura:* Si el agricultor pulsa "Finalizar Plan de Acción" sin haber marcado o registrado el cumplimiento de las labores de campo (como el riego de emergencia o la colocación de coberturas), el sistema despliega un mensaje modal de confirmación advirtiendo que aún existen labores críticas sin verificar antes de archivar la alerta.
-  * *Pérdida de enlace al sincronizar:* Si el cierre de la alerta se efectúa en condiciones de baja señal móvil, la acción se registra en la memoria local (*IndexedDB*) y se programa para su envío diferido cuando el dispositivo restablezca la conectividad.
+  * *Pérdida de conectividad:* El cierre offline de alertas mostrado en el diseño inicial no forma parte de TS-05. La cola local de la versión final se limita a los gastos de campaña; las operaciones de alertas requieren conexión.
 
 #### User Flow 06 (UG-06): Registro Contable de Costos Operativos de Campo
 
@@ -1183,7 +1184,7 @@ Para cada User Goal se modela la ruta de éxito principal (*happy path*) junto c
   5. Al hacer clic en **"Regresar a registrar gastos"** o volver al panel principal, el nuevo registro se incorpora a la tabla del *Historial de desembolsos registrados*, actualizando automáticamente el Total Gastado y recalculando el **Precio Mínimo de Venta** por saco para no incurrir en pérdidas comerciales.
 * **Unhappy Paths (Rutas alternativas y de excepción):**
   * *Datos contables incompletos o no válidos:* Si el usuario omite seleccionar el tipo de costo, deja el monto vacío o ingresa una cifra numérica menor o igual a cero (`S/ 0.00`), la interfaz muestra alertas visuales de validación en rojo debajo de los campos afectados y deshabilita el envío hasta subsanar la entrada.
-  * *Pérdida de conectividad en parcela (Offline-First):* Si el desembolso se anota directamente en campo sin cobertura 4G/WiFi, el *Service Worker* captura la transacción y persiste el registro en *IndexedDB*. La aplicación muestra un banner informativo indicando que el gasto se guardó en el dispositivo y se sincronizará con la base de datos central al detectar conexión, visualizándose temporalmente en el historial con un icono ámbar de sincronización pendiente.
+  * *Pérdida de conectividad en parcela:* Con la aplicación ya cargada, los gastos registrados sin conexión se guardan en una cola en `localStorage`, cada uno con su `clientSyncId`. Al recuperar la conexión o solicitar la sincronización, se envían individualmente a la API. Los gastos confirmados salen de la cola y los que fallan permanecen pendientes; el backend evita duplicados con el mismo identificador dentro del libro financiero.
 
 #### User Flow 07 (UG-07): Envío de Reporte de Plaga al Asesor
 
@@ -1254,14 +1255,14 @@ La navegación interactiva traduce de manera directa las decisiones de Arquitect
 #### 3. Prototipo y Demostración en Video: Desktop Web Browser
 
 * **Enlace al Prototipo Interactivo en Figma (Desktop):**  
-  [Visualizar Prototipo Desktop SumaqAgro en Figma](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=7-55&t=zJ6zOatR2rSsKo7x-1)
+  [https://www.figma.com/design/…?node-id=7-55…](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=7-55&t=zJ6zOatR2rSsKo7x-1)
 
 ##### Demostración Audiovisual en Microsoft Stream (Desktop)
 
 * **Plataforma de Alojamiento:** Microsoft Stream
 * **Nombre del Video (Nomenclatura Oficial):** `upc-pre-202620-1asi0729-7742-dymbia-prototype-desktop-sprint-1.mp4`
 * **Duración:** 04:15 minutos
-* **Enlace de Reproducción:** [Reproducir Demostración Desktop en Microsoft Stream](https://goo.su/MEGQ9O9)
+* **Enlace de Reproducción:** <https://goo.su/MEGQ9O9>
 
 ![Captura de Reproducción del Video Desktop en Microsoft Stream](assets/img/chapter-4/applications-design/prototypes/video-prototype-desktop.png)
 
@@ -1270,17 +1271,17 @@ La navegación interactiva traduce de manera directa las decisiones de Arquitect
 #### 4. Prototipo y Demostración en Video: Mobile Web Browser
 
 * **Enlace al Prototipo Interactivo en Figma (Mobile):**  
-  [Visualizar Prototipo Mobile SumaqAgro en Figma](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=7-56&t=zJ6zOatR2rSsKo7x-1)
+  [https://www.figma.com/design/…?node-id=7-56…](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=7-56&t=zJ6zOatR2rSsKo7x-1)
 
 * **Enlace al Prototipo Mobile (Android 360 × 800):**  
-  [Visualizar Prototipo Mobile en Figma](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332). Cada flujo de usuario (UG-01 a UG-08) se abre desde su punto de inicio (botón de reproducir) en el panel *Prototype*.
+  [https://www.figma.com/design/…?node-id=898-10332](https://www.figma.com/design/ISAgMtqNOAucizqd3eXYzR/UI-DESIGN?node-id=898-10332). Cada flujo de usuario (UG-01 a UG-08) se abre desde su punto de inicio (botón de reproducir) en el panel *Prototype*.
 
 ##### Demostración Audiovisual en Microsoft Stream (Mobile)
 
 * **Plataforma de Alojamiento:** Microsoft Stream
 * **Nombre del Video (Nomenclatura Oficial):** `upc-pre-202620-1asi0729-7742-dymbia-prototype-mobile-sprint-1.mp4`
 * **Duración:** 04:30 minutos
-* **Enlace de Reproducción:** [Reproducir Demostración Mobile en Microsoft Stream](https://goo.su/XRcWU)
+* **Enlace de Reproducción:** <https://goo.su/XRcWU>
 
 ![Captura de Reproducción del Video Mobile en Microsoft Stream](assets/img/chapter-4/applications-design/prototypes/video-prototype-mobile.png)
 
@@ -1353,7 +1354,7 @@ A continuación se presenta la vista general del tablero desarrollado en Miro, e
 
 ![event-storming-step-8-external-systems-refactorizado.jpg](assets/img/chapter-4/domain-driven-design/event-storming-step-8-external-systems.jpg)
 
-* Las notas rosadas son los sistemas externos con los que se comunica la plataforma. Son tres: la API de AgroMonitoring, que entrega las imágenes satelitales de Sentinel-2 y Landsat-8, los índices NDVI y NDWI y el pronóstico del clima; la pasarela de pagos Niubiz, que confirma el pago de las suscripciones; y Twilio, que envía las alertas por SMS y WhatsApp.
+* Las notas rosadas son los sistemas externos con los que se comunica la plataforma. Son tres: la API de AgroMonitoring, que guarda el polígono de cada parcela y entrega las imágenes con los índices NDVI y NDWI y el pronóstico del clima; Mercado Pago, que cobra los planes de suscripción y confirma cada pago mediante un *webhook*; y Brevo, que envía por correo la recuperación de contraseña, las invitaciones a los agrónomos y las alertas agroclimáticas graves.
 
 #### Step 9: Aggregates
 
@@ -1367,7 +1368,7 @@ A continuación se presenta la vista general del tablero desarrollado en Miro, e
 
 * Los agregados que trabajan con la misma información y el mismo lenguaje se agrupan en seis bounded contexts: *Identity and Access Management*, *Profiles*, *Subscriptions and Payments*, *Field Management*, *Crop Health* y *Harvest Certification*. A estos se suma el contexto *Shared*, que no tiene eventos propios y reúne las clases base que usan todos los demás. Las flechas que cruzan de un contexto a otro son las políticas que los conectan; por ejemplo, cuando se registra la fecha de siembra en *Field Management*, *Crop Health* programa el monitoreo satelital de esa parcela.
 
-* **Enlace interactivo al espacio de trabajo:** [Tablero de Event Storming en Miro](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
+* **Enlace interactivo al espacio de trabajo:** [https://miro.com/welcomeonboard/…?share_link_id=126689221129](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
 
 #### Alineación con Subdominios SaaS y Bounded Contexts
 
@@ -1406,7 +1407,7 @@ Considerando la estructura de subdominios recomendada para plataformas SaaS de s
   * *Commands:* `SelectSubscriptionPlan`, `SubmitPayment`, `ActivateSubscription`, `CancelSubscription`.
   * *Events:* `SubscriptionPlanSelected`, `PaymentConfirmed`, `SubscriptionActivated`, `SubscriptionCancelled`.
   * *Read Models:* `PlansCatalog`, `BillingSummary`.
-  * *External System:* Niubiz Payment Gateway.
+  * *External System:* Mercado Pago.
 
 **4. Field Management Context (Core Subdomain)**
 
@@ -1455,7 +1456,7 @@ Considerando la estructura de subdominios recomendada para plataformas SaaS de s
   * *Commands:* `IssueTechnicalPrescription`, `ConfirmTreatmentApplication`, `ReportFoliageRecovery`, `EvaluateTreatmentEffectiveness`.
   * *Events:* `TechnicalPrescriptionIssued`, `TreatmentApplicationConfirmed`, `FoliageRecoveryReported`, `TreatmentEffectivenessEvaluated`.
   * *Read Models:* `MultispectralIndexDashboard`, `ActivePrescriptions`.
-* *External Systems:* AgroMonitoring API (imágenes, índices y clima), Twilio SMS / WhatsApp Gateway.
+* *External Systems:* AgroMonitoring API (imágenes, índices y clima) y Brevo (correo de las alertas agroclimáticas graves).
 
 **6. Harvest Certification Context (Core Subdomain)**
 
@@ -1490,152 +1491,148 @@ La orquestación entre los contextos delimitados se rige por políticas eventual
 * **P10:** `Whenever DeliveredBatchWeighed Then RecordActualYield` (Harvest Certification → Field Management)
 * **P11:** `Whenever PotatoCalibersGraded or CoffeeCuppingCompleted Then AssignQualityScore` (Harvest Certification)
 
+#### Implementación de las Políticas en los RESTful Web Services
+
+Las políticas del Design-Level EventStorming se implementaron en los RESTful Web Services de la siguiente manera. Las que ocurren dentro de un mismo bounded context se resuelven con un *domain event* y su *event handler*. Las que cruzan contextos se resuelven con el flujo de la aplicación o con las fachadas de la *Anti-Corruption Layer* (ACL), sin eventos entre contextos.
+
+| Política | Implementación |
+| :--- | :--- |
+| **P1** | Después del registro, el usuario elige su plan en el catálogo y lo paga; ningún plan se asigna sin pago. |
+| **P2** | `SubscriptionCommandService` activa o renueva la suscripción cuando Mercado Pago confirma el pago, por el retorno del *checkout* o por el *webhook*. |
+| **P3** | `PlotBoundaryDelineatedEvent` → su *handler* registra el polígono de la parcela en AgroMonitoring. |
+| **P4** | El monitoreo satelital se solicita con `POST /satellite-observations/imports`; Crop Health lee el polígono de la parcela mediante la ACL de Field Management. |
+| **P5** | Al importar el pronóstico del clima (`POST /climate-forecasts/imports`) se emiten alertas de helada y de estrés hídrico para la región de la parcela. |
+| **P6** | `AgroclimaticAlertIssuedEvent` → su *handler* envía por correo (Brevo) las alertas `HIGH` y `CRITICAL` a los productores de la región. |
+| **P7** | `PestReportRecordedEvent` registra el reporte, y el agrónomo asignado a la parcela lo atiende desde su bandeja de reportes. |
+| **P8** | `CropCampaignStartedEvent` → su *handler* abre el libro de costos de la campaña; `CropCampaignClosedEvent` lo congela. |
+| **P9** | El agregado `CampaignLedger` recalcula la inversión total y el precio de equilibrio con cada gasto y con el rendimiento esperado. |
+| **P10** | El productor registra el rendimiento real de la campaña en su libro de costos (`PUT /campaign-ledgers/{id}/yield-estimate`). |
+| **P11** | `BatchGradedEvent` → su *handler* asigna el puntaje de calidad del lote. |
+
 ### 4.6.2. Software Architecture Context Diagram
 
-En esta sección se presenta el Diagrama de Contexto del Sistema (Nivel 1 del modelo C4), el cual delimita las fronteras operativas y de software de la plataforma **SumaqAgro**, ubicándola como la solución central del ecosistema. A través de esta vista de alto nivel, se establecen los canales de comunicación y flujos de información que mantiene el sistema tanto con los distintos perfiles de usuario identificados en la investigación como con los servicios externos de terceros necesarios para la operación agrícola. Siguiendo los lineamientos de arquitectura y el enfoque *Diagram-as-Code* exigido para el proyecto, el modelado se desarrolló mediante la herramienta **Structurizr** a través de su especificación formal en Structurizr DSL.
+El diagrama de contexto (nivel 1 del modelo C4) sitúa a **SumaqAgro Platform** en el centro. La plataforma ayuda a gestionar parcelas y campañas agrícolas, monitorear la salud del cultivo, coordinar la asistencia técnica y certificar lotes de cosecha. La vista muestra a las personas que usan SumaqAgro y a los sistemas externos con los que se comunica.
 
 **Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
 
-![C4 Model - Diagrama de Contexto del Sistema (Nivel 1)](assets/img/chapter-4/c4/c4-system-context-diagram.png)
+![SumaqAgro System Context Diagram](assets/img/chapter-4/c4/c4-context.png)
 
-#### Explicación del Diagrama de Contexto
+#### Actores
 
-El diagrama sitúa en el centro a **SumaqAgro Platform**, plataforma web distribuida orientada a la agricultura de precisión, el cálculo de costos operativos de campo y la certificación de calidad para las cadenas de café de especialidad y papa andina. A su alrededor se articulan las siguientes interacciones:
+* **Farmer.** Registra y delimita parcelas, lleva el control de los gastos de campaña, monitorea el cultivo y reporta plagas.
+* **Cooperative director.** Administra socios y asesores agronómicos de la cooperativa y certifica lotes de cosecha.
+* **Agronomic advisor.** Atiende reportes de plagas, gestiona inspecciones de campo y emite recetas técnicas.
+* **Visitor.** Consulta las características y planes en el sitio público y puede verificar un certificado de cosecha por código QR sin iniciar sesión.
 
-##### 1. Actores y Usuarios del Dominio
-* **Agricultural Producer (Productor Agrícola):** Agricultor que accede mediante navegadores web o dispositivos móviles para registrar la delimitación geográfica de sus parcelas, monitorear el vigor foliar satelital (NDVI/NDWI) y registrar sus compras de insumos, jornales y fletes en la bitácora de costos.
-* **Cooperative Manager (Directivo de Cooperativa):** Usuario administrativo que utiliza la plataforma desde terminales de escritorio para auditar el volumen de acopio de los socios, monitorear los balances financieros por hectárea y aprobar formalmente la emisión de los certificados de calidad de cosecha.
-* **Technical Field Advisor (Asesor Técnico de Campo):** Ingeniero agrónomo que hace seguimiento a las alertas satelitales tempranas de estrés hídrico o plagas para priorizar sus visitas presenciales en parcelas críticas, emitiendo recetas agronómicas y dosis correctivas desde la aplicación.
-* **Visitor (Visitante):** Persona que no necesita una cuenta. Consulta la landing page para conocer la propuesta de valor y los planes, o escanea el código QR de un saco o lote para verificar en línea su procedencia, su variedad y su puntaje de calidad certificado.
+#### Sistemas externos
 
-##### 2. Sistemas Externos e Integraciones
-* **AgroMonitoring API:** Servicio de OpenWeather que recibe el polígono de cada parcela y entrega, mediante HTTPS/JSON, las imágenes satelitales de Sentinel-2 y Landsat-8, los índices NDVI y NDWI y el pronóstico del clima. Con esta información el sistema calcula el vigor foliar, detecta estrés hídrico y anticipa heladas sin depender de sensores instalados en campo.
-* **Twilio SMS / WhatsApp Gateway:** Pasarela de mensajería externa utilizada por SumaqAgro para remitir notificaciones prioritarias y alertas agroclimáticas urgentes a productores ubicados en zonas rurales con baja cobertura móvil de datos.
-* **Niubiz Payment Gateway:** Pasarela de procesamiento de pagos electrónicos integrada mediante API REST (HTTPS/JSON) para la gestión y cobro transaccional de los planes de suscripción de cooperativas agrarias y asesores técnicos.
-* **Brevo Email Service:** Servicio de correo transaccional que SumaqAgro usa, mediante SMTP o HTTPS, para enviar el enlace de recuperación de contraseña y la invitación que recibe un agrónomo cuando una cooperativa lo agrega a su equipo.
+* **AgroMonitoring API.** Registra los polígonos de las parcelas y proporciona observaciones satelitales, índices NDVI y NDWI y pronósticos meteorológicos.
+* **Esri ArcGIS Online.** Proporciona las imágenes satelitales, los límites geográficos y los nombres de lugares de la vista Satélite híbrido.
+* **OpenStreetMap Standard Tile Service.** Proporciona las teselas del mapa de calles para la delimitación de parcelas y el monitoreo del cultivo.
+* **Mercado Pago.** Procesa los pagos de suscripción mediante Checkout Pro y notifica a SumaqAgro los cambios en su estado.
+* **Brevo.** Envía correos de recuperación de contraseña, invitaciones a asesores y alertas agroclimáticas.
 
 ### 4.6.3. Software Architecture Container Diagrams
 
-En esta sección se presenta y describe el Diagrama de Contenedores (Nivel 2 del modelo C4) de la plataforma **SumaqAgro**, el cual profundiza en la frontera del sistema para exponer su arquitectura técnica distribuida. Este diagrama muestra las unidades de despliegue y ejecución independientes que componen la solución, la distribución de responsabilidades entre ellas, las principales decisiones de tecnología adoptadas y los protocolos de red empleados para la comunicación interna y con sistemas externos. El modelado fue estructurado y generado formalmente mediante la especificación DSL de la herramienta **Structurizr**.
+El diagrama de contenedores (nivel 2 del modelo C4) muestra cómo se distribuyen las responsabilidades de SumaqAgro entre el sitio público, los archivos de la aplicación, el frontend, el backend y la base de datos.
 
-**Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
+En la TB2, Firebase Hosting distribuye los archivos de Angular. El backend de Spring Boot y MySQL se alojan en Railway. La configuración de despliegue se describe en la sección 5.1.4.2.
 
-![C4 Model - Diagrama de Contenedores (Nivel 2)](assets/img/chapter-4/c4/c4-container-diagram.png)
+**Herramienta utilizada:** Structurizr (Structurizr DSL).
 
-#### Asignación de Responsabilidades y Decisiones Tecnológicas
+![SumaqAgro Container Diagram](assets/img/chapter-4/c4/c4-containers.png)
 
-La topología de ejecución del sistema está conformada por cinco contenedores:
+#### Contenedores
 
-* **Static Content Container:**
-  Carpeta con los archivos compilados de la Web Application (HTML, CSS, JavaScript e imágenes), publicada en Firebase Hosting. Desde aquí el navegador del productor, del directivo y del agrónomo descarga la aplicación Angular. El visitante también la usa para abrir la vista pública del certificado al escanear un código QR.
+| Contenedor | Tecnología y responsabilidad |
+| --- | --- |
+| **Website** | Sitio público desarrollado con HTML, CSS y JavaScript y publicado en Cloudflare Pages. Presenta SumaqAgro, sus funciones y sus planes. Sus enlaces de acceso apuntan a **Static Content**. |
+| **Static Content** | Distribuye al navegador el HTML, CSS, JavaScript y demás archivos compilados de Angular. Firebase Hosting aloja estos archivos en la TB2. |
+| **Web Application** | Aplicación de una sola página desarrollada con Angular y TypeScript. Gestiona la interacción con los usuarios y la verificación pública de certificados. Usa Leaflet para mostrar mapas y dibujar los límites de las parcelas. |
+| **RESTful Web Service** | Aplicación Java con Spring Boot y Spring Data JPA. Expone la API REST de SumaqAgro y ejecuta la lógica de autenticación, suscripciones, gestión agrícola, monitoreo, asesoría y certificación. Se ejecuta en Railway. |
+| **Database** | Base de datos MySQL en Railway que guarda cuentas, suscripciones, registros de cooperativas, parcelas, campañas, observaciones y certificados. |
 
-* **Landing Page Container:**
-  Carpeta de archivos estáticos del sitio web público, desarrollado con HTML5, CSS3 y JavaScript vanilla y publicado en Cloudflare Pages. Diseñado con una carga ligera para garantizar un rendimiento óptimo en terminales móviles bajo redes rurales 3G/4G. Su propósito es exponer la propuesta de valor del producto, presentar los planes de suscripción comercial (Semilla, Cooperativa Pro y Asesor Técnico) y llevar al visitante al registro de la Web Application. No se comunica con el backend: es un sitio estático.
+#### Comunicación
 
-* **Web Application Container (Single Page Application - SPA):**
-  Aplicación web cliente desarrollada sobre el framework Angular 18, utilizando TypeScript y la biblioteca Angular Material. Provee una interfaz reactiva y accesible tanto para productores de campo como para administradores de cooperativas e ingenieros agrónomos. Integra capacidades de almacenamiento local mediante *Service Workers* e *IndexedDB*, lo que permite soportar operaciones en modo desconectado (*offline-first*) para el registro de gastos de campo y de reportes de plagas en predios rurales sin cobertura de datos móvil, sincronizando la información automáticamente contra la API REST al recuperar la conexión a internet. Asimismo, aloja el visor público interactivo que permite auditar las credenciales y trazabilidad de los lotes cuando un visitante escanea el código QR impreso.
-
-* **RESTful API Backend Container:**
-  Servidor de aplicaciones distribuido implementado en Java 21 utilizando el framework Spring Boot 3.x (Spring MVC, Spring Security y Spring Data JPA). Representa el núcleo transaccional del sistema y aloja la lógica de negocio basada en DDD para los 6 Bounded Contexts identificados y el Shared Kernel que todos reutilizan. Sus responsabilidades abarcan la emisión y validación de tokens criptográficos JWT para el control de accesos, el cómputo de las matrices financieras de costo unitario y punto de equilibrio rural, el procesamiento de las imágenes e índices satelitales y la exposición de endpoints documentados formalmente bajo OpenAPI 3.0 (Swagger UI).
-
-* **Database Container:**
-  Base de datos relacional MySQL 8.0 (`sumaqagro_db`). Guarda en una sola base las tablas de los 6 bounded contexts, con transacciones ACID y claves primarias y foráneas que mantienen la integridad referencial. Los vértices del polígono de cada parcela se guardan como pares de latitud y longitud.
-
-#### Protocolos de Interoperabilidad y Comunicación
-
-* **Acceso de Usuarios:** Los usuarios entran por HTTPS. El visitante navega la *Landing Page*, y desde ella pasa al registro de la *Web Application*. Los usuarios registrados cargan la *Web Application* desde el *Static Content*.
-* **Cliente Web a Backend:** La Web Application llama a los endpoints REST del backend con JSON sobre HTTPS, enviando el token Bearer JWT en cada petición. Por este mismo canal sincroniza los datos guardados sin conexión.
-* **Backend a Base de Datos:** El backend lee y escribe los agregados mediante el controlador JDBC de MySQL, sobre el puerto 3306.
-* **Backend a Servicios Externos:** El backend se comunica con AgroMonitoring API, Twilio y Niubiz con JSON sobre HTTPS. Niubiz, además, confirma cada pago llamando a un webhook del backend. Los correos de recuperación de contraseña e invitación de agrónomos se envían a Brevo mediante SMTP.
+* Los usuarios cargan la aplicación desde **Static Content** por HTTPS. El visitante también puede llegar a la aplicación mediante un enlace del **Website** o el código QR de un certificado.
+* **Web Application** envía peticiones JSON sobre HTTPS a **RESTful Web Service**. El backend lee y escribe en MySQL mediante JDBC.
+* El navegador carga por HTTPS las teselas de **Esri ArcGIS Online** y **OpenStreetMap** mediante Leaflet. También abre el checkout de **Mercado Pago** con la URL obtenida del backend.
+* **RESTful Web Service** se comunica con **AgroMonitoring API**, **Mercado Pago** y **Brevo**. Mercado Pago envía las notificaciones de pago al backend mediante un *webhook*.
 
 ### 4.6.4. Software Architecture Components Diagrams
 
-En esta sección se presentan y explican los Diagramas de Componentes (Nivel 3 del modelo C4) correspondientes a cada uno de los contenedores de software ejecutables que integran la plataforma **SumaqAgro**: la **Landing Page**, la **Web Application (Single Page Application en Angular 18)** y el **RESTful API Backend (Spring Boot 3.x)**. A través de estos diagramas se detalla la descomposición estructural interna de cada unidad de despliegue, identificando la naturaleza de sus componentes, sus responsabilidades de negocio asignadas, los detalles de implementación tecnológica y sus flujos de interacción internos y externos. El modelado fue desarrollado en **Structurizr** siguiendo la especificación formal de Structurizr DSL.
+Los diagramas de componentes (nivel 3 del modelo C4) detallan **Website**, **Web Application** y **RESTful Web Service** en vistas independientes. Cada vista muestra los componentes dentro de su contenedor y las personas, contenedores o sistemas externos con los que se relacionan.
 
-**Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
+**Herramienta utilizada:** Structurizr (Structurizr DSL).
 
-#### 4.6.4.1. Landing Page Container Components Diagram
+El nivel 3 descompone los tres contenedores que tienen componentes de aplicación. **Static Content** corresponde al directorio que distribuye los archivos compilados de Angular. **Database** corresponde al almacén relacional MySQL al que accede el backend mediante Spring Data JPA y JDBC. La vista de contenedores documenta ambos almacenes, sus tecnologías y sus relaciones.
 
-El contenedor de la Landing Page descompone la estructura del sitio web estático público, diseñado con una arquitectura liviana orientada a maximizar la velocidad de carga y la tasa de conversión en dispositivos móviles bajo redes rurales 3G/4G.
+#### 4.6.4.1. Website Container Components Diagram
 
-![C4 Model - Diagrama de Componentes de la Landing Page (Nivel 3)](assets/img/chapter-4/c4/c4-components-landing-diagram.png)
+![SumaqAgro Website Component Diagram](assets/img/chapter-4/c4/c4-component-website.png)
 
-##### Desglose de Componentes de la Landing Page:
-* **`Navigation & Hero Component`:** Bloque estructural desarrollado con HTML5 semántico y maquetado responsivo mediante CSS3 Flexbox. Administra la barra de navegación superior, la identidad visual corporativa de SumaqAgro, la propuesta de valor agroclimática orientada a café de especialidad y papa andina, y el llamado a la acción (CTA) que lleva al visitante al registro de la Web Application.
-* **`Pricing & Plans Catalog Component`:** Componente visual maquetado mediante CSS3 Grid. Presenta la matriz comparativa de los planes de suscripción comercial SaaS: el plan *Semilla* (S/ 49 al mes para pequeños productores familiares), el plan *Cooperativa Pro* (para gremios con monitoreo consolidado de socios) y el plan *Asesor Técnico* (para agrónomos independientes con carteras de clientes).
+* **Navigation & Hero Component.** Presenta la navegación, la propuesta de valor y las llamadas a la acción del sitio.
+* **Pricing & Plans Catalog Component.** Presenta los planes *Semilla*, *Cooperativa Pro* y *Asesor Técnico* para que el visitante pueda comparar sus características.
 
-#### 4.6.4.2. Web Application Container Components Diagram (Angular SPA)
+Ambos componentes se implementan con HTML, CSS y JavaScript. La navegación permite llegar a la sección de planes dentro del sitio y ambos componentes enlazan por HTTPS a la página de acceso alojada en **Static Content**.
 
-La Web Application, construida con **Angular 18**, se organiza por bounded context siguiendo DDD. Cada componente del diagrama es una carpeta de Angular dentro de `src/app` y todas tienen las mismas capas: `domain/model` (entidades), `application` (store con el estado), `infrastructure` (llamadas a la API) y `presentation` (vistas). Además existe una carpeta `shared` con lo que usan todos los contextos.
+#### 4.6.4.2. Web Application Container Components Diagram
 
-![C4 Model - Diagrama de Componentes de la Web Application (Nivel 3)](assets/img/chapter-4/c4/c4-components-webapp-diagram.png)
+![SumaqAgro Web Application Component Diagram](assets/img/chapter-4/c4/c4-component-web-application.png)
 
-##### Desglose de Componentes de la Web Application:
-* **`IAM Component`:** Formularios de registro, inicio de sesión y recuperación de contraseña. Contiene el *guard* que protege las rutas privadas según la sesión y el rol, y el *interceptor* que agrega el token JWT a cada petición.
-* **`Profiles Component`:** Configuración del perfil, registro de la cooperativa, padrón de socios y asignación de agrónomos a las parcelas.
-* **`Subscriptions and Payments Component`:** Catálogo de planes, pago (*checkout*) e historial de cobros.
-* **`Field Management Component`:** Registro de parcelas con el mapa para marcar el polígono GPS (Leaflet.js), campañas agrícolas y bitácora de costos, donde los gastos se pueden registrar sin conexión.
-* **`Crop Health Component`:** Mapa con los índices NDVI y NDWI (Leaflet.js), alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas.
-* **`Harvest Certification Component`:** Lotes de acopio, fichas de catación SCA para café y de calibres MIDAGRI para papa, certificados de calidad y la vista pública que se abre al escanear el código QR.
-* **`Shared Component`:** Lo que usan todos los contextos: el *layout* con el menú, el selector de idioma, las clases base para llamar a la API, la sincronización sin conexión con IndexedDB (Dexie.js) y la caché del Service Worker (`@angular/pwa`).
+| Componente | Responsabilidad |
+| --- | --- |
+| **Account Access** | Registro, inicio de sesión, recuperación de contraseña y estado de sesión. |
+| **Profiles and Cooperative Workspace** | Configuración de perfiles, gestión de cooperativas y socios, y asignación de asesores. |
+| **Subscription and Checkout UI** | Catálogo de planes, acceso al checkout de Mercado Pago, resultado del pago e historial de cobros. |
+| **Plot and Campaign Workspace** | Delimitación de parcelas con Leaflet, gestión de campañas y registro de gastos. |
+| **Crop Monitoring and Advisory UI** | Visualización de índices y pronósticos, alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas. |
+| **Harvest Certification UI** | Gestión de lotes de cosecha y certificados, incluida la verificación pública por código QR. |
+| **Application Shell** | Estructura común de la aplicación, navegación según el rol y selección de idioma. |
 
-##### Relaciones entre Componentes:
-* **Usuarios:** el productor usa Field Management, Crop Health y Subscriptions and Payments; el directivo usa Profiles y Harvest Certification; el agrónomo usa Crop Health; y el visitante se registra en IAM o verifica un certificado en Harvest Certification. La Landing Page envía al visitante al registro en IAM.
-* **IAM:** los otros cinco componentes revisan la sesión y el rol del usuario con el *guard* de IAM antes de abrir sus rutas. Shared también lee el rol desde IAM para mostrar el menú que le corresponde a cada usuario.
-* **Shared:** todos los componentes usan su *layout* y sus clases base de API. Field Management y Crop Health, además, usan su sincronización sin conexión.
-* **RESTful API:** cada componente llama solo al componente de su mismo bounded context en el backend, con JSON sobre HTTPS.
+Los componentes se implementan con Angular y TypeScript y solicitan datos al contenedor **RESTful Web Service** mediante JSON sobre HTTPS. **Application Shell** consulta la sesión de **Account Access** para mostrar la navegación según el rol. **Plot and Campaign Workspace** consulta el cupo de parcelas en **Subscription and Checkout UI**, y **Harvest Certification UI** usa los datos de cooperativas y socios del componente **Profiles and Cooperative Workspace**. **Plot and Campaign Workspace** y **Crop Monitoring and Advisory UI** usan Leaflet para cargar los mapas base de Esri y OpenStreetMap. **Subscription and Checkout UI** abre el checkout alojado en Mercado Pago.
 
-#### 4.6.4.3. RESTful API Backend Container Components Diagram (Spring Boot)
+#### 4.6.4.3. RESTful Web Service Container Components Diagram
 
-El backend, desarrollado en **Java 21 con Spring Boot 3.x**, también se organiza por bounded context. Cada componente del diagrama es un bounded context y contiene sus propios controllers REST, servicios de Spring y repositorios de Spring Data JPA. El Shared Kernel agrupa lo que todos comparten.
+![SumaqAgro RESTful Web Service Component Diagram](assets/img/chapter-4/c4/c4-component-restful-web-service.png)
 
-![C4 Model - Diagrama de Componentes del API Backend (Nivel 3)](assets/img/chapter-4/c4/c4-components-backend-diagram.png)
+Una sola aplicación Java con Spring Boot expone la API REST. Las cajas con el sufijo **API** representan grupos de controladores Spring MVC que reciben peticiones HTTP y las delegan en los servicios de aplicación. Los adaptadores en Java encapsulan las llamadas HTTP a los servicios externos. El diagrama reúne estas responsabilidades en seis *bounded contexts*.
 
-##### Desglose de Componentes del Backend:
-* **`IAM Component`:** Registro, inicio de sesión, emisión del token JWT, roles y recuperación de contraseña.
-* **`Profiles Component`:** Perfiles de usuario, cooperativas, padrón de socios e invitación y asignación de agrónomos a las parcelas.
-* **`Subscriptions and Payments Component`:** Planes (Semilla, Cooperativa Pro y Asesor Técnico), cobros y cupo de parcelas de cada plan.
-* **`Field Management Component`:** Parcelas con su polígono GPS, campañas agrícolas, bitácora de costos y precio de equilibrio. También recibe los gastos registrados sin conexión.
-* **`Crop Health Component`:** Índices NDVI y NDWI, pronóstico del clima, alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas.
-* **`Harvest Certification Component`:** Lotes de acopio, calificación de calibres de papa y catación de café, y emisión de certificados de calidad con código QR.
-* **`Shared Kernel Component`:** Clases base, value objects compartidos, manejo de excepciones, configuración de OpenAPI y el envío de notificaciones que usan los demás contextos.
+| Bounded context | Grupos de controladores REST | Servicios de aplicación | Adaptadores externos |
+| --- | --- | --- | --- |
+| **IAM** | Accounts and Sign-in API, Password Recovery API | Identity and Access Services | Password Reset Email Adapter |
+| **Profiles** | Profiles and Cooperatives API | Profile and Cooperative Services | — |
+| **Subscriptions** | Plans and Subscriptions API, Payment Checkout API, Payment Notifications API | Subscription and Payment Services | Mercado Pago Payment Gateway |
+| **Farming** | Field Plots API, Crop Campaigns API, Campaign Ledger API | Plot and Campaign Services | AgroMonitoring Polygon Adapter |
+| **Crop** | Crop Monitoring API, Technical Advisory API | Crop Monitoring and Advisory Services | AgroMonitoring Data Adapters |
+| **Certification** | Harvest Certification API, Public Traceability API | Harvest Certification Services | — |
 
-##### Relaciones entre Componentes:
-* **Domain events (políticas):**
-  * IAM publica `UserSignedUp` y Subscriptions and Payments asigna el plan Semilla (P1).
-  * Field Management publica `SowingDateRecorded` y Crop Health programa el monitoreo satelital (P4).
-  * Harvest Certification publica `DeliveredBatchWeighed` y Field Management registra el rendimiento real (P10).
-* **Consultas mediante ACL (facades):**
-  * Profiles asigna roles mediante IAM y valida las parcelas en Field Management.
-  * Field Management revisa el cupo de parcelas del plan en Subscriptions and Payments.
-  * Crop Health lee los polígonos de las parcelas en Field Management y busca el agrónomo asignado en Profiles.
-  * Harvest Certification valida los socios de la cooperativa en Profiles y lee el origen de la parcela en Field Management.
-* **Sistemas externos:**
-  * Subscriptions and Payments cobra con Niubiz, y Niubiz confirma cada pago llamando a un webhook.
-  * Field Management registra los polígonos de las parcelas en AgroMonitoring.
-  * Crop Health obtiene de AgroMonitoring las imágenes, los índices y el clima, y envía las alertas por SMS o WhatsApp con Twilio.
-  * IAM envía el correo de recuperación de contraseña y Profiles el de invitación al agrónomo, ambos con Brevo mediante SMTP.
-* **Shared Kernel y base de datos:** todos los componentes usan las clases base y los value objects del Shared Kernel, y leen y escriben en la base de datos MySQL mediante JDBC.
+Por ejemplo, **Web Application** envía las peticiones de parcelas a **Field Plots API**, que delega las operaciones en **Plot and Campaign Services**. Este servicio registra los polígonos en AgroMonitoring mediante **AgroMonitoring Polygon Adapter**. En el flujo de pagos, **Payment Checkout API** recibe las peticiones de la aplicación web y **Payment Notifications API** recibe el *webhook* de Mercado Pago. Ambas delegan sus operaciones a **Subscription and Payment Services**.
+
+**Shared Kernel** reúne contratos y utilidades que usan los contextos. **Transactional Email Adapter** envía por Brevo las invitaciones de **Profiles** y las alertas de **Crop**. **IAM** usa **Password Reset Email Adapter** para la recuperación de contraseña. Los servicios de aplicación leen y escriben sus datos en MySQL a través de la capa de persistencia.
 
 ## 4.7. Software Object-Oriented Design
 
-En esta sección se presenta el diseño orientado a objetos de SumaqAgro a nivel de clases. Los diagramas toman como base los 6 bounded contexts y el Shared Kernel definidos en el Design-Level EventStorming, y los llevan al código de los dos productos de software que los implementan: la **Web Application** en Angular y la **RESTful API** en Spring Boot.
+En esta sección se presenta el diseño orientado a objetos de SumaqAgro a nivel de clases. Los diagramas toman como base los 6 bounded contexts y el Shared Kernel definidos en el Design-Level EventStorming, y los llevan al código de los dos productos de software que los implementan: la **Web Application** en Angular 22 y la **RESTful API** en Spring Boot 4.1 (Java 27).
 
-Estos diagramas corresponden al nivel de código (nivel 4) del modelo C4. Cada uno amplía un componente del diagrama de componentes de la sección 4.6.4: hay un diagrama por bounded context, más el de Shared, para cada contenedor.
+Estos diagramas corresponden al nivel de código (nivel 4) del modelo C4. Cada uno amplía un componente del diagrama de componentes de la sección 4.6.4: hay un diagrama por bounded context, más el de Shared, para cada contenedor. Los diagramas se obtuvieron del código fuente de cada repositorio y se guardan como archivos PlantUML en la carpeta `docs/class-diagrams` de la Web Application y de la RESTful API.
 
 Las principales características que se consideran en los diagramas son:
 
-* **Organización por bounded context:** cada contexto tiene su propio diagrama y sus clases se agrupan en paquetes que siguen la estructura de carpetas del proyecto. El componente aparece dentro de un marco con su paquete (por ejemplo, `com.sumaqagro.platform.fieldmanagement` en la API y `src/app/field-management` en la Web Application). Las clases que vienen de otro componente, como Shared o IAM, se dibujan fuera de ese marco.
-* **Capas de DDD:** en la RESTful API se separan las capas `domain` (agregados, entidades, value objects, commands y events), `application` (servicios de commands y queries, event handlers y servicios de ACL), `infrastructure` (repositorios JPA y assemblers hacia sistemas externos) e `interfaces` (controllers REST, assemblers de recursos y facades de ACL). En la Web Application se separan `domain/model`, `application` (store), `infrastructure` (API, endpoints, assemblers, requests y responses) y `presentation` (vistas y componentes).
-* **Principios SOLID:** cada servicio se define como interfaz y se implementa en una clase aparte, los controllers dependen de interfaces y no de implementaciones, y cada clase tiene una sola responsabilidad (por ejemplo, un assembler solo transforma datos).
-* **Comunicación entre contextos:** los contextos no se llaman directamente. Lo hacen mediante domain events, que activan las políticas P1 a P11 del EventStorming, o mediante facades de ACL.
-* **Notación:** los miembros indican su alcance (`-` privado, `+` público y `#` protegido), su tipo de dato y el tipo de retorno de los métodos. Las asociaciones entre clases del dominio muestran su nombre, su dirección y su multiplicidad. Las dependencias (`..>`), herencias e implementaciones muestran su dirección.
+* **Organización por bounded context:** cada contexto tiene su propio diagrama y sus clases se agrupan en paquetes que siguen la estructura de carpetas del proyecto: `com.dymbia.sumaqagro.platform.<contexto>` en la RESTful API y `app/<contexto>` en la Web Application. Las clases que vienen de otro contexto, como Shared o IAM, se dibujan en su propio paquete y sin miembros, solo para mostrar la dependencia.
+* **Capas de DDD:** en la RESTful API se separan las capas `domain` (agregados, entidades, value objects, commands, queries, events y repositorios), `application` (servicios de commands y queries, event handlers, facades de ACL y puertos hacia sistemas externos), `infrastructure` (adaptadores de persistencia JPA, seguridad y servicios externos) e `interfaces` (controllers REST, recursos, transformadores y facades de ACL). En la Web Application se separan `domain.model` (entidades y commands), `infrastructure` (API, endpoints, assemblers, requests y responses), `application` (store) y `presentation` (componentes y vistas).
+* **Estereotipos:** en la RESTful API se usan `<<aggregate>>`, `<<entity>>`, `<<value object>>`, `<<record>>` (commands, queries y recursos), `<<domain event>>`, `<<repository>>`, `<<service>>`, `<<port>>`, `<<adapter>>`, `<<facade>>`, `<<acl service>>`, `<<event handler>>`, `<<controller>>` y `<<assembler>>`, cada uno con su color y una leyenda. En la Web Application se usan `<<Entity>>`, `<<ValueObject>>`, `<<Request>>`, `<<Resource>>`, `<<Response>>`, `<<Assembler>>`, `<<Store>>`, `<<Component>>`, `<<Guard>>` e `<<Interceptor>>`.
+* **Principios SOLID:** cada servicio se define como interfaz y se implementa en una clase aparte (por ejemplo, `FieldPlotCommandService` y `FieldPlotCommandServiceImpl`), los controllers dependen de interfaces y no de implementaciones, los sistemas externos se usan mediante puertos (`PaymentGateway`, `EmailSender`, `SatelliteImagery`) y cada clase tiene una sola responsabilidad (por ejemplo, un assembler solo transforma datos).
+* **Comunicación entre contextos:** en la RESTful API los contextos solo se comunican mediante facades de ACL (`IamContextFacade`, `ProfilesContextFacade`, `SubscriptionsContextFacade` y `FarmingContextFacade`). Cada domain event se atiende con un event handler de su propio contexto. En la Web Application un contexto usa el store de otro (por ejemplo, `CropStore` usa `FarmingStore` para leer las parcelas), nunca su API.
+* **Notación:** los miembros indican su alcance (`-` privado, `+` público y `#` protegido), su tipo de dato y el tipo de retorno de los métodos. Las composiciones (`*--`) muestran su multiplicidad, y las dependencias (`-->`, `..>`), herencias (`--|>`) e implementaciones (`..|>`) muestran su dirección y una etiqueta con su significado (por ejemplo, *uses*, *registers*, *handles* o *cross-context sync (ACL)*).
 
 **Herramienta utilizada:** PlantUML (*Diagrams as Code*).
 
 ### 4.7.1. Class Diagrams
 
-A continuación se presentan los diagramas de clases de cada bounded context, primero para la Web Application y luego para la RESTful API. En la Web Application los nombres de archivo siguen la convención *kebab-case* de Angular (por ejemplo, `field-plot.entity.ts` o `field-management.store.ts`), y se muestran junto a cada clase. Cada contexto de la Web Application, salvo IAM, tiene su archivo de rutas (`*.routes.ts`), que usa `IamGuard` para revisar la sesión y el rol antes de abrir sus vistas.
+A continuación se presentan los diagramas de clases de cada bounded context, primero para la Web Application y luego para la RESTful API. Cada contexto de la Web Application tiene su archivo de rutas (`*.routes.ts`), que se carga de forma diferida desde `app.routes.ts` y se protege con `iamGuard`, `roleGuard` y `activeSubscriptionGuard`.
+
+Para que se puedan leer en el informe, el diagrama de cada bounded context se presenta por capas, con una imagen por capa (domain, application, infrastructure e interfaces en la RESTful API; domain, application, infrastructure y presentation en la Web Application), en el mismo orden en que se describen debajo. Las capas con más clases se dividen en dos o tres imágenes. En estas vistas, los *records* (commands, queries, resources, requests y responses) se muestran sin atributos, y las clases que implementan una interfaz muestran solo sus atributos, porque sus métodos son los de la interfaz. Las clases de otros contextos que usa cada capa aparecen sin miembros. Los diagramas completos, con todos los miembros, están en la carpeta `docs/class-diagrams` de cada repositorio.
 
 #### 4.7.1.1. Shared Kernel
 
@@ -1643,37 +1640,55 @@ El Shared Kernel reúne las clases comunes que reutilizan todos los bounded cont
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Shared Kernel - Web Application](assets/img/chapter-4/class-diagrams/web-application/00-shared-web-class-diagram.png)
+![Diagrama de Clases - Shared Kernel - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/00-shared/web-01-domain.png)
 
-* **`shared/domain/model`:**
-  * `BaseEntity`: clase base de todas las entidades. Guarda el identificador en `#_id: number | string` y lo expone con `get id()` y `set id()`.
+![Diagrama de Clases - Shared Kernel - Web Application - Infrastructure Layer](assets/img/chapter-4/class-diagrams/00-shared/web-02-infrastructure.png)
+
+![Diagrama de Clases - Shared Kernel - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/00-shared/web-03-presentation.png)
+* **`domain.model`:**
+  * `BaseEntity`: clase base de todas las entidades. Guarda el identificador en `#_id: number | string` y lo expone con `id`.
   * `Money`: value object con monto y moneda; permite sumar, multiplicar y dar formato a los montos.
-* **`shared/infrastructure`:**
-  * `BaseApiEndpoint<TEntity, TResource, TResponse, TAssembler>`: clase abstracta con las operaciones HTTP comunes (`getAll`, `getById`, `create`, `update` y `delete`). Hereda de `BaseApi`, que a su vez hereda de `ErrorHandlingEnabledBaseType` para manejar los errores HTTP en un solo lugar.
+* **`infrastructure`:**
+  * `BaseApiEndpoint<TEntity, TResource, TResponse, TAssembler>`: clase abstracta con las operaciones HTTP comunes (`getAll`, `getById`, `create`, `update` y `delete`). Hereda de `ErrorHandlingEnabledBaseType` para manejar los errores HTTP en un solo lugar.
+  * `BaseApi`: clase base de las fachadas de API de cada contexto (por ejemplo, `IamApi` o `FarmingApi`).
   * `BaseAssembler`, `BaseResource` y `BaseResponse`: interfaces que definen cómo se convierten los recursos de la API en entidades y viceversa.
-  * `OfflineSyncService`: guarda en IndexedDB (Dexie) las operaciones hechas sin conexión, como gastos y reportes de plagas, y las envía al backend cuando vuelve la señal. Cada operación pendiente es un `PendingOperation`.
-  * `AppUpdateService`: usa el Service Worker (`SwUpdate`) para revisar si hay una versión nueva de la aplicación y activarla.
-* **`shared/presentation`:** `Layout` (estructura general con el menú), `LanguageSwitcher` (cambio entre español e inglés), `OfflineStatusBanner` (aviso de modo sin conexión) y `PageNotFound`.
+  * `FileDownloader` y `ExportedFile`: guardan en el dispositivo los archivos generados (reportes de costos, recibos y certificados).
+  * `NavigationSection` y `NavigationOption`: definen el menú de cada rol.
+  * `roleGuard`: devuelve a su página de inicio a un rol que intenta abrir una página de otro segmento.
+  * `TranslatedTitleStrategy`: traduce el título de la pestaña del navegador en cada ruta.
+* **`presentation`:** `Layout` (estructura general), `LayoutStore` (estado del menú lateral y de la conexión), `Toolbar`, `LeftSidebar`, `PageHeader`, `MessageCard`, `LanguageSwitcher` (cambio entre español e inglés) y la vista `PageNotFound`. `App` es el componente raíz.
 
 **Relaciones principales:**
-* `BaseApiEndpoint` "1" o-- "1" `BaseAssembler`: cada endpoint delega la transformación de datos en su assembler.
-* `OfflineSyncService` "1" *-- "0..*" `PendingOperation`: el servicio es dueño de la cola de operaciones pendientes.
-* `Layout` "1" *-- "1" `LanguageSwitcher` y `OfflineStatusBanner`: el layout contiene ambos componentes.
-* `Layout` --> "1" `IamStore`: el layout lee el rol del usuario desde IAM para mostrar el menú que le corresponde.
+* `BaseApiEndpoint` --|> `ErrorHandlingEnabledBaseType` y --> `BaseAssembler`: cada endpoint hereda el manejo de errores y delega la transformación de datos en su assembler.
+* `Layout` --> `Toolbar`, `LeftSidebar` y `LayoutStore`: el layout contiene la barra superior y el menú lateral, y lee su estado del store.
+* `Layout`, `LeftSidebar`, `Toolbar` y `roleGuard` --> `IamStore`: leen el usuario y su rol desde IAM para mostrar el menú que le corresponde.
+* `App` --> `Layout`: el componente raíz muestra el layout.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Shared Kernel - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/00-shared-api-class-diagram.png)
+![Diagrama de Clases - Shared Kernel - RESTful API - Domain Layer](assets/img/chapter-4/class-diagrams/00-shared/api-01-domain.png)
 
-* **Clases base del dominio:** `AuditableAbstractAggregateRoot<T>`, de la que heredan todos los agregados, y `AuditableModel`, de la que heredan las entidades internas. Ambas guardan `id`, `createdAt` y `updatedAt` con la auditoría de JPA.
-* **Value objects compartidos:** `EmailAddress` y `Money`.
-* **Persistencia:** `SnakeCaseWithPluralizedTablePhysicalNamingStrategy` implementa `PhysicalNamingStrategy` para que las tablas y columnas se creen en *snake_case* y en plural.
-* **Notificaciones:** la interfaz `NotificationSender` tiene dos implementaciones: `TwilioNotificationAssembler`, que envía SMS y WhatsApp, y `BrevoEmailNotificationAssembler`, que envía correos. Ambas reciben un `NotificationRequest` y devuelven un `NotificationResult`.
-* **Configuración e interfaces:** `GlobalExceptionHandler` convierte las excepciones en un `ErrorResource`; `OpenApiConfiguration` documenta los endpoints en Swagger; `MessageSourceConfiguration` carga los mensajes en español e inglés.
+![Diagrama de Clases - Shared Kernel - RESTful API - Application Layer](assets/img/chapter-4/class-diagrams/00-shared/api-02-application.png)
+
+![Diagrama de Clases - Shared Kernel - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/00-shared/api-03-infrastructure.png)
+
+![Diagrama de Clases - Shared Kernel - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/00-shared/api-04-interfaces.png)
+* **`domain`:** `AbstractDomainAggregateRoot<T>`, de la que heredan todos los agregados. Extiende `AbstractAggregateRoot` de Spring Data y permite registrar domain events con `registerDomainEvent`.
+* **`application`:**
+  * `Result<T, E>`: interfaz sellada con dos casos, `Success` y `Failure`, que devuelven todos los servicios de commands en lugar de lanzar excepciones.
+  * `ApplicationError`: describe el error con un código, un mensaje y detalles; sus métodos de fábrica son `validationError`, `notFound`, `conflict`, `businessRuleViolation` y `unexpected`.
+  * `EmailSender`: puerto para enviar correos.
+* **`infrastructure`:**
+  * `AuditableAbstractPersistenceEntity`: clase base de las entidades JPA, con `id`, `createdAt` y `updatedAt`.
+  * `DomainEventPublisher`: publica los domain events de un agregado después de guardarlo y los limpia.
+  * `BrevoEmailSender` y `DisabledEmailSender`: implementaciones de `EmailSender`; la segunda se usa cuando no hay clave de Brevo configurada.
+  * Configuración: `SnakeCaseWithPluralizedTablePhysicalNamingStrategy` (tablas en *snake_case* y en plural), `JpaAuditingConfiguration`, `LocaleConfiguration` (español e inglés), `OpenApiConfiguration` (Swagger) y `VirtualThreadsConfiguration` (hilos virtuales de Project Loom).
+* **`interfaces`:** `GlobalExceptionHandler`, `ProblemDetailFromApplicationErrorAssembler`, que convierte un `ApplicationError` en una respuesta RFC 9457 (*Problem Details*), `ResponseEntityAssembler` y `MessageResource`.
 
 **Relaciones principales:**
-* `TwilioNotificationAssembler` y `BrevoEmailNotificationAssembler` ..|> `NotificationSender`: los demás contextos dependen solo de la interfaz, así se puede cambiar de proveedor sin tocar su código.
-* `NotificationRequest` --> "1" `NotificationChannel`: cada notificación sale por un canal (SMS, WhatsApp o correo).
+* `BrevoEmailSender` y `DisabledEmailSender` ..|> `EmailSender`: los demás contextos dependen solo del puerto, así se puede cambiar de proveedor sin tocar su código.
+* `ResponseEntityAssembler` usa `ProblemDetailFromApplicationErrorAssembler`: si el `Result` es un `Failure`, la respuesta se arma como *Problem Details*.
+* `DomainEventPublisher` recibe cualquier agregado que herede de `AbstractDomainAggregateRoot`, publica sus eventos y los limpia; lo usan los adaptadores de repositorio de todos los contextos.
 
 #### 4.7.1.2. Identity and Access Management (IAM) Context
 
@@ -1681,731 +1696,1201 @@ Este contexto registra a los usuarios, los autentica con JWT, maneja sus roles y
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - IAM - Web Application](assets/img/chapter-4/class-diagrams/web-application/01-iam-web-class-diagram.png)
+![Diagrama de Clases - IAM - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/01-iam/web-01-domain.png)
 
-* **Dominio:** `User` y `AuthenticatedUser` heredan de `BaseEntity`. `AuthenticatedUser` guarda el token de la sesión y expone `hasRole(role: UserRole)` para saber qué puede ver el usuario. `UserRole` tiene los valores `FARMER`, `COOPERATIVE_MANAGER` y `AGRONOMIST`. Los commands son `SignUpCommand`, `SignInCommand`, `RequestPasswordResetCommand` y `ResetPasswordCommand`.
-* **Aplicación:** `IamStore` guarda con *signals* si hay una sesión activa, el usuario actual y su token, y ofrece los métodos para registrarse, iniciar sesión, cerrarla y recuperar la contraseña.
-* **Infraestructura:** `IamApi` agrupa los endpoints `SignUpApiEndpoint`, `SignInApiEndpoint` y `PasswordRecoveryApiEndpoint`; cada uno usa su assembler para pasar de commands a requests y de responses a entidades. `IamGuard` protege las rutas privadas e `IamInterceptor` agrega el token a cada petición.
-* **Presentación:** formularios `SignUpForm`, `SignInForm`, `ForgotPasswordForm` y `ResetPasswordForm`, y el componente `LogoutMenuItem`.
+![Diagrama de Clases - IAM - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/01-iam/web-02-application.png)
+
+![Diagrama de Clases - IAM - Web Application - Infrastructure Layer](assets/img/chapter-4/class-diagrams/01-iam/web-03-infrastructure.png)
+
+![Diagrama de Clases - IAM - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/01-iam/web-04-presentation.png)
+* **`domain.model`:** la entidad `User` hereda de `BaseEntity`, guarda el correo, el nombre y sus roles, y expone `hasRole(role)`. `UserRole` tiene los valores `FARMER`, `COOPERATIVE_DIRECTOR` y `AGRONOMIST`. Los commands son `SignUpCommand`, `SignInCommand`, `RequestPasswordResetCommand` y `ResetPasswordCommand`.
+* **`infrastructure`:** `IamApi` agrupa los endpoints `SignUpApiEndpoint`, `SignInApiEndpoint` y `PasswordRecoveryApiEndpoint`; cada uno usa su assembler (`SignUpAssembler`, `SignInAssembler`, `PasswordRecoveryAssembler`) para pasar de commands a requests y de responses a entidades. `iamInterceptor` agrega el token a cada petición e `iamGuard` protege las rutas privadas.
+* **`application`:** `IamStore` guarda con *signals* el usuario actual, su token, el estado de carga y los errores (`IamError`, `PasswordRecoveryError`). Expone `isSignedIn` y `activeUser` (`SessionParticipant`), y los métodos `signUp`, `signIn`, `signOut`, `requestPasswordReset`, `resetPassword` y `checkSessionExpiration`.
+* **`presentation`:** vistas `SignUpForm`, `SignInForm`, `ForgotPasswordForm` y `ResetPasswordForm`, que usan el componente `AuthLayout`.
 
 **Relaciones principales:**
-* `IamStore` "1" --> "0..1" `AuthenticatedUser`: el store mantiene como máximo una sesión.
-* `IamApi` "1" *-- "1" cada endpoint: la API es dueña de sus endpoints.
-* Cada formulario ..> su command: la vista crea el command y se lo pasa al store.
+* `IamApi` --|> `BaseApi` y --> cada endpoint (*delegates to*): la API reparte las llamadas entre sus endpoints.
+* `SignInAssembler` --> `User` (*builds*): el assembler crea el usuario a partir de la respuesta de inicio de sesión.
+* `IamStore` --> `IamApi` y `User` (*uses*, *manages*): el store llama a la API y guarda el usuario de la sesión.
+* Cada formulario --> `IamStore` y ..> su command: la vista crea el command y se lo pasa al store.
+* `iamGuard` e `iamInterceptor` --> `IamStore`: leen la sesión y el token.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - IAM - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/01-iam-api-class-diagram.png)
+![Diagrama de Clases - IAM - RESTful API - Domain Layer](assets/img/chapter-4/class-diagrams/01-iam/api-01-domain.png)
 
-* **Dominio:** `User` es el agregado y hereda de `AuditableAbstractAggregateRoot`. Tiene un `EmailAddress`, su contraseña cifrada y un conjunto de `Role`. `Roles` define `ROLE_FARMER`, `ROLE_COOPERATIVE_MANAGER` y `ROLE_AGRONOMIST`. `PasswordResetToken` guarda el código temporal para cambiar la contraseña. Los events son `UserSignedUpEvent` y `UserSignedInEvent`.
-* **Servicios:** las interfaces `UserCommandService`, `UserQueryService` y `RoleCommandService` se implementan en `UserCommandServiceImpl`, `UserQueryServiceImpl` y `RoleCommandServiceImpl`. `HashingService` (BCrypt) y `TokenService` (JWT) son interfaces con su implementación en infraestructura. El correo de recuperación de contraseña se envía con `NotificationSender` del Shared Kernel (Brevo).
-* **Infraestructura:** repositorios `UserRepository`, `RoleRepository` y `PasswordResetTokenRepository`. `WebSecurityConfiguration` y `BearerAuthorizationRequestFilter` validan el token en cada petición.
-* **Interfaces:** `AuthenticationController` (registro, inicio de sesión y recuperación de contraseña) y `UsersController`. `IamContextFacade` permite que otros contextos, como Profiles, asignen roles sin conocer el modelo interno de IAM.
+![Diagrama de Clases - IAM - RESTful API - Application Layer](assets/img/chapter-4/class-diagrams/01-iam/api-02-application.png)
+
+![Diagrama de Clases - IAM - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/01-iam/api-03-infrastructure.png)
+
+![Diagrama de Clases - IAM - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/01-iam/api-04-interfaces.png)
+* **`domain`:** `User` es el agregado y hereda de `AbstractDomainAggregateRoot`. Tiene un `EmailAddress`, su contraseña cifrada y un conjunto de `Role`. `Roles` define `ROLE_FARMER`, `ROLE_COOPERATIVE_DIRECTOR` y `ROLE_AGRONOMIST`. `PasswordResetToken` guarda el código temporal para cambiar la contraseña. Los commands son `SignUpCommand`, `SignInCommand`, `RequestPasswordResetCommand`, `ResetPasswordCommand` y `SeedRolesCommand`. Los repositorios son `UserRepository`, `RoleRepository` y `PasswordResetTokenRepository`.
+* **`application`:** las interfaces `UserCommandService`, `RoleCommandService` y `PasswordRecoveryCommandService` se implementan en `UserCommandServiceImpl`, `RoleCommandServiceImpl` y `PasswordRecoveryCommandServiceImpl` (que se apoya en `PasswordResetRequestService` y `PasswordResetService`). Los puertos son `HashingService`, `TokenService`, `PasswordResetTokenCodec` y `PasswordResetEmailSender`. `ApplicationReadyEventHandler` crea los roles al iniciar la aplicación.
+* **`infrastructure`:** `HashingServiceImpl` (BCrypt), `TokenServiceImpl` (JWT), `SecurePasswordResetTokenCodec` (genera el código y guarda solo su hash SHA-256), `BrevoPasswordResetEmailSender` (correo de recuperación), los adaptadores de repositorio y, en Spring Security, `WebSecurityConfiguration`, `BearerAuthorizationRequestFilter`, `UserDetailsServiceImpl` y `UserDetailsImpl`.
+* **`interfaces`:** `UsersController` (registro), `TokensController` (inicio de sesión) y `PasswordRecoveryController`. `IamContextFacade` permite que otros contextos busquen usuarios por correo y revisen sus roles.
 
 **Relaciones principales:**
-* `User` "0..*" --> "1..*" `Role`: un usuario tiene al menos un rol.
-* `User` "1" --> "0..*" `PasswordResetToken`: un usuario puede pedir varios códigos de recuperación.
-* `UserCommandServiceImpl` "1" --> "1" `NotificationSender`: IAM depende solo de la interfaz para enviar el correo, sin conocer a Brevo.
-* `UserCommandServiceImpl` ..> `UserSignedUpEvent`: al registrarse un usuario se publica el evento que Subscriptions and Payments escucha para asignarle el plan Semilla (política P1).
+* `User` "1" *-- "*" `Role`: un usuario tiene uno o más roles.
+* `User` *-- `EmailAddress`: el correo es un value object del agregado.
+* `UserCommandServiceImpl` --> `UserRepository`, `HashingService` y `TokenService`: el servicio depende solo de interfaces.
+* `UserCommandServiceImpl` y `TokensController` ..> `ProfilesContextFacade` (*cross-context sync (ACL)*): al registrarse se crea el perfil y se aceptan las invitaciones de agrónomo pendientes; al iniciar sesión se lee el nombre del perfil.
+* `BrevoPasswordResetEmailSender` ..|> `PasswordResetEmailSender`: IAM envía el correo de recuperación sin conocer a Brevo.
 
 #### 4.7.1.3. Profiles Context
 
-Este contexto guarda los datos de contacto de cada usuario, registra las cooperativas con su padrón de socios y controla qué agrónomo atiende cada parcela.
+Este contexto maneja los perfiles de los usuarios, las cooperativas, su padrón de socios, las invitaciones a agrónomos y la asignación de agrónomos a las parcelas.
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Profiles - Web Application](assets/img/chapter-4/class-diagrams/web-application/02-profiles-web-class-diagram.png)
+![Diagrama de Clases - Profiles - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/02-profiles/web-01-domain.png)
 
-* **Dominio:** `Profile`, `Cooperative`, `CooperativeMember`, `AgronomistInvitation` y `AgronomistAssignment` heredan de `BaseEntity`. `PreferredLanguage` indica el idioma del usuario e `InvitationStatus` el estado de una invitación. Los commands son `UpdateProfileCommand`, `RegisterCooperativeCommand`, `AddCooperativeMemberCommand`, `InviteAgronomistCommand` y `AssignAgronomistToPlotCommand`.
-* **Aplicación:** `ProfilesStore` guarda el perfil del usuario, la cooperativa, sus socios y las asignaciones, y ofrece los métodos para cada command.
-* **Infraestructura:** `ProfilesApi` agrupa los endpoints de perfiles, cooperativas, socios y asignaciones; cada endpoint usa su assembler para convertir los recursos de la API en entidades.
-* **Presentación:** `ProfileSettingsView`, `CooperativeRegistrationForm`, `MemberDirectoryView` y `AgronomistAssignmentView`.
+![Diagrama de Clases - Profiles - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/02-profiles/web-02-application.png)
+
+![Diagrama de Clases - Profiles - Web Application - Infrastructure Layer (1 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/web-03-infrastructure-1.png)
+
+![Diagrama de Clases - Profiles - Web Application - Infrastructure Layer (2 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/web-04-infrastructure-2.png)
+
+![Diagrama de Clases - Profiles - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/02-profiles/web-05-presentation.png)
+* **`domain.model`:** entidades `FarmerProfile`, `Cooperative`, `CooperativeMember`, `AgronomistInvitation` y `TechnicalAdvisor`; value objects y modelos de lectura `MemberPlot`, `MemberCandidate`, `PlotAdvisorAssignment`, `AdvisorAssignmentHistory`, `PlotResponsibility` y `AdvisorSummary`; y `InvitationStatus`. Los commands son `UpdateFarmerAccountCommand` y `UpdateCooperativeCommand`.
+* **`infrastructure`:** `ProfilesApi` agrupa `FarmerProfilesApiEndpoint`, `CooperativesApiEndpoint`, `CooperativeMembersApiEndpoint` y `PlotAdvisorAssignmentsApiEndpoint`, cada uno con su assembler (`FarmerProfileAssembler`, `CooperativeAssembler`, `CooperativeMemberAssembler`, `MemberCandidateAssembler`, `AgronomistInvitationAssembler` y `PlotAdvisorAssignmentAssembler`).
+* **`application`:** `ProfilesStore` guarda el perfil, la cooperativa del directivo, su padrón, su equipo técnico (`TechnicalTeamMember`) y las asignaciones, y ofrece métodos como `saveAccount`, `saveCooperative`, `findMemberCandidate`, `addMember`, `linkMemberAccount`, `inviteAgronomist` y `assignPlotAdvisor`.
+* **`presentation`:** vistas `FarmerSettings`, `CooperativeRegistration`, `CooperativeSettings`, `CooperativeMembers` e `InstitutionalDashboard`, y los componentes `PlotAdvisorAssignment` y `FarmerAdvisoryPanel`.
 
 **Relaciones principales:**
-* `Cooperative` "1" *-- "0..*" `CooperativeMember`: la cooperativa registra a sus socios y es dueña de ellos.
-* `Cooperative` "1" *-- "0..*" `AgronomistInvitation`: la cooperativa envía invitaciones a los agrónomos.
-* `Cooperative` "1" --> "0..*" `AgronomistAssignment`: la cooperativa gestiona qué agrónomo atiende cada parcela.
+* `CooperativeMember` --> `MemberPlot`: cada socio muestra sus parcelas.
+* `PlotAdvisorAssignment` --> `AdvisorAssignmentHistory`: la asignación guarda el historial de agrónomos de la parcela.
+* `ProfilesStore` --> `ProfilesApi` e `IamStore`: el store usa su API y lee el usuario de la sesión.
+* `CooperativeMembers` --> `FarmingStore`: la vista del padrón lee las parcelas de cada socio desde Field Management.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Profiles - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/02-profiles-api-class-diagram.png)
+![Diagrama de Clases - Profiles - RESTful API - Domain Layer (1 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/api-01-domain-1.png)
 
-* **Dominio:** los agregados son `Profile`, `Cooperative` y `AgronomistAssignment`. `CooperativeMember` y `AgronomistInvitation` son entidades internas de `Cooperative`. Los value objects `PersonName`, `PhoneNumber`, `Ruc` y `Dni` validan los datos de personas y empresas. Los events son `ProfileUpdatedEvent`, `CooperativeRegisteredEvent`, `CooperativeMemberAddedEvent`, `AgronomistInvitedEvent` y `AgronomistAssignedToPlotEvent`.
-* **Servicios:** `ProfileCommandService`, `CooperativeCommandService`, `AgronomistAssignmentCommandService` y `ProfilesQueryService`, cada uno con su implementación. La invitación al agrónomo se envía por correo con `NotificationSender`.
-* **Infraestructura:** repositorios `ProfileRepository`, `CooperativeRepository` y `AgronomistAssignmentRepository`.
-* **Interfaces:** `ProfilesController`, `CooperativesController` y `AgronomistAssignmentsController`. `ProfilesContextFacade` permite que Crop Health encuentre al agrónomo asignado a una parcela y que Harvest Certification valide si un socio pertenece a la cooperativa.
-* **ACL de salida:** `ExternalIamService` asigna el rol de agrónomo en IAM y `ExternalFieldManagementService` valida que la parcela exista en Field Management.
+![Diagrama de Clases - Profiles - RESTful API - Domain Layer (2 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/api-02-domain-2.png)
+
+![Diagrama de Clases - Profiles - RESTful API - Application Layer (1 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/api-03-application-1.png)
+
+![Diagrama de Clases - Profiles - RESTful API - Application Layer (2 de 2)](assets/img/chapter-4/class-diagrams/02-profiles/api-04-application-2.png)
+
+![Diagrama de Clases - Profiles - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/02-profiles/api-05-infrastructure.png)
+
+![Diagrama de Clases - Profiles - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/02-profiles/api-06-interfaces.png)
+* **`domain`:** los agregados son `Profile`, `Cooperative` y `AgronomistAssignment`. `Cooperative` contiene las entidades `CooperativeMember` y `AgronomistInvitation`. Los value objects son `PersonName`, `Dni`, `Ruc`, `EmailAddress`, `PhoneNumber`, `AssignmentHistoryEntry`, `PreferredLanguage` e `InvitationStatus`. Los events son `ProfileUpdatedEvent`, `CooperativeRegisteredEvent`, `CooperativeMemberAddedEvent`, `AgronomistInvitedEvent` y `AgronomistAssignedToPlotEvent`.
+* **`application`:** servicios de commands y queries por agregado (`ProfileCommandService`, `CooperativeCommandService`, `AgronomistAssignmentCommandService` y sus queries), `ProfilesContextFacadeImpl`, los servicios de ACL `ExternalIamService` y `ExternalFarmingService`, y `AgronomistInvitedEventHandler`, que envía el correo de invitación después de guardar la invitación.
+* **`infrastructure`:** adaptadores de repositorio `ProfileRepositoryImpl`, `CooperativeRepositoryImpl` y `AgronomistAssignmentRepositoryImpl`.
+* **`interfaces`:** `ProfilesController`, `CooperativesController`, `CooperativeMembersController` y `AgronomistAssignmentsController`. `CooperativeAccess` revisa que el usuario dirija la cooperativa. `ProfilesContextFacade` atiende a IAM, Field Management y Harvest Certification.
 
 **Relaciones principales:**
-* `Cooperative` "1" *-- "0..*" `CooperativeMember` y "1" *-- "0..*" `AgronomistInvitation`: ambas entidades solo existen dentro de la cooperativa.
-* `Profile` *-- "1" `PersonName` y `PhoneNumber`: el nombre y el teléfono forman parte del perfil.
-* `Cooperative` "1" --> "0..*" `AgronomistAssignment`: una cooperativa puede tener varias asignaciones activas.
-* `CooperativeCommandServiceImpl` "1" --> "1" `NotificationSender`: la invitación al agrónomo sale por correo mediante la interfaz del Shared Kernel (Brevo).
+* `Cooperative` "1" *-- "*" `CooperativeMember` y "1" *-- "*" `AgronomistInvitation`: la cooperativa es dueña de su padrón y de sus invitaciones.
+* `Profile` *-- `PersonName`, `Dni` y `PhoneNumber`; `Cooperative` *-- `Ruc`, `EmailAddress` y `PhoneNumber`.
+* `Cooperative` ..> `AgronomistInvitedEvent` (*registers*) y `AgronomistInvitedEventHandler` ..> `AgronomistInvitedEvent` (*handles*).
+* `ExternalIamService` ..> `IamContextFacade` y `ExternalFarmingService` ..> `FarmingContextFacade` (*cross-context sync (ACL)*): busca cuentas por correo y lee el dueño de cada parcela.
+* `CooperativeCommandServiceImpl` y `AgronomistAssignmentCommandServiceImpl` ..> `SubscriptionsContextFacade`: revisan la cuota de socios y de parcelas supervisadas del plan.
+* `AgronomistInvitedEventHandler` --> `EmailSender`: el correo sale por el puerto del Shared Kernel.
 
 #### 4.7.1.4. Subscriptions and Payments Context
 
-Este contexto maneja los planes (Semilla, Cooperativa Pro y Asesor Técnico), los pagos con Niubiz y la cuota de parcelas que permite cada plan.
+Este contexto maneja los planes (Semilla, Cooperativa Pro y Asesor Técnico), las suscripciones, los pagos con Mercado Pago y las cuotas de cada plan.
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Subscriptions and Payments - Web Application](assets/img/chapter-4/class-diagrams/web-application/03-subscriptions-web-class-diagram.png)
+![Diagrama de Clases - Subscriptions and Payments - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/web-01-domain.png)
 
-* **Dominio:** `Plan`, `Subscription` y `Payment` heredan de `BaseEntity`; los enums `PlanCode`, `SubscriptionStatus`, `BillingCycle` y `PaymentStatus` describen su estado. Los commands son `SelectSubscriptionPlanCommand`, `SubmitPaymentCommand` y `CancelSubscriptionCommand`.
-* **Aplicación:** `SubscriptionsStore` guarda el catálogo de planes, la suscripción actual del usuario y su historial de pagos.
-* **Infraestructura:** `SubscriptionsApi` agrupa los endpoints `PlansApiEndpoint`, `SubscriptionsApiEndpoint` y `PaymentsApiEndpoint`, cada uno con su assembler.
-* **Presentación:** `PlansCatalogView`, `CheckoutView` y `BillingHistoryView`.
+![Diagrama de Clases - Subscriptions and Payments - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/web-02-application.png)
+
+![Diagrama de Clases - Subscriptions and Payments - Web Application - Infrastructure Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/web-03-infrastructure.png)
+
+![Diagrama de Clases - Subscriptions and Payments - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/web-04-presentation.png)
+* **`domain.model`:** entidades `Plan`, `Subscription` y `Payment`; el value object `PaymentCheckout` (con el `checkoutUrl` de Mercado Pago); y los tipos `PlanCode`, `BillingCycle`, `PaymentStatus`, `SubscriptionStatus` y `SubscriptionSegment`. Los commands son `SelectSubscriptionPlanCommand`, `StartPaymentCheckoutCommand`, `ConfirmPaymentCommand` y `CancelSubscriptionCommand`.
+* **`infrastructure`:** `SubscriptionsApi` agrupa `PlansApiEndpoint`, `SubscriptionsApiEndpoint` y `PaymentsApiEndpoint`, con los assemblers `PlanAssembler`, `SubscriptionAssembler`, `PaymentAssembler` y `PaymentCheckoutAssembler`. `activeSubscriptionGuard` envía al catálogo de planes a quien no tiene una suscripción activa.
+* **`application`:** `SubscriptionsStore` guarda los planes, la suscripción actual y los pagos, y ofrece `selectPlan`, `startPaymentCheckout`, `confirmPayment`, `cancelSubscription` y `downloadReceipt`.
+* **`presentation`:** vistas `PlansCatalog`, `Checkout`, `PaymentResult` y `BillingHistory`, y los componentes `PlanCard` y `SubscriptionsShell`.
 
 **Relaciones principales:**
-* `Subscription` "0..*" --> "1" `Plan`: cada suscripción se basa en un plan.
-* `Subscription` "1" *-- "0..*" `Payment`: los pagos pertenecen a la suscripción.
+* `Subscription` --> `Plan` y `Plan`, `Payment` y `PaymentCheckout` --> `Money`: los montos usan el value object del Shared Kernel.
+* `SubscriptionsStore` --> `SubscriptionsApi` e `IamStore`.
+* `Checkout` --> `SubscriptionsStore`: la vista pide el `checkoutUrl` y redirige el navegador a Mercado Pago; la Web Application nunca llama a Mercado Pago.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Subscriptions and Payments - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/03-subscriptions-api-class-diagram.png)
+![Diagrama de Clases - Subscriptions and Payments - RESTful API - Domain Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/api-01-domain.png)
 
-* **Dominio:** `Subscription` es el agregado; `Plan` y `Payment` son entidades y `SubscriptionPeriod` es el value object con las fechas de vigencia. `canRegisterPlot()` responde si el usuario aún tiene cupo de parcelas. Los events son `SeedPlanAssignedEvent`, `SubscriptionPlanSelectedEvent`, `PaymentConfirmedEvent`, `SubscriptionActivatedEvent` y `SubscriptionCancelledEvent`.
-* **Servicios:** `SubscriptionCommandService` y `SubscriptionQueryService` con sus implementaciones. Los event handlers aplican dos políticas: `UserSignedUpEventHandler` (P1) asigna el plan Semilla al registrarse un usuario y `PaymentConfirmedEventHandler` (P2) activa la suscripción cuando el pago se confirma.
-* **Infraestructura:** `SubscriptionRepository`, `PlanRepository` y `NiubizClientAssembler`, que crea el cobro en Niubiz y verifica la firma del webhook.
-* **Interfaces:** `PlansController`, `SubscriptionsController` y `PaymentsWebhookController`, que recibe la confirmación de Niubiz. `SubscriptionsContextFacade` permite que Field Management consulte la cuota de parcelas del plan.
+![Diagrama de Clases - Subscriptions and Payments - RESTful API - Application Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/api-02-application.png)
+
+![Diagrama de Clases - Subscriptions and Payments - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/api-03-infrastructure.png)
+
+![Diagrama de Clases - Subscriptions and Payments - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/03-subscriptions/api-04-interfaces.png)
+* **`domain`:** `Subscription` es el agregado, con su `SubscriptionPeriod`; `Plan` y `Payment` son entidades. Los value objects son `PlanCode`, `BillingCycle`, `SubscriptionStatus` y `PaymentStatus`. Los repositorios son `SubscriptionRepository`, `PlanRepository` y `PaymentRepository`.
+* **`application`:** `SubscriptionCommandService`, `PlanCommandService`, `SubscriptionQueryService` y `PlanQueryService` con sus implementaciones; el puerto `PaymentGateway`; `SubscriptionsContextFacadeImpl`, que bloquea la suscripción y devuelve el límite del plan; y `PlanCatalogReadyEventHandler`, que crea el catálogo de planes al iniciar.
+* **`infrastructure`:** `MercadoPagoPaymentGateway` (Checkout Pro) y los adaptadores de repositorio.
+* **`interfaces`:** `PlansController`, `SubscriptionsController`, `PaymentCheckoutsController`, `PaymentNotificationsController` (webhook de Mercado Pago) y `CheckoutController` (pago de demostración, solo si está habilitado). `PlanSelectionAccess` revisa que el plan corresponda al rol. `SubscriptionsContextFacade` expone `lockSeedPlotLimit`, `lockCooperativeMemberLimit`, `lockCooperativePlotLimit` y `lockAdvisorPlotLimit`.
 
 **Relaciones principales:**
-* `Subscription` "1" *-- "0..*" `Payment` y *-- "1" `SubscriptionPeriod`: los pagos y el periodo forman parte del agregado.
-* `Plan` *-- "2" `Money`: cada plan tiene un precio mensual y uno anual.
+* `Subscription` *-- `SubscriptionPeriod`: la suscripción guarda su periodo de vigencia.
+* `MercadoPagoPaymentGateway` ..|> `PaymentGateway`: el servicio de suscripciones no conoce a Mercado Pago.
+* `PaymentNotificationsController` --> `SubscriptionCommandService`: el webhook vuelve a leer el pago en Mercado Pago antes de activar la suscripción.
+* `SubscriptionsContextFacadeImpl` ..|> `SubscriptionsContextFacade`: Profiles y Field Management revisan las cuotas por esta facade.
 
 #### 4.7.1.5. Field Management Context
 
-Este contexto registra las parcelas con su polígono GPS, gestiona las campañas agrícolas y lleva el libro de costos de cada campaña para calcular el precio de equilibrio.
+Este contexto maneja las parcelas y sus polígonos, las campañas agrícolas, el libro de costos de cada campaña y el precio de equilibrio.
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Field Management - Web Application](assets/img/chapter-4/class-diagrams/web-application/04-field-management-web-class-diagram.png)
+![Diagrama de Clases - Field Management - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/04-field-management/web-01-domain.png)
 
-* **Dominio:** `FieldPlot`, `CropCampaign`, `CampaignLedger` y `ExpenseEntry` heredan de `BaseEntity`; `GeoCoordinate` y `SoilBaseline` describen el polígono y el análisis de suelo. Los commands siguen los pasos del EventStorming: registrar la parcela, delimitar el polígono, iniciar la campaña, elegir el cultivo y la variedad, registrar la siembra, registrar gastos de insumos, jornales y flete, fijar el rendimiento esperado y exportar el reporte de costos.
-* **Aplicación:** `FieldManagementStore` guarda las parcelas, las campañas y el libro de costos. Cuando no hay conexión, envía los gastos a `OfflineSyncService` para sincronizarlos después.
-* **Infraestructura:** `FieldManagementApi` agrupa los endpoints `FieldPlotsApiEndpoint`, `CropCampaignsApiEndpoint` y `CampaignLedgersApiEndpoint`, cada uno con su assembler.
-* **Presentación:** `MyPlotDashboardView`, `RegisteredPlotsView`, `PlotRegistrationForm`, `PlotBoundaryMapView`, `CampaignFinancesView` y `FieldExpenseForm`. `PlotBoundaryMapView` usa un mapa de Leaflet.js para marcar los vértices de la parcela.
+![Diagrama de Clases - Field Management - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/04-field-management/web-02-application.png)
+
+![Diagrama de Clases - Field Management - Web Application - Infrastructure Layer (1 de 2)](assets/img/chapter-4/class-diagrams/04-field-management/web-03-infrastructure-1.png)
+
+![Diagrama de Clases - Field Management - Web Application - Infrastructure Layer (2 de 2)](assets/img/chapter-4/class-diagrams/04-field-management/web-04-infrastructure-2.png)
+
+![Diagrama de Clases - Field Management - Web Application - Presentation Layer (1 de 2)](assets/img/chapter-4/class-diagrams/04-field-management/web-05-presentation-1.png)
+
+![Diagrama de Clases - Field Management - Web Application - Presentation Layer (2 de 2)](assets/img/chapter-4/class-diagrams/04-field-management/web-06-presentation-2.png)
+* **`domain.model`:** entidades `FieldPlot`, `CropCampaign`, `CampaignLedger`, `ExpenseEntry`, `GeoCoordinate` y `SoilBaseline`; modelos de lectura `PlotSummary` y `CampaignSummary`; y los tipos `CropType`, `CampaignStatus`, `PlotStatus`, `ExpenseCategory`, `SoilTexture` y `YieldUnit`. Hay un command por acción, por ejemplo `RegisterFieldPlotCommand`, `DelineatePlotBoundaryCommand`, `StartCropCampaignCommand`, `CloseCropCampaignCommand`, `RecordInputExpenseCommand`, `SetExpectedYieldCommand` y `ExportCampaignCostReportCommand`.
+* **`infrastructure`:** `FarmingApi` agrupa `FieldPlotsApiEndpoint`, `CropCampaignsApiEndpoint` y `CampaignLedgersApiEndpoint`, con sus assemblers. `OfflineSync` guarda en `localStorage` los gastos registrados sin conexión (`PendingOperation`) y `PendingExpenseAssembler` los convierte en commands al sincronizar. Los envíos son individuales y conservan el `clientSyncId` para evitar registros duplicados. `CostReportPdf` genera el reporte de costos en PDF.
+* **`application`:** `FarmingStore` guarda las parcelas, las campañas y los libros de costos, controla la cuota de parcelas del plan y ofrece `registerPlot`, `delineateBoundary`, `recordSoilBaseline`, `startCampaign`, `closeCampaign`, `recordExpense`, `setExpectedYield`, `exportCostReport` y `syncPendingExpenses`.
+* **`presentation`:** vistas `MyPlotDashboard`, `RegisteredPlots`, `PlotRegistration`, `PlotBoundary`, `PlotDetail`, `SoilAnalysis`, `CampaignStart`, `CampaignHistory`, `CampaignFinances`, `FieldExpense` y `CostReports`, y componentes como `PlotBoundaryMap` y `PlotPolygonViewer` (Leaflet), `NdviChartCard` y `CostDistributionCard` (Chart.js), `BreakevenPanel`, `PlotQuotaSummary` y `OfflineSyncBanner`.
 
 **Relaciones principales:**
-* `FieldPlot` "1" *-- "3..*" `GeoCoordinate`: un polígono necesita como mínimo tres vértices.
-* `FieldPlot` "1" --> "0..*" `CropCampaign`: una parcela puede tener varias campañas a lo largo del tiempo.
-* `CropCampaign` "1" --> "1" `CampaignLedger` y `CampaignLedger` "1" *-- "0..*" `ExpenseEntry`: cada campaña tiene un libro de costos con sus gastos.
+* `FieldPlot` --> `GeoCoordinate`, `CampaignLedger` --> `ExpenseEntry` y `ExpenseEntry` --> `Money`.
+* `FarmingStore` --> `FarmingApi`, `OfflineSync` y `SubscriptionsStore`: el store usa su API, la cola de gastos pendientes y la cuota del plan.
+* `MyPlotDashboard` --> `CropStore` y `NdviChartCard` --> `SatelliteObservation`: el tablero muestra los índices satelitales de Crop Health.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Field Management - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/04-field-management-api-class-diagram.png)
+![Diagrama de Clases - Field Management - RESTful API - Domain Layer](assets/img/chapter-4/class-diagrams/04-field-management/api-01-domain.png)
 
-* **Dominio:** los agregados son `FieldPlot`, `CropCampaign` y `CampaignLedger`; `ExpenseEntry` es una entidad del libro de costos. Los value objects `PlotBoundary` y `GeoCoordinate` validan que el polígono esté cerrado y no se cruce, y calculan el área en `Hectares`. `CampaignLedger` calcula la inversión total, el precio de equilibrio y el precio sugerido.
-* **Servicios:** `FieldPlotCommandService`, `CropCampaignCommandService`, `CampaignLedgerCommandService` y `FieldManagementQueryService`. Los event handlers aplican cuatro políticas: `PlotBoundaryDelineatedEventHandler` (P3) registra el polígono en AgroMonitoring, `CropCampaignStartedEventHandler` (P8) abre el libro de costos, `BreakevenRecalculationEventHandler` (P9) recalcula el precio de equilibrio con cada gasto y `DeliveredBatchWeighedEventHandler` (P10) registra el rendimiento real cuando Harvest Certification pesa el lote.
-* **Infraestructura:** repositorios de parcelas, campañas y libros de costos; `AgroMonitoringPolygonAssembler`, que crea el polígono en AgroMonitoring; y `CampaignCostReportGenerator`, que genera el reporte en PDF.
-* **Interfaces:** `FieldPlotsController`, `CropCampaignsController` y `FinancesController`. `FieldManagementContextFacade` entrega a otros contextos el polígono, la región, el origen de la parcela y la variedad sembrada. `ExternalSubscriptionService` consulta el cupo del plan antes de registrar una parcela.
+![Diagrama de Clases - Field Management - RESTful API - Application Layer](assets/img/chapter-4/class-diagrams/04-field-management/api-02-application.png)
+
+![Diagrama de Clases - Field Management - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/04-field-management/api-03-infrastructure.png)
+
+![Diagrama de Clases - Field Management - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/04-field-management/api-04-interfaces.png)
+* **`domain`:** los agregados son `FieldPlot`, `CropCampaign` y `CampaignLedger`, que contiene las entidades `ExpenseEntry`. Los value objects son `FieldPlotId`, `CropCampaignId`, `PlotBoundary`, `GeoCoordinate`, `SoilBaseline`, `SeedVariety`, `Money` y los tipos `CropType`, `CampaignStatus`, `PlotStatus`, `ExpenseCategory`, `SoilTexture` y `YieldUnit`. Los events son `PlotBoundaryDelineatedEvent`, `CropCampaignStartedEvent`, `SowingDateRecordedEvent` y `CropCampaignClosedEvent`.
+* **`application`:** servicios de commands y queries de cada agregado; `FarmingContextFacadeImpl`; el puerto `PolygonMonitoringService`; y los event handlers `PlotBoundaryDelineatedEventHandler` (registra el polígono en AgroMonitoring), `CropCampaignStartedEventHandler` (abre el libro de costos) y `CropCampaignClosedEventHandler` (congela el libro de costos).
+* **`infrastructure`:** `AgroMonitoringPolygonService` con sus recursos `AgroMonitoringPolygonRequest` y `AgroMonitoringPolygonResponse`, y los adaptadores de repositorio.
+* **`interfaces`:** `FieldPlotsController`, `CropCampaignsController`, `FieldPlotCropCampaignsController`, `CampaignLedgersController` y `CropCampaignLedgerController`. `FarmingContextFacade` atiende a Profiles, Crop Health y Harvest Certification.
 
 **Relaciones principales:**
-* `PlotBoundary` *-- "3..*" `GeoCoordinate`: el polígono está formado por sus vértices.
-* `CampaignLedger` "1" *-- "0..*" `ExpenseEntry`: los gastos solo existen dentro del libro de costos.
-* `CropCampaignCommandServiceImpl` ..> `SowingDateRecordedEvent`: al registrar la siembra se publica el evento que Crop Health usa para programar el monitoreo satelital (P4).
+* `CampaignLedger` "1" *-- "*" `ExpenseEntry` y `ExpenseEntry` *-- `Money`: el libro es dueño de sus gastos.
+* `FieldPlot` *-- `PlotBoundary` y `SoilBaseline`; `CropCampaign` *-- `FieldPlotId` y `SeedVariety`; `CampaignLedger` *-- `CropCampaignId`: los agregados se relacionan por su identificador.
+* `CropCampaign` ..> `CropCampaignStartedEvent` y `CropCampaignClosedEvent` (*registers*), atendidos por sus handlers en el mismo contexto.
+* `AgroMonitoringPolygonService` ..|> `PolygonMonitoringService`.
+* `FieldPlotCommandServiceImpl` ..> `SubscriptionsContextFacade` y `ProfilesContextFacade` (*cross-context sync (ACL)*): revisa la cuota de parcelas y que el socio pertenezca a la cooperativa.
 
 #### 4.7.1.6. Crop Health Context
 
-Este contexto monitorea la salud del cultivo con imágenes satelitales y el clima, emite alertas y gestiona la asesoría del agrónomo: reportes de plagas, inspecciones y recetas técnicas.
+Este contexto maneja las observaciones satelitales, el pronóstico del clima, las alertas agroclimáticas, los reportes de plagas, las inspecciones de campo, las recetas técnicas y los boletines regionales.
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Crop Health - Web Application](assets/img/chapter-4/class-diagrams/web-application/05-crop-health-web-class-diagram.png)
+![Diagrama de Clases - Crop Health - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/05-crop-health/web-01-domain.png)
 
-* **Dominio:** las entidades `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `ActionStep`, `RegionalBulletin`, `PestReport`, `FieldInspection` y `TechnicalPrescription` heredan de `BaseEntity`. Los commands son los que ejecuta el usuario: subir la foto de una plaga, registrar la evaluación del daño, programar y completar una inspección, emitir la receta, confirmar el tratamiento, reportar la recuperación del follaje, evaluar la efectividad, completar un paso del plan de acción, cerrar la alerta y emitir un boletín regional.
-* **Aplicación:** `CropHealthStore` guarda las observaciones, el pronóstico, las alertas, los reportes de plagas y las recetas de la parcela seleccionada. Cuando no hay conexión, envía los reportes de plagas a `OfflineSyncService`; cada reporte lleva un `clientSyncId` para no duplicarse al sincronizar.
-* **Infraestructura:** `CropHealthApi` agrupa un endpoint por cada entidad, cada uno con su assembler.
-* **Presentación:** `CropHealthView` (mapa NDVI/NDWI con Leaflet.js), `AgriculturalAlertsView`, `AlertDetailView`, `AdvisorConsultationView`, `PestReportForm`, `DiagnosisInboxView`, `PrescriptionForm` y `RegionalBulletinForm`.
+![Diagrama de Clases - Crop Health - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/05-crop-health/web-02-application.png)
+
+![Diagrama de Clases - Crop Health - Web Application - Infrastructure Layer (1 de 2)](assets/img/chapter-4/class-diagrams/05-crop-health/web-03-infrastructure-1.png)
+
+![Diagrama de Clases - Crop Health - Web Application - Infrastructure Layer (2 de 2)](assets/img/chapter-4/class-diagrams/05-crop-health/web-04-infrastructure-2.png)
+
+![Diagrama de Clases - Crop Health - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/05-crop-health/web-05-presentation.png)
+* **`domain.model`:** entidades `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `PestReport`, `FieldInspection` y `TechnicalPrescription`, y el value object `RegionalBulletin`. Los commands son `RecordSatelliteObservationCommand`, `RecordClimateForecastCommand`, `IssueAgroclimaticAlertCommand`, `RecordPestReportCommand`, `ScheduleFieldInspectionCommand` e `IssueTechnicalPrescriptionCommand`.
+* **`infrastructure`:** `CropApi` agrupa `SatelliteObservationsApiEndpoint`, `ClimateForecastsApiEndpoint`, `AgroclimaticAlertsApiEndpoint`, `PestReportsApiEndpoint`, `FieldInspectionsApiEndpoint` y `TechnicalPrescriptionsApiEndpoint`, cada uno con su assembler.
+* **`application`:** `CropStore` guarda las observaciones, alertas, reportes, inspecciones y recetas de la parcela elegida, y ofrece `importLatestObservation`, `importForecasts`, `publishBulletin`, `recordReport`, `scheduleInspection`, `completeInspection`, `issuePrescription` y `applyPrescription`.
+* **`presentation`:** vistas `CropHealth`, `AgriculturalAlerts`, `PestReportForm`, `DiagnosisInbox`, `FarmerCase`, `FieldInspections`, `PrescriptionForm`, `Prescriptions` y `AdvisorPlots`, y el componente `CropPlotSelector`.
 
 **Relaciones principales:**
-* `AgroclimaticAlert` "1" *-- "1..*" `ActionStep`: cada alerta tiene al menos un paso en su plan de acción.
-* `PestReport` "1" --> "0..*" `FieldInspection` y "1" --> "0..1" `TechnicalPrescription`: un reporte de plaga puede tener varias inspecciones y como máximo una receta.
+* `CropStore` --> `CropApi`.
+* `CropStore` --> `FarmingStore` y `ProfilesStore`: lee las parcelas del usuario (`PlotSummary`) y el agrónomo asignado a cada una (`AdvisorSummary`).
+* `DiagnosisInbox` --> `FarmerAdvisoryPanel`: la bandeja muestra el panel de asesoría de Profiles.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Crop Health - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/05-crop-health-api-class-diagram.png)
+![Diagrama de Clases - Crop Health - RESTful API - Domain Layer (1 de 2)](assets/img/chapter-4/class-diagrams/05-crop-health/api-01-domain-1.png)
 
-* **Dominio:** los agregados son `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `RegionalBulletin`, `PestReport`, `FieldInspection` y `TechnicalPrescription`. `SatelliteObservation` descarta las imágenes nubladas y detecta anomalías y estrés hídrico; `ClimateForecast` detecta el riesgo de helada. Los value objects son `VegetationIndexes` (NDVI y NDWI), `TemperatureRange`, `PhotoEvidence` y `Dosage`. `PestReport` guarda el `clientSyncId` del reporte hecho sin conexión, para no registrarlo dos veces.
-* **Servicios:** `SatelliteMonitoringCommandService`, `AgroclimaticAlertCommandService`, `AgronomicAdvisoryCommandService` y `CropHealthQueryService`. Los event handlers aplican cuatro políticas: `SowingDateRecordedEventHandler` (P4) programa el monitoreo, `CropRiskDetectedEventHandler` (P5) levanta la alerta ante anomalía, estrés hídrico o helada, `AgroclimaticAlertRaisedEventHandler` (P6) notifica al productor y al agrónomo, y `PestEvidencePhotoUploadedEventHandler` (P7) avisa al agrónomo asignado. `SatelliteMonitoringScheduler` descarga las imágenes cada cinco días y el pronóstico cada día.
-* **Infraestructura:** un repositorio por agregado, `AgroMonitoringClientAssembler`, que trae las imágenes, los índices y el clima, y `PhotoStorageService` para las fotos de plagas.
-* **Interfaces:** `MonitoringController`, `AlertsController` y `AdvisoryController`. Las notificaciones salen por `NotificationSender` (Twilio).
-* **ACL de salida:** `ExternalFieldManagementService` obtiene el polígono de la parcela y `ExternalProfilesService` obtiene el agrónomo asignado y su teléfono.
+![Diagrama de Clases - Crop Health - RESTful API - Domain Layer (2 de 2)](assets/img/chapter-4/class-diagrams/05-crop-health/api-02-domain-2.png)
+
+![Diagrama de Clases - Crop Health - RESTful API - Application Layer (1 de 3)](assets/img/chapter-4/class-diagrams/05-crop-health/api-03-application-1.png)
+
+![Diagrama de Clases - Crop Health - RESTful API - Application Layer (2 de 3)](assets/img/chapter-4/class-diagrams/05-crop-health/api-04-application-2.png)
+
+![Diagrama de Clases - Crop Health - RESTful API - Application Layer (3 de 3)](assets/img/chapter-4/class-diagrams/05-crop-health/api-05-application-3.png)
+
+![Diagrama de Clases - Crop Health - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/05-crop-health/api-06-infrastructure.png)
+
+![Diagrama de Clases - Crop Health - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/05-crop-health/api-07-interfaces.png)
+* **`domain`:** los agregados son `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `PestReport`, `FieldInspection`, `TechnicalPrescription` y `RegionalBulletin`. Los value objects son `NdviIndex`, `NdwiIndex`, `Percentage` y los tipos de severidad y estado (`AgroclimaticAlertSeverity`, `PestReportSeverity`, `PestReportStatus`, `FieldInspectionStatus`, `TechnicalPrescriptionStatus`). Los events son `SatelliteObservationRecordedEvent`, `ClimateForecastRecordedEvent`, `AgroclimaticAlertIssuedEvent`, `PestReportRecordedEvent` y `FieldInspectionCompletedEvent`. Hay excepciones de dominio como `PestReportNotFoundException` e `InvalidPestReportStatusTransitionException`.
+* **`application`:** un servicio de commands y uno de queries por agregado; los puertos `SatelliteImagery` y `WeatherForecasting`; los servicios de ACL `ExternalFarmingService` y `ExternalIamService`; y un event handler por evento. `FieldInspectionCompletedEventHandler` marca el reporte como inspeccionado y `AgroclimaticAlertIssuedEventHandler` envía por correo las alertas graves a los productores de la región, después de guardar la alerta.
+* **`infrastructure`:** `AgroMonitoringSatelliteImagery` y `AgroMonitoringWeatherForecast`, y los adaptadores de repositorio.
+* **`interfaces`:** un controller por recurso: `SatelliteObservationsController`, `ClimateForecastsController`, `AgroclimaticAlertsController`, `PestReportsController`, `FieldInspectionsController`, `TechnicalPrescriptionsController` y `RegionalBulletinsController`.
 
 **Relaciones principales:**
-* `AgroclimaticAlert` "1" *-- "1..*" `ActionStep`: los pasos solo existen dentro de la alerta.
-* `FieldInspection` "0..*" --> "1" `PestReport` y `TechnicalPrescription` "0..1" --> "1" `PestReport`: las inspecciones y la receta se refieren a un reporte de plaga.
-* `SatelliteObservation` *-- "1" `VegetationIndexes`: cada observación guarda sus índices.
+* `SatelliteObservation` *-- `NdviIndex`, `NdwiIndex` y `Percentage`; `ClimateForecast` *-- `Percentage`.
+* `AgroMonitoringSatelliteImagery` ..|> `SatelliteImagery` y `AgroMonitoringWeatherForecast` ..|> `WeatherForecasting`.
+* `FieldInspection` ..> `FieldInspectionCompletedEvent` (*registers*) y `FieldInspectionCompletedEventHandler` ..> `FieldInspectionCompletedEvent` (*handles*).
+* `ExternalFarmingService` ..> `FarmingContextFacade` y `ExternalIamService` ..> `IamContextFacade` (*cross-context sync (ACL)*): lee los polígonos, regiones y dueños de las parcelas, y el correo de los productores a alertar.
+* `AgroclimaticAlertIssuedEventHandler` --> `EmailSender`.
 
 #### 4.7.1.7. Harvest Certification Context
 
-Este contexto registra los lotes que llegan al acopio, califica su calidad (calibres de papa según MIDAGRI y catación de café según SCA) y emite certificados con código QR que cualquier persona puede verificar.
+Este contexto maneja los lotes de cosecha, su pesaje, muestreo y calificación, los certificados de calidad con código QR y su verificación pública.
 
 ##### Web Application (Angular)
 
-![Diagrama de Clases - Harvest Certification - Web Application](assets/img/chapter-4/class-diagrams/web-application/06-harvest-certification-web-class-diagram.png)
+![Diagrama de Clases - Harvest Certification - Web Application - Domain Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/web-01-domain.png)
 
-* **Dominio:** `HarvestBatch`, `RepresentativeSample`, `PotatoCaliberGrading`, `CoffeeCuppingResult`, `QualityCertificate` y `PublicTraceabilityRecord` heredan de `BaseEntity`. Los commands son registrar el lote, pesarlo, extraer la muestra, calificar los calibres de papa, hacer la catación de café, emitir el certificado y verificarlo por QR.
-* **Aplicación:** `HarvestCertificationStore` guarda los lotes de la cooperativa, los certificados del socio y el resultado de la verificación pública.
-* **Infraestructura:** `HarvestCertificationApi` agrupa `HarvestBatchesApiEndpoint`, `QualityCertificatesApiEndpoint` y `PublicTraceabilityApiEndpoint`, cada uno con su assembler.
-* **Presentación:** `HarvestBatchRegistrationView`, `HarvestGradingSheetView`, `HarvestCertificatesView` y `PublicTraceabilityView`, que se abre al escanear el QR sin necesidad de cuenta.
+![Diagrama de Clases - Harvest Certification - Web Application - Application Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/web-02-application.png)
+
+![Diagrama de Clases - Harvest Certification - Web Application - Infrastructure Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/web-03-infrastructure.png)
+
+![Diagrama de Clases - Harvest Certification - Web Application - Presentation Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/web-04-presentation.png)
+* **`domain.model`:** entidades `HarvestBatch`, `QualityCertificate` y `PublicTraceabilityRecord`, y el modelo de lectura `BatchEntry`, que une cada lote con su certificado. Los commands son `RegisterHarvestBatchCommand`, `WeighDeliveredBatchCommand`, `ExtractRepresentativeSampleCommand`, `GradePotatoCalibersCommand`, `PerformCoffeeCuppingCommand`, `IssueQualityCertificateCommand`, `RevokeQualityCertificateCommand` y `VerifyCertificateCommand`.
+* **`infrastructure`:** `CertificationApi` agrupa `HarvestBatchesApiEndpoint`, `QualityCertificatesApiEndpoint` y `PublicTraceabilityApiEndpoint`, con los assemblers `HarvestBatchAssembler`, `QualityCertificateAssembler` y `PublicTraceabilityAssembler`.
+* **`application`:** `CertificationStore` guarda los lotes y certificados de la cooperativa, y ofrece `registerBatch`, `weighBatch`, `extractSample`, `gradeBatch` (con `PotatoGrading` o `CoffeeCupping`), `issueCertificate`, `revokeCertificate`, `downloadCertificate` y `verifyCertificate`.
+* **`presentation`:** la vista `HarvestCertificates` para el directivo y la vista pública `PublicTraceability`, que se abre sin sesión al escanear el código QR.
 
 **Relaciones principales:**
-* `HarvestBatch` "1" *-- "0..1" `RepresentativeSample`, `PotatoCaliberGrading` y `CoffeeCuppingResult`: el lote tiene una muestra y, según el cultivo, una calificación de papa o una de café.
-* `HarvestBatch` "1" --> "0..1" `QualityCertificate`: un lote se certifica como máximo una vez.
+* `BatchEntry` --> `HarvestBatch` y `QualityCertificate`.
+* `CertificationStore` --> `CertificationApi`, `IamStore` y `ProfilesStore`: lee la cooperativa del directivo y sus socios.
+* `HarvestCertificates` --> `FarmingStore`: lee las parcelas de cada socio para registrar un lote.
 
 ##### RESTful API (Spring Boot)
 
-![Diagrama de Clases - Harvest Certification - RESTful API](assets/img/chapter-4/class-diagrams/restful-api/06-harvest-certification-api-class-diagram.png)
+![Diagrama de Clases - Harvest Certification - RESTful API - Domain Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/api-01-domain.png)
 
-* **Dominio:** los agregados son `HarvestBatch` y `QualityCertificate`; `RepresentativeSample` es una entidad del lote. Los value objects `BatchCode`, `BatchWeight`, `PotatoCaliberGrading`, `CoffeeCuppingResult` y `CertificateHash` guardan el código, el peso neto, las calificaciones y la firma del certificado. `QualityCategory` define el resultado: `PREMIUM_GOLD`, `STANDARD`, `B_GRADE_REQUIRES_SORTING`, `SPECIALTY_COFFEE` y `COMMERCIAL_COFFEE`.
-* **Servicios:** `HarvestBatchCommandService`, `QualityCertificateCommandService` y `HarvestCertificationQueryService`. `BatchGradedEventHandler` (P11) asigna el puntaje de calidad cuando termina la calificación de papa o la catación de café.
-* **Infraestructura:** `HarvestBatchRepository`, `QualityCertificateRepository` y `PdfQrGeneratorAssembler`, que genera el PDF del certificado, su código QR y su hash.
-* **Interfaces:** `HarvestBatchesController`, `QualityCertificatesController` y `PublicTraceabilityController`, que verifica el certificado con su número y su hash.
-* **ACL de salida:** `ExternalProfilesService` valida que el socio pertenezca a la cooperativa y `ExternalFieldManagementService` obtiene el origen de la parcela y la variedad sembrada para la vista pública.
+![Diagrama de Clases - Harvest Certification - RESTful API - Application Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/api-02-application.png)
+
+![Diagrama de Clases - Harvest Certification - RESTful API - Infrastructure Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/api-03-infrastructure.png)
+
+![Diagrama de Clases - Harvest Certification - RESTful API - Interfaces Layer](assets/img/chapter-4/class-diagrams/06-harvest-certification/api-04-interfaces.png)
+* **`domain`:** los agregados son `HarvestBatch` y `QualityCertificate`. Los value objects son `PotatoCaliberDistribution`, `CoffeeCuppingScores`, `Percentage` y los tipos `CropType`, `BatchStatus`, `QualityCategory` y `CertificateStatus`. Los events son `DeliveredBatchWeighedEvent` y `BatchGradedEvent`.
+* **`application`:** `HarvestBatchCommandService`, `QualityCertificateCommandService` y `HarvestCertificationQueryService` con sus implementaciones; los servicios de ACL `ExternalFarmingService` y `ExternalProfilesService`; y `BatchGradedEventHandler`, que asigna el puntaje y la categoría de calidad en la misma transacción de la calificación.
+* **`infrastructure`:** `ExternalFarmingServiceImpl` y `ExternalProfilesServiceImpl`, `PdfQrGeneratorAssembler` (genera el PDF del certificado con su código QR) y los adaptadores de repositorio.
+* **`interfaces`:** `HarvestBatchesController`, `QualityCertificatesController`, `CertificationWorkspaceController` (lista de lotes y descarga del certificado) y `PublicTraceabilityController` (verificación pública sin token). `CertificationAccess` revisa que el usuario dirija la cooperativa del lote.
 
 **Relaciones principales:**
-* `QualityCertificate` "0..1" --> "1" `HarvestBatch`: cada certificado corresponde a un lote.
-* `QualityCertificate` *-- "1" `CertificateHash`: el hash sella el contenido del certificado.
-* `HarvestBatchCommandServiceImpl` ..> `DeliveredBatchWeighedEvent`: al pesar el lote se publica el evento que Field Management usa para registrar el rendimiento real (P10).
+* `HarvestBatch` ..> `DeliveredBatchWeighedEvent` y `BatchGradedEvent` (*registers*); `BatchGradedEventHandler` ..> `BatchGradedEvent` (*handles*).
+* `ExternalFarmingServiceImpl` ..> `FarmingContextFacade` y `ExternalProfilesServiceImpl` ..> `ProfilesContextFacade` (*cross-context sync (ACL)*): lee la parcela de origen de cada lote y valida la cooperativa y sus socios.
+* `PdfQrGeneratorAssembler` arma el PDF del certificado con un código QR que lleva a la verificación pública; `CertificationWorkspaceController` lo entrega al descargar el certificado.
 
 ## 4.8. Database Design
 
-En esta sección se presenta el diseño de la base de datos relacional de SumaqAgro. Los diagramas toman como base los agregados, entidades y value objects de los diagramas de clases de la RESTful API (sección 4.7) y los llevan a tablas de MySQL.
+El diseño relacional de SumaqAgro se deriva de las entidades JPA de `sumaq-agro-platform`. La sección 4.6 presenta los bounded contexts y la sección 4.7 describe sus clases. La separación entre agregados de dominio, entidades de persistencia y assemblers sigue el ADR-004 de la guía Learning Center. El ADR-010 orienta las referencias por identidad entre agregados.
 
-Las principales características que se consideran en los diagramas son:
+MySQL usa InnoDB y reúne **26 tablas en seis bounded contexts**. El Shared Kernel aporta el identificador `BIGINT AUTO_INCREMENT` y las columnas de auditoría `created_at` y `updated_at` a 24 tablas. El perfil de desarrollo usa el esquema `sumaqagro` y el de producción lo obtiene de `DATABASE_NAME`. Hibernate aplica la estrategia `SnakeCaseWithPluralizedTablePhysicalNamingStrategy` y está configurado con `spring.jpa.hibernate.ddl-auto=update`.
 
-* **Motor:** MySQL 8.0 con InnoDB y juego de caracteres `utf8mb4`. Todas las tablas viven en una sola base de datos, `sumaqagro_db`.
-* **Organización por bounded context:** las tablas se agrupan según los 6 bounded contexts: IAM, Profiles, Subscriptions and Payments, Field Management, Crop Health y Harvest Certification. El Shared Kernel no tiene tablas propias.
-* **Agregados y entidades:** cada agregado y cada entidad interna tiene su propia tabla. Los value objects se guardan como columnas de la tabla de su agregado (por ejemplo, el análisis de suelo en `field_plots` o la catación de café en `harvest_batches`).
-* **Nombres:** tablas y columnas en inglés, en minúsculas, en plural y en `snake_case`. Las restricciones llevan prefijo: `pk_` (primary key), `fk_` (foreign key) y `uk_` (unique).
-* **Claves:** todas las tablas usan `id BIGINT AUTO_INCREMENT` como primary key. Las foreign keys se nombran `<entidad>_id`.
-* **Relaciones entre contextos:** las relaciones dentro de un contexto se declaran junto con su tabla. Las relaciones hacia otro contexto (por ejemplo, `field_plots.owner_user_id` hacia `users`) se declaran al final del script; en el código estas consultas pasan por los facades de ACL.
-* **Tipos de datos:** `DECIMAL(10,2)` para montos y cantidades, `DECIMAL(10,8)` y `DECIMAL(11,8)` para latitud y longitud, `DECIMAL(5,4)` para los índices NDVI y NDWI, y `VARCHAR` para los estados, con los mismos valores de los enums del backend.
-* **Auditoría:** las tablas principales tienen `created_at` y `updated_at`, que MySQL llena de forma automática.
-* **Tablas por contexto:** para cada tabla se indica qué guarda cada columna y su tipo de dato. Las claves se marcan al inicio de la descripción: **PK** (primary key), **FK** (foreign key, con la tabla a la que apunta) y **UNIQUE** (valor que no se repite).
+Los *value objects* se representan mediante columnas del agregado o conversiones. Por ejemplo, el límite de la parcela se almacena como texto en `field_plots.boundary` y el precio unitario se descompone en importe y moneda en `expense_entries`. Los estados y tipos enumerados usan `ENUM` de MySQL, con `payments.status` mapeado explícitamente a `VARCHAR(20)`.
 
 ### 4.8.1. Database Diagrams
 
-El modelo se elaboró en **Hackolade Studio** a partir del script `SumaqAgro_db.sql`, y las pruebas de creación de tablas se hicieron en **DataGrip** conectado a MySQL 8.0. Primero se muestra el diagrama completo de la base de datos y luego el detalle de cada bounded context.
+Los diagramas entidad–relación se expresan en Mermaid mediante Diagram-as-Code, de acuerdo con el enunciado. Las etiquetas **FK** indican las seis claves foráneas generadas por Hibernate. Las etiquetas **referencia** muestran relaciones por identificador o código sin clave foránea. Mermaid usa línea continua para relaciones identificadoras y línea discontinua para relaciones no identificadoras, incluidas algunas claves foráneas. En las tablas externas se muestra la columna de destino.
 
-**Herramientas utilizadas:** Hackolade Studio y DataGrip.
+**PK** indica clave primaria y **UK** indica unicidad de una columna. Las restricciones únicas compuestas se identifican por nombre en los atributos participantes. JPA no declara índices adicionales mediante `@Index`. MySQL utiliza los índices de las claves primarias y únicas, y crea un índice de respaldo para una clave foránea cuando ningún índice existente cubre sus columnas.
 
-![Database Diagram - SumaqAgro](assets/img/chapter-4/database/sumaqagro-db-diagram.png) 
+Las tablas detallan el tipo y la nulabilidad del DDL de creación generado para MySQL a partir de los mapeos JPA. Un esquema ya desplegado puede conservar objetos de versiones anteriores al aplicar `update`.
 
 #### 4.8.1.1. Identity and Access Management (IAM) Context
 
 Este contexto guarda las cuentas de usuario, sus roles y los códigos para recuperar la contraseña.
 
-![Database Diagram - Identity and Access Management (IAM) Context](assets/img/chapter-4/database/01-iam-db-diagram.png) 
+```mermaid
+erDiagram
+    direction LR
+    users {
+        BIGINT id PK
+        VARCHAR(254) email UK
+        VARCHAR(255) password_hash
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    roles {
+        BIGINT id PK
+        ENUM name UK
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    user_roles {
+        BIGINT user_id PK, FK
+        BIGINT role_id PK, FK
+    }
+    password_reset_tokens {
+        BIGINT id PK
+        BIGINT user_id "referencia"
+        VARCHAR(64) token_hash UK
+        DATETIME(6) expires_at
+        DATETIME(6) consumed_at "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    roles ||--o{ user_roles : "FK role_id a id"
+    users ||--o{ user_roles : "FK user_id a id"
+    users ||..o{ password_reset_tokens : "referencia user_id a id"
+```
 
 ###### Tabla `users`
 
-Cuentas de usuario de la plataforma. La contraseña se guarda cifrada con BCrypt.
+Cuentas de usuario de la plataforma. La contraseña se almacena como una huella BCrypt.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `email` | `VARCHAR(150)` | **(UNIQUE)** Correo con el que el usuario inicia sesión. No se repite. |
-| `password` | `VARCHAR(255)` | Contraseña cifrada con BCrypt; nunca se guarda en texto plano. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `email` | `VARCHAR(254)` | No | **(UNIQUE)** Correo con el que el usuario inicia sesión. No se repite. |
+| `password_hash` | `VARCHAR(255)` | No | Huella de la contraseña con BCrypt; nunca se guarda en texto plano. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `roles`
 
-Catálogo de roles: `ROLE_FARMER`, `ROLE_COOPERATIVE_MANAGER` y `ROLE_AGRONOMIST`.
+Catálogo de roles: `ROLE_FARMER`, `ROLE_COOPERATIVE_DIRECTOR` y `ROLE_AGRONOMIST`.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `name` | `VARCHAR(30)` | **(UNIQUE)** Nombre del rol: `ROLE_FARMER`, `ROLE_COOPERATIVE_MANAGER` o `ROLE_AGRONOMIST`. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `name` | `ENUM` | No | **(UNIQUE)** Nombre del rol: `ROLE_FARMER`, `ROLE_COOPERATIVE_DIRECTOR` o `ROLE_AGRONOMIST`. No se repite. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `user_roles`
 
 Tabla intermedia que asigna uno o varios roles a cada usuario.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `user_id` | `BIGINT` | **(PK; FK → `users`)** Usuario al que se le asigna el rol. |
-| `role_id` | `BIGINT` | **(PK; FK → `roles`)** Rol asignado al usuario. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `user_id` | `BIGINT` | No | **(PK; FK → `users`)** Usuario al que se le asigna el rol. |
+| `role_id` | `BIGINT` | No | **(PK; FK → `roles`)** Rol asignado al usuario. |
 
-Clave primaria compuesta: `(user_id, role_id)`.
+La clave primaria compuesta tiene el orden `(role_id, user_id)`.
 
 ###### Tabla `password_reset_tokens`
 
-Códigos temporales que se envían por correo (Brevo) para cambiar la contraseña.
+Códigos temporales que se envían por correo (Brevo) para cambiar la contraseña. Solo se guarda su huella.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `user_id` | `BIGINT` | **(FK → `users`)** Usuario que pidió recuperar su contraseña. |
-| `token` | `VARCHAR(255)` | **(UNIQUE)** Código que se envía por correo (Brevo) para cambiar la contraseña. |
-| `expires_at` | `TIMESTAMP` | Fecha y hora en que el código deja de ser válido. |
-| `used` | `BOOLEAN` | Indica si el código ya se usó, para que no sirva dos veces. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `user_id` | `BIGINT` | No | **(referencia → `users`)** Usuario que pidió recuperar su contraseña. |
+| `token_hash` | `VARCHAR(64)` | No | **(UNIQUE)** Huella SHA-256 (hexadecimal) del código enviado por correo. El código en sí no se guarda. No se repite. |
+| `expires_at` | `DATETIME(6)` | No | Fecha y hora en que el código deja de ser válido. |
+| `consumed_at` | `DATETIME(6)` | Sí | Fecha y hora en que se usó el código. Queda vacío mientras no se use, así no sirve dos veces. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 **Relaciones principales:**
-* `users` 1 — N `user_roles` N — 1 `roles`: un usuario tiene uno o varios roles.
-* `users` 1 — N `password_reset_tokens`: un usuario puede pedir varios códigos de recuperación.
+* `users` 1 — N `user_roles` N — 1 `roles`: un usuario tiene uno o varios roles. Son las únicas claves foráneas declaradas en este contexto.
+* `password_reset_tokens.user_id` → `users`: un usuario puede pedir varios códigos de recuperación (referencia por identificador).
+
 
 #### 4.8.1.2. Profiles Context
 
-Este contexto guarda el perfil de cada usuario, las cooperativas con su padrón de socios y la asignación de agrónomos a las parcelas.
+Este contexto guarda el perfil de cada usuario, las cooperativas con su padrón de socios, las invitaciones a agrónomos y la asignación de agrónomos a las parcelas con su historial.
 
-![Database Diagram - Profiles Context](assets/img/chapter-4/database/02-profiles-db-diagram.png)
+```mermaid
+erDiagram
+    direction LR
+    profiles {
+        BIGINT id PK
+        BIGINT user_id UK "referencia"
+        VARCHAR(100) first_name
+        VARCHAR(100) last_name
+        VARCHAR(20) phone_number "NULL"
+        VARCHAR(255) photo_url "NULL"
+        VARCHAR(8) dni "NULL"
+        ENUM preferred_language
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    cooperatives {
+        BIGINT id PK
+        VARCHAR(11) ruc UK
+        VARCHAR(150) business_name
+        VARCHAR(100) region
+        BIGINT manager_user_id "referencia"
+        VARCHAR(150) institutional_email "NULL"
+        VARCHAR(150) legal_representative "NULL"
+        VARCHAR(255) headquarters_address "NULL"
+        VARCHAR(20) switchboard_phone "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    cooperative_members {
+        BIGINT id PK
+        BIGINT cooperative_id FK "uk_cooperative_members_cooperative_id_dni"
+        VARCHAR(8) dni "uk_cooperative_members_cooperative_id_dni"
+        VARCHAR(100) first_name
+        VARCHAR(100) last_name
+        VARCHAR(100) community
+        DATE joined_at
+        BIT(1) active
+        BIGINT user_id "NULL, referencia"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    agronomist_invitations {
+        BIGINT id PK
+        BIGINT cooperative_id FK
+        VARCHAR(150) email
+        VARCHAR(255) invitation_token UK
+        ENUM status
+        DATETIME(6) sent_at
+        BIGINT agronomist_user_id "NULL, referencia"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    agronomist_assignments {
+        BIGINT id PK
+        BIGINT cooperative_id "referencia"
+        BIGINT agronomist_user_id "referencia"
+        BIGINT plot_id "referencia"
+        BIGINT producer_user_id "referencia"
+        DATETIME(6) assigned_at
+        BIT(1) active
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    agronomist_assignment_histories {
+        BIGINT agronomist_assignment_id FK
+        BIGINT agronomist_user_id "referencia"
+        DATETIME(6) assigned_at
+        DATETIME(6) ended_at
+    }
+    field_plots {
+        BIGINT id PK
+    }
+    users {
+        BIGINT id PK
+    }
+    agronomist_assignments ||..o{ agronomist_assignment_histories : "FK agronomist_assignment_id a id"
+    cooperatives ||..o{ agronomist_invitations : "FK cooperative_id a id"
+    cooperatives ||..o{ cooperative_members : "FK cooperative_id a id"
+    users ||..o| profiles : "referencia user_id a id"
+    users ||..o{ cooperatives : "referencia manager_user_id a id"
+    users |o..o{ cooperative_members : "referencia user_id a id"
+    users |o..o{ agronomist_invitations : "referencia agronomist_user_id a id"
+    cooperatives ||..o{ agronomist_assignments : "referencia cooperative_id a id"
+    users ||..o{ agronomist_assignments : "referencia agronomist_user_id a id"
+    field_plots ||..o{ agronomist_assignments : "referencia plot_id a id"
+    users ||..o{ agronomist_assignments : "referencia producer_user_id a id"
+    users ||..o{ agronomist_assignment_histories : "referencia agronomist_user_id a id"
+```
 
 ###### Tabla `profiles`
 
 Datos de contacto de cada usuario. Hay un solo perfil por usuario.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `user_id` | `BIGINT` | **(FK → `users`, otro contexto; UNIQUE)** Cuenta de usuario a la que pertenece el perfil. |
-| `first_name` | `VARCHAR(100)` | Nombres del usuario. |
-| `last_name` | `VARCHAR(100)` | Apellidos del usuario. |
-| `phone_number` | `VARCHAR(20)` | Celular donde recibe las alertas por SMS o WhatsApp. |
-| `photo_url` | `VARCHAR(255)` | Dirección de la foto de perfil. |
-| `preferred_language` | `VARCHAR(2)` | Idioma de la interfaz: `ES` (español) o `EN` (inglés). |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `user_id` | `BIGINT` | No | **(referencia → `users`, IAM; UNIQUE)** Cuenta de usuario a la que pertenece el perfil. Hay un solo perfil por cuenta. |
+| `first_name` | `VARCHAR(100)` | No | Nombres del usuario. |
+| `last_name` | `VARCHAR(100)` | No | Apellidos del usuario. |
+| `phone_number` | `VARCHAR(20)` | Sí | Celular donde recibe las alertas. Puede estar vacío. |
+| `photo_url` | `VARCHAR(255)` | Sí | Dirección de la foto de perfil. Puede estar vacía. |
+| `dni` | `VARCHAR(8)` | Sí | DNI del usuario (8 dígitos). Es opcional y solo lo ve el dueño del perfil. |
+| `preferred_language` | `ENUM` | No | Idioma de la interfaz: `ES` (español) o `EN` (inglés). |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `cooperatives`
 
 Cooperativas registradas, identificadas por su RUC.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `ruc` | `CHAR(11)` | **(UNIQUE)** RUC de la cooperativa (11 dígitos). |
-| `business_name` | `VARCHAR(150)` | Razón social de la cooperativa. |
-| `region` | `VARCHAR(100)` | Región donde trabaja la cooperativa. |
-| `manager_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Directivo que administra la cooperativa en la plataforma. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `ruc` | `VARCHAR(11)` | No | **(UNIQUE)** RUC de la cooperativa (11 dígitos). No se repite. |
+| `business_name` | `VARCHAR(150)` | No | Razón social de la cooperativa. |
+| `region` | `VARCHAR(100)` | No | Región donde trabaja la cooperativa. |
+| `manager_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Directivo que administra la cooperativa en la plataforma. |
+| `institutional_email` | `VARCHAR(150)` | Sí | Correo institucional de la cooperativa. Puede estar vacío. |
+| `legal_representative` | `VARCHAR(150)` | Sí | Representante legal de la cooperativa. Puede estar vacío. |
+| `headquarters_address` | `VARCHAR(255)` | Sí | Dirección de la sede de la cooperativa. Puede estar vacía. |
+| `switchboard_phone` | `VARCHAR(20)` | Sí | Teléfono central de la cooperativa. Puede estar vacío. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `cooperative_members`
 
 Padrón de socios de cada cooperativa. Un mismo DNI no se repite dentro de una cooperativa.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `cooperative_id` | `BIGINT` | **(FK → `cooperatives`)** Cooperativa a la que pertenece el socio. |
-| `dni` | `CHAR(8)` | DNI del socio (8 dígitos). |
-| `first_name` | `VARCHAR(100)` | Nombres del socio. |
-| `last_name` | `VARCHAR(100)` | Apellidos del socio. |
-| `community` | `VARCHAR(100)` | Comunidad o caserío donde vive el socio. |
-| `joined_at` | `DATE` | Fecha en que el socio entró a la cooperativa. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `cooperative_id` | `BIGINT` | No | **(FK → `cooperatives`)** Cooperativa a la que pertenece el socio. |
+| `dni` | `VARCHAR(8)` | No | DNI del socio (8 dígitos). |
+| `first_name` | `VARCHAR(100)` | No | Nombres del socio. |
+| `last_name` | `VARCHAR(100)` | No | Apellidos del socio. |
+| `community` | `VARCHAR(100)` | No | Comunidad o caserío donde vive el socio. |
+| `joined_at` | `DATE` | No | Fecha en que el socio entró a la cooperativa. |
+| `active` | `BIT(1)` | No | Indica si el socio sigue activo en el padrón. |
+| `user_id` | `BIGINT` | Sí | **(referencia → `users`, IAM)** Cuenta del productor vinculada al socio. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
-Restricción única compuesta: `(cooperative_id, dni)`.
+Restricción única compuesta: `(cooperative_id, dni)` (`uk_cooperative_members_cooperative_id_dni`).
 
 ###### Tabla `agronomist_invitations`
 
-Invitaciones que la cooperativa envía por correo a los agrónomos.
+Invitaciones que la cooperativa envía por correo a los agrónomos. Las aceptadas forman el equipo técnico de la cooperativa.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `cooperative_id` | `BIGINT` | **(FK → `cooperatives`)** Cooperativa que envía la invitación. |
-| `email` | `VARCHAR(150)` | Correo del agrónomo invitado. |
-| `invitation_token` | `VARCHAR(255)` | **(UNIQUE)** Código del enlace de invitación que se envía por correo (Brevo). |
-| `status` | `VARCHAR(20)` | Estado de la invitación: `PENDING`, `ACCEPTED` o `EXPIRED`. |
-| `sent_at` | `TIMESTAMP` | Fecha y hora en que se envió la invitación. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `cooperative_id` | `BIGINT` | No | **(FK → `cooperatives`)** Cooperativa que envía la invitación. |
+| `email` | `VARCHAR(150)` | No | Correo del agrónomo invitado. No se invita dos veces el mismo correo a una cooperativa. |
+| `invitation_token` | `VARCHAR(255)` | No | **(UNIQUE)** Código del enlace de invitación que se envía por correo (Brevo). No se repite. |
+| `status` | `ENUM` | No | Estado de la invitación: `PENDING`, `ACCEPTED` o `EXPIRED`. |
+| `sent_at` | `DATETIME(6)` | No | Fecha y hora en que se envió la invitación. |
+| `agronomist_user_id` | `BIGINT` | Sí | **(referencia → `users`, IAM)** Cuenta del agrónomo que aceptó la invitación. Queda vacío mientras la invitación está pendiente. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `agronomist_assignments`
 
 Indica qué agrónomo atiende cada parcela de la cooperativa.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `cooperative_id` | `BIGINT` | **(FK → `cooperatives`)** Cooperativa que hace la asignación. |
-| `agronomist_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Agrónomo que atenderá la parcela. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela que se le asigna al agrónomo. |
-| `assigned_at` | `TIMESTAMP` | Fecha y hora de la asignación. |
-| `active` | `BOOLEAN` | Indica si la asignación sigue vigente. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `cooperative_id` | `BIGINT` | No | **(referencia → `cooperatives`)** Cooperativa que hace la asignación. |
+| `agronomist_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Agrónomo que atiende la parcela. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela que se le asigna al agrónomo. |
+| `producer_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Productor dueño de la parcela. |
+| `assigned_at` | `DATETIME(6)` | No | Fecha y hora de la asignación vigente. |
+| `active` | `BIT(1)` | No | Indica si la asignación sigue vigente. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
+
+###### Tabla `agronomist_assignment_histories`
+
+Historial de agrónomos que atendieron antes una parcela. Se agrega una fila cada vez que la asignación se reasigna.
+
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `agronomist_assignment_id` | `BIGINT` | No | **(FK → `agronomist_assignments`)** Asignación a la que pertenece el registro del historial. |
+| `agronomist_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Agrónomo que atendió la parcela antes de la reasignación. |
+| `assigned_at` | `DATETIME(6)` | No | Fecha y hora en que ese agrónomo recibió la parcela. |
+| `ended_at` | `DATETIME(6)` | No | Fecha y hora en que dejó de atenderla. |
+
+Es una colección de valores de la asignación (`@ElementCollection`), y contiene la clave foránea a la asignación y los atributos del historial. El mapeo genera la tabla sin clave primaria, sin columna de orden y sin auditoría propia.
 
 **Relaciones principales:**
-* `cooperatives` 1 — N `cooperative_members`, `agronomist_invitations` y `agronomist_assignments`.
-* `profiles.user_id`, `cooperatives.manager_user_id` y `agronomist_assignments.agronomist_user_id` → `users` (IAM).
-* `agronomist_assignments.plot_id` → `field_plots` (Field Management).
+* `cooperatives` 1 — N `cooperative_members` y `agronomist_invitations` (claves foráneas declaradas).
+* `agronomist_assignments` 1 — N `agronomist_assignment_histories` (clave foránea declarada).
+* `agronomist_assignments.cooperative_id` → `cooperatives`; las columnas `*_user_id` → `users` (IAM) y `plot_id` → `field_plots` (Field Management), por identificador.
+
 
 #### 4.8.1.3. Subscriptions and Payments Context
 
-Este contexto guarda los planes, la suscripción de cada usuario y los pagos hechos con Niubiz.
+Este contexto guarda los planes, la suscripción de cada usuario y los pagos hechos con Mercado Pago Checkout Pro.
 
-![Database Diagram - Subscriptions and Payments Context](assets/img/chapter-4/database/03-subscriptions-payments-db-diagram.png)
+```mermaid
+erDiagram
+    direction LR
+    plans {
+        BIGINT id PK
+        ENUM code UK
+        DECIMAL monthly_price "DECIMAL(10,2)"
+        DECIMAL annual_price "DECIMAL(10,2)"
+        INTEGER registered_plot_limit
+        INTEGER producer_limit
+        INTEGER supervised_plot_limit
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    subscriptions {
+        BIGINT id PK
+        BIGINT user_id UK "referencia"
+        ENUM plan_code "referencia"
+        ENUM billing_cycle
+        ENUM status
+        DATE start_date
+        DATE end_date
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    payments {
+        BIGINT id PK
+        VARCHAR(50) reference UK
+        BIGINT user_id "referencia"
+        BIGINT subscription_id "NULL, referencia"
+        ENUM plan_code "referencia"
+        ENUM billing_cycle
+        DECIMAL amount "DECIMAL(10,2)"
+        VARCHAR(20) status
+        DATETIME(6) attempted_at
+        VARCHAR(40) provider_payment_id "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    users {
+        BIGINT id PK
+    }
+    users ||..o| subscriptions : "referencia user_id a id"
+    plans ||..o{ subscriptions : "referencia plan_code a code"
+    users ||..o{ payments : "referencia user_id a id"
+    subscriptions |o..o{ payments : "referencia subscription_id a id"
+    plans ||..o{ payments : "referencia plan_code a code"
+```
 
 ###### Tabla `plans`
 
-Catálogo de planes (Semilla, Cooperativa Pro y Asesor Técnico) con su precio y su cupo de parcelas.
+Catálogo de planes (Semilla, Cooperativa Pro y Asesor Técnico) con su precio y sus límites.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `code` | `VARCHAR(30)` | **(UNIQUE)** Código del plan: `SEED`, `COOPERATIVE_PRO` o `TECHNICAL_ADVISOR`. |
-| `name` | `VARCHAR(100)` | Nombre comercial del plan (Semilla, Cooperativa Pro o Asesor Técnico). |
-| `monthly_price_amount` | `DECIMAL(10,2)` | Precio del plan con pago mensual. |
-| `annual_price_amount` | `DECIMAL(10,2)` | Precio del plan con pago anual. |
-| `currency` | `CHAR(3)` | Moneda de los precios (por defecto `PEN`). |
-| `plot_quota` | `INT` | Cantidad máxima de parcelas que permite el plan. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `code` | `ENUM` | No | **(UNIQUE)** Código del plan: `SEED`, `COOPERATIVE_PRO` o `TECHNICAL_ADVISOR`. No se repite. |
+| `monthly_price` | `DECIMAL(10,2)` | No | Precio del plan con pago mensual, en soles (PEN). |
+| `annual_price` | `DECIMAL(10,2)` | No | Precio del plan con pago anual, en soles (PEN). |
+| `registered_plot_limit` | `INTEGER` | No | Cantidad máxima de parcelas que el usuario puede registrar con el plan. |
+| `producer_limit` | `INTEGER` | No | Cantidad máxima de productores (socios) que permite el plan. |
+| `supervised_plot_limit` | `INTEGER` | No | Cantidad máxima de parcelas que un agrónomo puede supervisar con el plan. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `subscriptions`
 
-Suscripción vigente de cada usuario. Hay una sola suscripción por usuario.
+Suscripción vigente de cada usuario, con su periodo de acceso pagado. Hay una sola suscripción por usuario.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `user_id` | `BIGINT` | **(FK → `users`, otro contexto; UNIQUE)** Usuario dueño de la suscripción. Cada usuario tiene una sola. |
-| `plan_id` | `BIGINT` | **(FK → `plans`)** Plan contratado. |
-| `status` | `VARCHAR(20)` | Estado de la suscripción: `ACTIVE` o `CANCELLED`. |
-| `billing_cycle` | `VARCHAR(10)` | Frecuencia de cobro: `MONTHLY` o `ANNUAL`. |
-| `start_date` | `DATE` | Fecha de inicio del periodo vigente. |
-| `end_date` | `DATE` | Fecha de fin del periodo pagado vigente. |
-| `auto_renew` | `BOOLEAN` | Indica si la suscripción se renueva sola al terminar el periodo. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `user_id` | `BIGINT` | No | **(referencia → `users`, IAM; UNIQUE)** Usuario dueño de la suscripción. Cada usuario tiene una sola. |
+| `plan_code` | `ENUM` | No | **(referencia → `plans`)** Plan contratado (`SEED`, `COOPERATIVE_PRO` o `TECHNICAL_ADVISOR`). Se guarda el código, no el `id` del plan. |
+| `billing_cycle` | `ENUM` | No | Frecuencia de cobro: `MONTHLY` o `ANNUAL`. |
+| `status` | `ENUM` | No | Estado de la suscripción: `ACTIVE` o `CANCELLED`. |
+| `start_date` | `DATE` | No | Fecha de inicio del periodo vigente. |
+| `end_date` | `DATE` | No | Fecha de fin del periodo pagado vigente. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `payments`
 
-Pagos de cada suscripción con el token de transacción que devuelve Niubiz.
+Intentos de pago de un plan con su resultado y el precio cotizado. El pago se confirma en el servidor leyéndolo de Mercado Pago.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `subscription_id` | `BIGINT` | **(FK → `subscriptions`)** Suscripción a la que corresponde el pago. |
-| `amount` | `DECIMAL(10,2)` | Monto cobrado. |
-| `currency` | `CHAR(3)` | Moneda del cobro (por defecto `PEN`). |
-| `transaction_token` | `VARCHAR(255)` | **(UNIQUE)** Token de la transacción que devuelve Niubiz. No se repite, así el webhook no registra dos veces el mismo pago. |
-| `status` | `VARCHAR(20)` | Estado del pago: `PENDING`, `COMPLETED` o `REJECTED`. |
-| `paid_at` | `TIMESTAMP` | Fecha y hora en que Niubiz confirmó el pago. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `reference` | `VARCHAR(50)` | No | **(UNIQUE)** Referencia propia del pago, que se envía a Mercado Pago. No se repite. |
+| `user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Usuario que paga. |
+| `subscription_id` | `BIGINT` | Sí | **(referencia → `subscriptions`)** Suscripción que activó el pago. Queda vacío mientras el pago no se confirma. |
+| `plan_code` | `ENUM` | No | **(referencia → `plans`)** Plan que se paga: `SEED`, `COOPERATIVE_PRO` o `TECHNICAL_ADVISOR`. |
+| `billing_cycle` | `ENUM` | No | Frecuencia de cobro: `MONTHLY` o `ANNUAL`. |
+| `amount` | `DECIMAL(10,2)` | No | Monto cotizado y cobrado, en soles (PEN). |
+| `status` | `VARCHAR(20)` | No | Estado del pago: `PENDING`, `COMPLETED` o `REJECTED`. Es texto y no `ENUM` para poder agregar estados sin cambiar la columna. |
+| `attempted_at` | `DATETIME(6)` | No | Fecha y hora en que se inició el pago. |
+| `provider_payment_id` | `VARCHAR(40)` | Sí | Identificador del pago en Mercado Pago. Queda vacío en los pagos de demostración. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 **Relaciones principales:**
-* `plans` 1 — N `subscriptions`: varios usuarios pueden tener el mismo plan.
-* `subscriptions` 1 — N `payments`: una suscripción acumula sus pagos.
-* `subscriptions.user_id` → `users` (IAM).
+* `plans` 1 — N `subscriptions` y `payments`: se relacionan por el código del plan (`plan_code`), sin clave foránea.
+* `subscriptions` 1 — N `payments`: una suscripción acumula los pagos que la activaron (`payments.subscription_id`, por identificador).
+* `subscriptions.user_id` y `payments.user_id` → `users` (IAM).
+
 
 #### 4.8.1.4. Field Management Context
 
-Este contexto guarda las parcelas con su polígono GPS, las campañas agrícolas y el libro de costos de cada campaña.
+Este contexto (`farming` en el código) guarda las parcelas con su polígono GPS, las campañas agrícolas y el libro de costos de cada campaña.
 
-![Database Diagram - Field Management Context](assets/img/chapter-4/database/04-field-management-db-diagram.png)
+```mermaid
+erDiagram
+    direction LR
+    field_plots {
+        BIGINT id PK
+        BIGINT owner_user_id "uk_owner_user_id_name, referencia"
+        BIGINT cooperative_id "NULL, referencia"
+        BIGINT cooperative_member_id "NULL, referencia"
+        VARCHAR(100) name "uk_owner_user_id_name"
+        VARCHAR(150) region
+        ENUM status
+        DECIMAL area_hectares "DECIMAL(10,2)"
+        VARCHAR(255) agro_monitoring_polygon_id "NULL"
+        TEXT boundary "NULL"
+        DECIMAL soil_ph "DECIMAL(4,2), NULL"
+        ENUM soil_texture "NULL"
+        DECIMAL soil_organic_matter_percentage "DECIMAL(5,2), NULL"
+        DATE soil_recorded_at "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    crop_campaigns {
+        BIGINT id PK
+        BIGINT plot_id "referencia"
+        VARCHAR(10) season
+        ENUM crop_type
+        VARCHAR(60) seed_variety
+        BIT(1) seed_variety_custom
+        DATE sowing_date "NULL"
+        ENUM status
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    campaign_ledgers {
+        BIGINT id PK
+        BIGINT crop_campaign_id UK "referencia"
+        ENUM yield_unit
+        DECIMAL expected_yield "DECIMAL(12,2), NULL"
+        DECIMAL actual_yield "DECIMAL(12,2), NULL"
+        BIT(1) frozen
+        VARCHAR(3) currency
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    expense_entries {
+        BIGINT id PK
+        BIGINT campaign_ledger_id FK
+        ENUM category
+        VARCHAR(120) description
+        DECIMAL quantity "DECIMAL(12,2)"
+        DECIMAL unit_price "DECIMAL(12,2)"
+        VARCHAR(3) unit_price_currency
+        DATE expense_date
+        VARCHAR(255) notes "NULL"
+        VARCHAR(64) client_sync_id "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    cooperative_members {
+        BIGINT id PK
+    }
+    cooperatives {
+        BIGINT id PK
+    }
+    users {
+        BIGINT id PK
+    }
+    campaign_ledgers ||..o{ expense_entries : "FK campaign_ledger_id a id"
+    users ||..o{ field_plots : "referencia owner_user_id a id"
+    cooperatives |o..o{ field_plots : "referencia cooperative_id a id"
+    cooperative_members |o..o{ field_plots : "referencia cooperative_member_id a id"
+    field_plots ||..o{ crop_campaigns : "referencia plot_id a id"
+    crop_campaigns ||..o| campaign_ledgers : "referencia crop_campaign_id a id"
+```
 
 ###### Tabla `field_plots`
 
-Parcelas registradas. El análisis de suelo (value object `SoilBaseline`) se guarda en las columnas `soil_*`.
+Parcelas registradas. El polígono GPS se guarda como texto en `boundary` y el análisis de suelo (value object `SoilBaseline`) en las columnas `soil_*`.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `owner_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Productor dueño de la parcela. |
-| `name` | `VARCHAR(100)` | Nombre que el productor le da a la parcela. |
-| `region` | `VARCHAR(100)` | Región donde está la parcela. |
-| `area_hectares` | `DECIMAL(10,4)` | Área calculada a partir del polígono, en hectáreas. |
-| `status` | `VARCHAR(20)` | Estado de la parcela: `WITHOUT_POLYGON` (sin polígono) o `ACTIVE_MONITORING` (con monitoreo satelital). |
-| `agromonitoring_polygon_id` | `VARCHAR(50)` | Identificador del polígono registrado en AgroMonitoring. |
-| `soil_ph` | `DECIMAL(4,2)` | pH del suelo según el análisis inicial. |
-| `soil_texture` | `VARCHAR(50)` | Textura del suelo (por ejemplo, franco o arcilloso). |
-| `soil_organic_matter_percentage` | `DECIMAL(5,2)` | Porcentaje de materia orgánica del suelo. |
-| `soil_recorded_at` | `DATE` | Fecha del análisis de suelo. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `owner_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Productor dueño de la parcela. |
+| `cooperative_id` | `BIGINT` | Sí | **(referencia → `cooperatives`, Profiles)** Cooperativa a la que pertenece la parcela. Queda vacío si el productor es independiente. No cambia después de crearse. |
+| `cooperative_member_id` | `BIGINT` | Sí | **(referencia → `cooperative_members`, Profiles)** Socio de la cooperativa dueño de la parcela. Queda vacío si el productor es independiente. No cambia después de crearse. |
+| `name` | `VARCHAR(100)` | No | Nombre que el productor le da a la parcela. No se repite entre las parcelas del mismo productor. |
+| `region` | `VARCHAR(150)` | No | Región donde está la parcela. |
+| `status` | `ENUM` | No | Estado de la parcela: `WITHOUT_POLYGON` (sin polígono) o `ACTIVE_MONITORING` (con monitoreo satelital). |
+| `area_hectares` | `DECIMAL(10,2)` | No | Área calculada a partir del polígono, en hectáreas. |
+| `agro_monitoring_polygon_id` | `VARCHAR(255)` | Sí | Identificador del polígono registrado en AgroMonitoring. Queda vacío hasta que se dibuja el polígono. |
+| `boundary` | `TEXT` | Sí | Vértices del polígono GPS en orden, como texto: pares `latitud,longitud` separados por `;`. Queda vacío hasta que se dibuja el polígono. |
+| `soil_ph` | `DECIMAL(4,2)` | Sí | pH del suelo según el análisis inicial. Queda vacío hasta que se registra. |
+| `soil_texture` | `ENUM` | Sí | Textura del suelo: `SANDY`, `LOAMY`, `CLAY`, `SILTY`, `SANDY_LOAM` o `CLAY_LOAM`. |
+| `soil_organic_matter_percentage` | `DECIMAL(5,2)` | Sí | Porcentaje de materia orgánica del suelo. |
+| `soil_recorded_at` | `DATE` | Sí | Fecha del análisis de suelo. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
-###### Tabla `plot_coordinates`
-
-Vértices del polígono GPS de cada parcela, en orden.
-
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `field_plot_id` | `BIGINT` | **(FK → `field_plots`)** Parcela a la que pertenece el vértice. |
-| `vertex_order` | `INT` | Posición del vértice dentro del polígono. |
-| `latitude` | `DECIMAL(10,8)` | Latitud GPS del vértice. |
-| `longitude` | `DECIMAL(11,8)` | Longitud GPS del vértice. |
-
-Restricción única compuesta: `(field_plot_id, vertex_order)`.
+Restricción única compuesta: `(owner_user_id, name)` (`uk_owner_user_id_name`).
 
 ###### Tabla `crop_campaigns`
 
 Campañas agrícolas de cada parcela, con el cultivo, la variedad y la fecha de siembra.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `field_plot_id` | `BIGINT` | **(FK → `field_plots`)** Parcela donde se hace la campaña. |
-| `season` | `VARCHAR(20)` | Temporada agrícola (por ejemplo, 2026-A). |
-| `crop_type` | `VARCHAR(20)` | Cultivo: `ANDEAN_POTATO` (papa andina) o `SPECIALTY_COFFEE` (café de especialidad). |
-| `seed_variety_name` | `VARCHAR(100)` | Variedad sembrada. |
-| `seed_variety_custom` | `BOOLEAN` | Indica si la variedad la escribió el productor porque no estaba en la lista. |
-| `sowing_date` | `DATE` | Fecha de siembra. Al registrarla se programa el monitoreo satelital. |
-| `status` | `VARCHAR(20)` | Estado de la campaña: `IN_PROGRESS` o `FINISHED`. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`)** Parcela donde se hace la campaña. |
+| `season` | `VARCHAR(10)` | No | Temporada agrícola (por ejemplo, 2026-A). |
+| `crop_type` | `ENUM` | No | Cultivo: `ANDEAN_POTATO` (papa andina) o `SPECIALTY_COFFEE` (café de especialidad). |
+| `seed_variety` | `VARCHAR(60)` | No | Variedad sembrada. |
+| `seed_variety_custom` | `BIT(1)` | No | Indica si la variedad la escribió el productor porque no estaba en la lista. |
+| `sowing_date` | `DATE` | Sí | Fecha de siembra. Al registrarla se programa el monitoreo satelital. Puede estar vacía. |
+| `status` | `ENUM` | No | Estado de la campaña: `IN_PROGRESS` o `FINISHED`. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `campaign_ledgers`
 
-Libro de costos de cada campaña, con el rendimiento esperado y el real.
+Libro de costos de cada campaña, con el rendimiento esperado y el real. Se abre solo cuando empieza la campaña y se congela cuando termina.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `crop_campaign_id` | `BIGINT` | **(FK → `crop_campaigns`; UNIQUE)** Campaña a la que pertenece el libro de costos. Cada campaña tiene uno solo. |
-| `expected_yield_quantity` | `DECIMAL(10,2)` | Rendimiento que el productor espera cosechar. |
-| `expected_yield_unit` | `VARCHAR(10)` | Unidad del rendimiento esperado: `SACK` (saco) o `QUINTAL`. |
-| `actual_yield_quantity` | `DECIMAL(10,2)` | Rendimiento real, que se registra cuando se pesa el lote en el acopio. |
-| `actual_yield_unit` | `VARCHAR(10)` | Unidad del rendimiento real: `SACK` o `QUINTAL`. |
-| `frozen` | `BOOLEAN` | Indica si el libro está cerrado y ya no acepta gastos. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `crop_campaign_id` | `BIGINT` | No | **(referencia → `crop_campaigns`; UNIQUE)** Campaña a la que pertenece el libro de costos. Cada campaña tiene uno solo. |
+| `yield_unit` | `ENUM` | No | Unidad del rendimiento: `SACK` (saco, para papa) o `QUINTAL` (para café). |
+| `expected_yield` | `DECIMAL(12,2)` | Sí | Rendimiento que el productor espera cosechar, en la unidad `yield_unit`. Puede estar vacío. |
+| `actual_yield` | `DECIMAL(12,2)` | Sí | Rendimiento real, en la unidad `yield_unit`. Puede estar vacío hasta que se registra. |
+| `frozen` | `BIT(1)` | No | Indica si el libro está cerrado y ya no acepta gastos. |
+| `currency` | `VARCHAR(3)` | No | Moneda de los gastos del libro (por ejemplo, `PEN`). |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `expense_entries`
 
-Gastos del libro de costos: insumos, jornales y flete. `client_sync_id` evita duplicar los gastos registrados sin conexión.
+Gastos del libro de costos: insumos, jornales y flete. `client_sync_id` identifica los gastos registrados sin conexión.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `campaign_ledger_id` | `BIGINT` | **(FK → `campaign_ledgers`)** Libro de costos al que pertenece el gasto. |
-| `category` | `VARCHAR(10)` | Tipo de gasto: `INPUTS` (insumos), `LABOR` (jornales) o `FREIGHT` (flete). |
-| `description` | `VARCHAR(255)` | Detalle del gasto (por ejemplo, el nombre del insumo). |
-| `quantity` | `DECIMAL(10,2)` | Cantidad comprada o número de jornales. |
-| `unit_price_amount` | `DECIMAL(10,2)` | Precio por unidad. |
-| `currency` | `CHAR(3)` | Moneda del gasto (por defecto `PEN`). |
-| `expense_date` | `DATE` | Fecha en que se hizo el gasto. |
-| `notes` | `VARCHAR(255)` | Notas adicionales del productor. |
-| `client_sync_id` | `CHAR(36)` | **(UNIQUE)** Código generado en el celular cuando el gasto se registra sin conexión. No se repite, así el gasto no se duplica al sincronizar. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `campaign_ledger_id` | `BIGINT` | No | **(FK → `campaign_ledgers`)** Libro de costos al que pertenece el gasto. |
+| `category` | `ENUM` | No | Tipo de gasto: `INPUTS` (insumos), `LABOR` (jornales) o `FREIGHT` (flete). |
+| `description` | `VARCHAR(120)` | No | Detalle del gasto (por ejemplo, el nombre del insumo). |
+| `quantity` | `DECIMAL(12,2)` | No | Cantidad comprada o número de jornales. |
+| `unit_price` | `DECIMAL(12,2)` | No | Precio por unidad (parte `amount` del value object `Money`). |
+| `unit_price_currency` | `VARCHAR(3)` | No | Moneda del precio unitario (parte `currency` del value object `Money`). |
+| `expense_date` | `DATE` | No | Fecha en que se hizo el gasto. |
+| `notes` | `VARCHAR(255)` | Sí | Notas adicionales del productor. Pueden estar vacías. |
+| `client_sync_id` | `VARCHAR(64)` | Sí | Identificador generado al registrar un gasto sin conexión. El agregado evita duplicados por identificador dentro del libro. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 **Relaciones principales:**
-* `field_plots` 1 — N `plot_coordinates` y `crop_campaigns`.
-* `crop_campaigns` 1 — 1 `campaign_ledgers` 1 — N `expense_entries`.
-* `field_plots.owner_user_id` → `users` (IAM).
+* `campaign_ledgers` 1 — N `expense_entries` (clave foránea declarada).
+* `crop_campaigns.plot_id` → `field_plots` y `campaign_ledgers.crop_campaign_id` → `crop_campaigns` (1 — 1), por identificador.
+* `field_plots.owner_user_id` → `users` (IAM); `field_plots.cooperative_id` y `cooperative_member_id` → `cooperatives` y `cooperative_members` (Profiles).
+* El polígono no tiene tabla propia: sus vértices se guardan en `field_plots.boundary`.
+
 
 #### 4.8.1.5. Crop Health Context
 
-Este contexto guarda las observaciones satelitales, el pronóstico del clima, las alertas y la asesoría del agrónomo.
+Este contexto guarda las observaciones satelitales, el pronóstico del clima, las alertas, los boletines regionales y la asesoría del agrónomo (reportes de plaga, visitas y recetas).
 
-![Database Diagram - Crop Health Context](assets/img/chapter-4/database/05-crop-health-db-diagram.png)
+```mermaid
+erDiagram
+    direction LR
+    satellite_observations {
+        BIGINT id PK
+        BIGINT plot_id "referencia"
+        DATETIME(6) captured_at
+        TEXT source
+        FLOAT(53) ndvi_mean "NULL"
+        FLOAT(53) ndwi_mean "NULL"
+        FLOAT(53) cloud_coverage_percent
+        FLOAT(53) surface_temp_kelvin "NULL"
+        VARCHAR(32) import_key UK "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    climate_forecasts {
+        BIGINT id PK
+        TEXT region
+        FLOAT(53) temperature_celsius
+        FLOAT(53) rain_chance
+        DATETIME(6) forecast_date
+        TEXT source
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    agroclimatic_alerts {
+        BIGINT id PK
+        TEXT title
+        TEXT description
+        ENUM severity
+        TEXT region
+        DATETIME(6) issued_at
+        TEXT source
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    regional_bulletins {
+        BIGINT id PK
+        BIGINT agronomist_id "referencia"
+        TEXT region
+        TEXT title
+        TEXT content
+        DATETIME(6) published_at
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    pest_reports {
+        BIGINT id PK
+        BIGINT plot_id "referencia"
+        BIGINT reporter_id "referencia"
+        TEXT description
+        ENUM severity
+        ENUM status
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    field_inspections {
+        BIGINT id PK
+        BIGINT pest_report_id UK "referencia"
+        BIGINT plot_id "referencia"
+        BIGINT agronomist_id "referencia"
+        DATETIME(6) scheduled_at
+        ENUM status
+        TEXT findings "NULL"
+        DATETIME(6) completed_at "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    technical_prescriptions {
+        BIGINT id PK
+        BIGINT pest_report_id UK "referencia"
+        BIGINT plot_id "referencia"
+        BIGINT agronomist_id "referencia"
+        TEXT product
+        TEXT dosage
+        TEXT instructions
+        DATE application_date
+        ENUM status
+        DATETIME(6) applied_at "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    field_plots {
+        BIGINT id PK
+    }
+    users {
+        BIGINT id PK
+    }
+    field_plots ||..o{ satellite_observations : "referencia plot_id a id"
+    users ||..o{ regional_bulletins : "referencia agronomist_id a id"
+    field_plots ||..o{ pest_reports : "referencia plot_id a id"
+    users ||..o{ pest_reports : "referencia reporter_id a id"
+    pest_reports ||..o| field_inspections : "referencia pest_report_id a id"
+    field_plots ||..o{ field_inspections : "referencia plot_id a id"
+    users ||..o{ field_inspections : "referencia agronomist_id a id"
+    pest_reports ||..o| technical_prescriptions : "referencia pest_report_id a id"
+    field_plots ||..o{ technical_prescriptions : "referencia plot_id a id"
+    users ||..o{ technical_prescriptions : "referencia agronomist_id a id"
+```
 
 ###### Tabla `satellite_observations`
 
-Imágenes de AgroMonitoring con sus índices NDVI y NDWI. Las imágenes con mucha nubosidad se marcan como descartadas.
+Imágenes de AgroMonitoring con sus índices NDVI y NDWI. `import_key` evita importar dos veces la misma imagen.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela observada. |
-| `polygon_id` | `VARCHAR(50)` | Identificador del polígono en AgroMonitoring. |
-| `captured_at` | `TIMESTAMP` | Fecha y hora en que el satélite tomó la imagen. |
-| `source` | `VARCHAR(15)` | Satélite de origen: `SENTINEL_2` o `LANDSAT_8`. |
-| `cloud_coverage` | `DECIMAL(5,2)` | Porcentaje de nubes en la imagen. |
-| `ndvi` | `DECIMAL(5,4)` | Índice de vigor de la vegetación (NDVI). |
-| `ndwi` | `DECIMAL(5,4)` | Índice de agua en la vegetación (NDWI). |
-| `discarded` | `BOOLEAN` | Indica si la imagen se descartó por tener demasiadas nubes. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela observada. |
+| `captured_at` | `DATETIME(6)` | No | Fecha y hora en que el satélite tomó la imagen. |
+| `source` | `TEXT` | No | Satélite o fuente de origen de la imagen. |
+| `ndvi_mean` | `FLOAT(53)` | Sí | Índice de vigor de la vegetación (NDVI) promedio de la parcela. Puede estar vacío. |
+| `ndwi_mean` | `FLOAT(53)` | Sí | Índice de agua en la vegetación (NDWI) promedio de la parcela. Puede estar vacío. |
+| `cloud_coverage_percent` | `FLOAT(53)` | No | Porcentaje de nubes en la imagen. |
+| `surface_temp_kelvin` | `FLOAT(53)` | Sí | Temperatura de la superficie, en kelvin. Puede estar vacía. |
+| `import_key` | `VARCHAR(32)` | Sí | **(UNIQUE)** Clave que evita importar dos veces la misma observación cuando se informa. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `climate_forecasts`
 
-Pronóstico diario de cada parcela. Solo hay un pronóstico por parcela y fecha.
+Pronóstico diario de cada región, importado de AgroMonitoring (5 días).
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela a la que corresponde el pronóstico. |
-| `forecast_date` | `DATE` | Día pronosticado. |
-| `min_celsius` | `DECIMAL(5,2)` | Temperatura mínima esperada, en °C. Sirve para detectar riesgo de helada. |
-| `max_celsius` | `DECIMAL(5,2)` | Temperatura máxima esperada, en °C. |
-| `precipitation_mm` | `DECIMAL(6,2)` | Lluvia esperada, en milímetros. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
-
-Restricción única compuesta: `(plot_id, forecast_date)`.
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `region` | `TEXT` | No | Región a la que corresponde el pronóstico. |
+| `temperature_celsius` | `FLOAT(53)` | No | Temperatura promedio esperada, en °C. |
+| `rain_chance` | `FLOAT(53)` | No | Probabilidad de lluvia, en porcentaje. |
+| `forecast_date` | `DATETIME(6)` | No | Día pronosticado. |
+| `source` | `TEXT` | No | Fuente del pronóstico. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `agroclimatic_alerts`
 
-Alertas por anomalía de vegetación, estrés hídrico o riesgo de helada.
+Alertas agroclimáticas por región. Las graves (`HIGH` y `CRITICAL`) también se envían por correo a los productores con parcelas en la región.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela afectada. |
-| `type` | `VARCHAR(20)` | Tipo de alerta: `VEGETATION_ANOMALY`, `WATER_STRESS` o `FROST_RISK`. |
-| `severity` | `VARCHAR(10)` | Gravedad: `LOW`, `MEDIUM` o `CRITICAL`. |
-| `status` | `VARCHAR(10)` | Estado: `ACTIVE` o `MITIGATED`. |
-| `raised_at` | `TIMESTAMP` | Fecha y hora en que se generó la alerta. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
-
-###### Tabla `action_steps`
-
-Pasos del plan de acción de cada alerta.
-
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `agroclimatic_alert_id` | `BIGINT` | **(FK → `agroclimatic_alerts`)** Alerta a la que pertenece el paso. |
-| `description` | `VARCHAR(255)` | Acción que debe hacer el productor (por ejemplo, regar o cubrir el cultivo). |
-| `scheduled_at` | `TIMESTAMP` | Fecha y hora en que se debe hacer la acción. |
-| `completed` | `BOOLEAN` | Indica si el productor ya hizo la acción. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `title` | `TEXT` | No | Título de la alerta. |
+| `description` | `TEXT` | No | Descripción de la situación y de qué hacer. |
+| `severity` | `ENUM` | No | Gravedad: `LOW`, `MEDIUM`, `HIGH` o `CRITICAL`. |
+| `region` | `TEXT` | No | Región afectada. |
+| `issued_at` | `DATETIME(6)` | No | Fecha y hora en que se emitió la alerta. |
+| `source` | `TEXT` | No | Origen de la alerta (por ejemplo, servicio meteorológico o sistema interno). |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `regional_bulletins`
 
 Boletines preventivos que el agrónomo emite para una región.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `agronomist_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Agrónomo que emite el boletín. |
-| `region` | `VARCHAR(100)` | Región a la que va dirigido el boletín. |
-| `title` | `VARCHAR(150)` | Título del boletín. |
-| `preventive_measures` | `TEXT` | Medidas preventivas que recomienda el agrónomo. |
-| `issued_at` | `TIMESTAMP` | Fecha y hora de publicación. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `agronomist_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Agrónomo que emite el boletín. |
+| `region` | `TEXT` | No | Región a la que va dirigido el boletín. |
+| `title` | `TEXT` | No | Título del boletín. |
+| `content` | `TEXT` | No | Contenido del boletín, con las medidas preventivas que recomienda el agrónomo. |
+| `published_at` | `DATETIME(6)` | No | Fecha y hora de publicación. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `pest_reports`
 
-Reportes de plaga con foto. `farmer_user_id` es quien reporta y `assigned_agronomist_user_id` es el agrónomo que lo revisa; las dos columnas apuntan a `users`. `client_sync_id` evita duplicar los reportes hechos sin conexión.
+Reportes de plaga que hace el productor sobre una parcela.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela donde se encontró la plaga. |
-| `farmer_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Productor que hace el reporte. |
-| `assigned_agronomist_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Agrónomo que revisa el reporte. Puede estar vacío hasta que se asigne. |
-| `photo_url` | `VARCHAR(255)` | Dirección de la foto de la plaga. |
-| `photo_uploaded_at` | `TIMESTAMP` | Fecha y hora en que se subió la foto. |
-| `comments` | `VARCHAR(500)` | Comentarios del productor sobre lo que observó. |
-| `damage_assessment` | `VARCHAR(500)` | Evaluación del daño hecha por el agrónomo. |
-| `status` | `VARCHAR(15)` | Estado del reporte: `SUBMITTED`, `UNDER_REVIEW`, `PRESCRIBED`, `IN_FOLLOW_UP`, `RESOLVED` o `REOPENED`. |
-| `client_sync_id` | `CHAR(36)` | **(UNIQUE)** Código generado en el celular cuando el reporte se hace sin conexión. No se repite, así el reporte no se duplica al sincronizar. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela donde se encontró la plaga. |
+| `reporter_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Productor que hace el reporte. |
+| `description` | `TEXT` | No | Lo que el productor observó. |
+| `severity` | `ENUM` | No | Gravedad: `LOW`, `MEDIUM`, `HIGH` o `SEVERE`. |
+| `status` | `ENUM` | No | Estado del reporte: `PENDING`, `INSPECTED` o `RESOLVED`. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `field_inspections`
 
-Visitas de campo programadas a partir de un reporte de plaga.
+Visita de campo programada a partir de un reporte de plaga. Hay como máximo una por reporte.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `pest_report_id` | `BIGINT` | **(FK → `pest_reports`)** Reporte de plaga que origina la visita. |
-| `agronomist_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Agrónomo que hace la visita. |
-| `scheduled_at` | `TIMESTAMP` | Fecha y hora programada de la visita. |
-| `completed_at` | `TIMESTAMP` | Fecha y hora en que se terminó la visita. |
-| `findings` | `VARCHAR(500)` | Lo que encontró el agrónomo en la parcela. |
-| `status` | `VARCHAR(10)` | Estado: `SCHEDULED` o `COMPLETED`. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `pest_report_id` | `BIGINT` | No | **(referencia → `pest_reports`; UNIQUE)** Reporte de plaga que origina la visita. Cada reporte tiene como máximo una visita. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela que se visita. |
+| `agronomist_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Agrónomo que hace la visita. |
+| `scheduled_at` | `DATETIME(6)` | No | Fecha y hora programada de la visita. |
+| `status` | `ENUM` | No | Estado: `SCHEDULED` o `COMPLETED`. |
+| `findings` | `TEXT` | Sí | Lo que encontró el agrónomo en la parcela. Queda vacío hasta completar la visita. |
+| `completed_at` | `DATETIME(6)` | Sí | Fecha y hora en que se terminó la visita. Queda vacía hasta completarla. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `technical_prescriptions`
 
 Receta técnica emitida para un reporte de plaga. Hay como máximo una por reporte.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `pest_report_id` | `BIGINT` | **(FK → `pest_reports`; UNIQUE)** Reporte de plaga que se trata. Cada reporte tiene como máximo una receta. |
-| `agronomist_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Agrónomo que emite la receta. |
-| `product` | `VARCHAR(150)` | Producto recomendado. |
-| `dosage_quantity` | `DECIMAL(10,2)` | Cantidad del producto por aplicación. |
-| `dosage_unit` | `VARCHAR(20)` | Unidad de la dosis (por ejemplo, ml o g). |
-| `dosage_per` | `VARCHAR(20)` | Base de la dosis (por ejemplo, por litro o por mochila). |
-| `frequency` | `VARCHAR(100)` | Cada cuánto se aplica el producto. |
-| `waiting_period_days` | `INT` | Días que se deben esperar antes de cosechar. |
-| `status` | `VARCHAR(20)` | Estado: `PENDING_APPLICATION`, `APPLIED` o `EVALUATED`. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `pest_report_id` | `BIGINT` | No | **(referencia → `pest_reports`; UNIQUE)** Reporte de plaga que se trata. Cada reporte tiene como máximo una receta. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela que se trata. |
+| `agronomist_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Agrónomo que emite la receta. |
+| `product` | `TEXT` | No | Producto recomendado. |
+| `dosage` | `TEXT` | No | Dosis recomendada. |
+| `instructions` | `TEXT` | No | Instrucciones de aplicación. |
+| `application_date` | `DATE` | No | Fecha prevista de aplicación. |
+| `status` | `ENUM` | No | Estado: `ISSUED` (emitida) o `APPLIED` (aplicada). |
+| `applied_at` | `DATETIME(6)` | Sí | Fecha y hora en que el productor registró la aplicación. Queda vacía hasta entonces. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 **Relaciones principales:**
-* `agroclimatic_alerts` 1 — N `action_steps`.
-* `pest_reports` 1 — N `field_inspections` y 1 — 0..1 `technical_prescriptions`.
-* `plot_id` → `field_plots` (Field Management) y las columnas `*_user_id` → `users` (IAM).
+* Las tablas de este contexto no declaran claves foráneas: se relacionan por identificador.
+* `pest_reports` 1 — 0..1 `field_inspections` y 1 — 0..1 `technical_prescriptions` (por `pest_report_id`, único en cada una).
+* `plot_id` → `field_plots` (Field Management) y `reporter_id` / `agronomist_id` → `users` (IAM).
+* Las alertas agroclimáticas y los pronósticos se guardan por región, no por parcela.
+
 
 #### 4.8.1.6. Harvest Certification Context
 
-Este contexto guarda los lotes que llegan al acopio, su calificación de calidad y los certificados con código QR.
+Este contexto guarda los lotes que llegan al acopio con su muestra y calificación de calidad, y los certificados con código QR.
 
-![Database Diagram - Harvest Certification Context](assets/img/chapter-4/database/06-harvest-certification-db-diagram.png)
+```mermaid
+erDiagram
+    direction LR
+    harvest_batches {
+        BIGINT id PK
+        VARCHAR(40) batch_code UK
+        BIGINT cooperative_id "referencia"
+        BIGINT member_id "referencia"
+        BIGINT plot_id "referencia"
+        ENUM crop_type
+        DATE harvested_on
+        DATETIME(6) registered_at
+        ENUM status
+        DECIMAL net_weight_kg "DECIMAL(12,3), NULL"
+        VARCHAR(40) sample_identifier "NULL"
+        DECIMAL sample_weight_kg "DECIMAL(12,3), NULL"
+        DECIMAL first_caliber_percentage "DECIMAL(5,2), NULL"
+        DECIMAL second_caliber_percentage "DECIMAL(5,2), NULL"
+        DECIMAL third_caliber_percentage "DECIMAL(5,2), NULL"
+        DECIMAL pest_damage_percentage "DECIMAL(5,2), NULL"
+        DECIMAL coffee_cupping_score "DECIMAL(5,2), NULL"
+        BIT(1) coffee_ferment_defect
+        DECIMAL quality_score "DECIMAL(5,2), NULL"
+        ENUM quality_category "NULL"
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    quality_certificates {
+        BIGINT id PK
+        VARCHAR(40) certificate_number UK
+        BIGINT harvest_batch_id UK "referencia"
+        ENUM quality_category
+        VARCHAR(64) certificate_hash
+        BIGINT issued_by_user_id "referencia"
+        DATETIME(6) issued_at
+        ENUM status
+        DATETIME(6) created_at
+        DATETIME(6) updated_at
+    }
+    cooperative_members {
+        BIGINT id PK
+    }
+    cooperatives {
+        BIGINT id PK
+    }
+    field_plots {
+        BIGINT id PK
+    }
+    users {
+        BIGINT id PK
+    }
+    cooperatives ||..o{ harvest_batches : "referencia cooperative_id a id"
+    cooperative_members ||..o{ harvest_batches : "referencia member_id a id"
+    field_plots ||..o{ harvest_batches : "referencia plot_id a id"
+    harvest_batches ||..o| quality_certificates : "referencia harvest_batch_id a id"
+    users ||..o{ quality_certificates : "referencia issued_by_user_id a id"
+```
 
 ###### Tabla `harvest_batches`
 
-Lotes de cosecha. El peso, los calibres de papa y la catación de café (value objects) se guardan en sus columnas; solo se llenan las que corresponden al cultivo.
+Lotes de cosecha. El peso, la muestra, los calibres de papa y la catación de café se guardan en sus columnas; solo se llenan las que corresponden al cultivo y a la etapa del lote.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `code` | `VARCHAR(20)` | **(UNIQUE)** Código del lote. No se repite. |
-| `cooperative_id` | `BIGINT` | **(FK → `cooperatives`, otro contexto)** Cooperativa que recibe el lote. |
-| `member_id` | `BIGINT` | **(FK → `cooperative_members`, otro contexto)** Socio que entrega el lote. |
-| `plot_id` | `BIGINT` | **(FK → `field_plots`, otro contexto)** Parcela de donde viene la cosecha. |
-| `campaign_id` | `BIGINT` | **(FK → `crop_campaigns`, otro contexto)** Campaña en la que se cosechó. |
-| `crop_type` | `VARCHAR(20)` | Cultivo: `ANDEAN_POTATO` o `SPECIALTY_COFFEE`. |
-| `collected_at` | `DATE` | Fecha en que el lote llegó al acopio. |
-| `gross_kg` | `DECIMAL(10,2)` | Peso bruto del lote, en kg. |
-| `tare_kg` | `DECIMAL(10,2)` | Peso de los envases (tara), en kg. El peso neto es bruto menos tara. |
-| `potato_first_percentage` | `DECIMAL(5,2)` | Papa: porcentaje de primera calidad según el calibre (MIDAGRI). |
-| `potato_second_percentage` | `DECIMAL(5,2)` | Papa: porcentaje de segunda calidad. |
-| `potato_third_percentage` | `DECIMAL(5,2)` | Papa: porcentaje de tercera calidad. |
-| `potato_weevil_damage_pct` | `DECIMAL(5,2)` | Papa: porcentaje de tubérculos dañados por gorgojo. |
-| `coffee_aroma` | `DECIMAL(4,2)` | Café: puntaje de aroma en la catación (SCA). |
-| `coffee_flavor` | `DECIMAL(4,2)` | Café: puntaje de sabor. |
-| `coffee_acidity` | `DECIMAL(4,2)` | Café: puntaje de acidez. |
-| `coffee_body` | `DECIMAL(4,2)` | Café: puntaje de cuerpo. |
-| `quality_category` | `VARCHAR(30)` | Resultado de la calificación: `PREMIUM_GOLD`, `STANDARD`, `B_GRADE_REQUIRES_SORTING`, `SPECIALTY_COFFEE` o `COMMERCIAL_COFFEE`. |
-| `status` | `VARCHAR(20)` | Estado del lote: `PENDING_GRADING`, `GRADED` o `CERTIFIED`. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
-
-###### Tabla `representative_samples`
-
-Muestra extraída de cada lote para calificarlo.
-
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `harvest_batch_id` | `BIGINT` | **(FK → `harvest_batches`; UNIQUE)** Lote del que se extrajo la muestra. Cada lote tiene una sola. |
-| `weight_kg` | `DECIMAL(8,2)` | Peso de la muestra, en kg. |
-| `extracted_at` | `TIMESTAMP` | Fecha y hora en que se tomó la muestra. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `batch_code` | `VARCHAR(40)` | No | **(UNIQUE)** Código del lote. No se repite. |
+| `cooperative_id` | `BIGINT` | No | **(referencia → `cooperatives`, Profiles)** Cooperativa que recibe el lote. |
+| `member_id` | `BIGINT` | No | **(referencia → `cooperative_members`, Profiles)** Socio que entrega el lote. |
+| `plot_id` | `BIGINT` | No | **(referencia → `field_plots`, Field Management)** Parcela de donde viene la cosecha. |
+| `crop_type` | `ENUM` | No | Cultivo: `ANDEAN_POTATO` o `SPECIALTY_COFFEE`. |
+| `harvested_on` | `DATE` | No | Fecha en que se cosechó el lote. |
+| `registered_at` | `DATETIME(6)` | No | Fecha y hora en que el lote se registró en el acopio. |
+| `status` | `ENUM` | No | Estado del lote: `PENDING`, `GRADED` o `CERTIFIED`. |
+| `net_weight_kg` | `DECIMAL(12,3)` | Sí | Peso neto del lote, en kg. Queda vacío hasta pesarlo. |
+| `sample_identifier` | `VARCHAR(40)` | Sí | Identificador de la muestra representativa extraída del lote. |
+| `sample_weight_kg` | `DECIMAL(12,3)` | Sí | Peso de la muestra, en kg. |
+| `first_caliber_percentage` | `DECIMAL(5,2)` | Sí | Papa: porcentaje de primera calidad según el calibre (MIDAGRI). |
+| `second_caliber_percentage` | `DECIMAL(5,2)` | Sí | Papa: porcentaje de segunda calidad. |
+| `third_caliber_percentage` | `DECIMAL(5,2)` | Sí | Papa: porcentaje de tercera calidad. |
+| `pest_damage_percentage` | `DECIMAL(5,2)` | Sí | Papa: porcentaje de tubérculos dañados por plaga. |
+| `coffee_cupping_score` | `DECIMAL(5,2)` | Sí | Café: puntaje total de la catación (SCA). |
+| `coffee_ferment_defect` | `BIT(1)` | No | Café: indica si la catación encontró defecto de fermento. |
+| `quality_score` | `DECIMAL(5,2)` | Sí | Puntaje de calidad calculado al calificar el lote. |
+| `quality_category` | `ENUM` | Sí | Resultado de la calificación: `PREMIUM_GOLD`, `STANDARD`, `B_GRADE_REQUIRES_SORTING`, `SPECIALTY_COFFEE` o `COMMERCIAL_COFFEE`. Queda vacío hasta calificar el lote. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
 
 ###### Tabla `quality_certificates`
 
-Certificados de calidad. `sha256_hash` sella el contenido y permite verificarlo al escanear el QR.
+Certificados de calidad. `certificate_hash` sella el contenido y permite verificarlo al escanear el QR.
 
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id` | `BIGINT` | **(PK)** Identificador único del registro, generado automáticamente. |
-| `harvest_batch_id` | `BIGINT` | **(FK → `harvest_batches`; UNIQUE)** Lote certificado. Cada lote tiene como máximo un certificado. |
-| `certificate_number` | `VARCHAR(30)` | **(UNIQUE)** Número del certificado. No se repite. |
-| `sha256_hash` | `CHAR(64)` | Huella SHA-256 del contenido del certificado; permite comprobar que no fue alterado. |
-| `qr_code_url` | `VARCHAR(255)` | Enlace que abre el código QR hacia la vista pública del certificado. |
-| `issued_by_user_id` | `BIGINT` | **(FK → `users`, otro contexto)** Directivo que emitió el certificado. |
-| `issued_at` | `TIMESTAMP` | Fecha y hora de emisión. |
-| `status` | `VARCHAR(10)` | Estado: `ACTIVE` o `REVOKED`. |
-| `revoked_reason` | `VARCHAR(255)` | Motivo de la anulación, si el certificado fue revocado. |
-| `created_at` | `TIMESTAMP` | Fecha y hora en que se creó el registro. |
-| `updated_at` | `TIMESTAMP` | Fecha y hora de la última modificación del registro. |
+| Columna | Tipo MySQL | Admite `NULL` | Descripción |
+|---|---|---|---|
+| `id` | `BIGINT` | No | **(PK)** Identificador único del registro, generado automáticamente. |
+| `certificate_number` | `VARCHAR(40)` | No | **(UNIQUE)** Número del certificado. No se repite. |
+| `harvest_batch_id` | `BIGINT` | No | **(referencia → `harvest_batches`; UNIQUE)** Lote certificado. Cada lote tiene como máximo un certificado. |
+| `quality_category` | `ENUM` | No | Categoría de calidad que certifica (`PREMIUM_GOLD`, `STANDARD`, `B_GRADE_REQUIRES_SORTING`, `SPECIALTY_COFFEE` o `COMMERCIAL_COFFEE`). |
+| `certificate_hash` | `VARCHAR(64)` | No | Huella SHA-256 del contenido del certificado; permite comprobar que no fue alterado. |
+| `issued_by_user_id` | `BIGINT` | No | **(referencia → `users`, IAM)** Directivo que emitió el certificado. |
+| `issued_at` | `DATETIME(6)` | No | Fecha y hora de emisión. |
+| `status` | `ENUM` | No | Estado: `ACTIVE` o `REVOKED`. |
+| `created_at` | `DATETIME(6)` | No | Fecha y hora en que se creó el registro. |
+| `updated_at` | `DATETIME(6)` | No | Fecha y hora de la última modificación del registro. |
+
+Restricciones únicas: `uk_quality_certificates_certificate_number` y `uk_quality_certificates_harvest_batch_id`.
 
 **Relaciones principales:**
-* `harvest_batches` 1 — 0..1 `representative_samples` y 1 — 0..1 `quality_certificates`.
-* `cooperative_id` → `cooperatives`, `member_id` → `cooperative_members` (Profiles), `plot_id` → `field_plots` y `campaign_id` → `crop_campaigns` (Field Management).
+* `harvest_batches` 1 — 0..1 `quality_certificates` (por `harvest_batch_id`, único). La muestra representativa no tiene tabla propia: se guarda en las columnas `sample_*` del lote.
+* `cooperative_id` → `cooperatives` y `member_id` → `cooperative_members` (Profiles); `plot_id` → `field_plots` (Field Management), por identificador.
 * `quality_certificates.issued_by_user_id` → `users` (IAM).
-
+* El enlace del código QR no se guarda en una columna: se arma con la dirección pública configurada en la API.
