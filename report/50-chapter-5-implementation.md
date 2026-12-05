@@ -99,13 +99,13 @@ Para garantizar una colaboración fluida y estandarizada a lo largo del ciclo de
 ![GitHub Pages](assets/img/chapter-5/img-github-pages.png)
 
 ##### **Firebase**
-- **Propósito en el proyecto:** Plataforma de alojamiento en la nube de Google utilizada para el despliegue continuo (*Continuous Deployment*) y hosting de la aplicación web desarrollada con Angular, garantizando un despliegue rápido, seguro y escalable.
+- **Propósito en el proyecto:** Firebase Hosting alojó la Web Application de Angular en los Sprints 2 y 3.
 - **Ruta de Referencia:** [https://firebase.google.com](https://firebase.google.com)
 
 ![Firebase](assets/img/chapter-5/img-firebase.png)
 
 ##### **Render**
-- **Propósito en el proyecto:** Infraestructura Cloud PaaS utilizada para el despliegue continuo y alojamiento del backend RESTful desarrollado en Spring Boot, así como el aprovisionamiento del servidor de base de datos relacional MySQL en entorno de producción.
+- **Propósito en el proyecto:** Render alojó la Fake REST API del Sprint 2 y los servicios REST en Spring Boot del Sprint 3. En esta segunda etapa se aprovisionó por separado un servidor MySQL en Microsoft Azure.
 - **Ruta de Referencia:** [https://render.com](https://render.com)
 
 ![Render](assets/img/chapter-5/img-render.png)
@@ -142,10 +142,10 @@ A continuación, se especifican la estructura de la organización en GitHub, las
 
 Todos los componentes de software y la documentación del proyecto están agrupados bajo una organización pública en GitHub. Se ha asignado un repositorio independiente para cada producto digital de la solución, incluyendo las suites de pruebas unitarias e integración en el caso de los servicios web:
 
-* **Organización Oficial en GitHub:** https://github.com/dymbia-opensource
+* **Organización Oficial en GitHub:** <https://github.com/dymbia-opensource>
 
 
-* **Repositorio del Landing Page (Sitio Web Estático):** https://github.com/dymbia-opensource/sumaqAgro-landing-page
+* **Repositorio del Landing Page (Sitio Web Estático):** <https://github.com/dymbia-opensource/sumaqAgro-landing-page>
 
 
 * **Repositorio de Web Services (RESTful API backend):**  *Próximamente*
@@ -154,7 +154,7 @@ Todos los componentes de software y la documentación del proyecto están agrupa
 * **Repositorio de Frontend Web Application:**  *Próximamente*
 
 
-* **Repositorio del Informe del Proyecto (Project Report):**  https://github.com/dymbia-opensource/sumaqAgro-report
+* **Repositorio del Informe del Proyecto (Project Report):**  <https://github.com/dymbia-opensource/sumaqAgro-report>
 
 
 ---
@@ -405,10 +405,15 @@ Finalmente, se completa el proceso de publicación en producción de forma satis
 
 * **URL Oficial de Producción:** [https://sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev)
 
+#### 5.1.4.2\. Web Application y servicios REST - Firebase Hosting y Railway
 
+Para la TB2, el equipo mantuvo el Website en Cloudflare Pages y publicó la compilación de Angular en **Firebase Hosting**. El backend en Spring Boot y la base de datos **MySQL** se alojaron como servicios del mismo proyecto en **Railway**. AWS fue el entorno previsto al inicio del sprint. La evidencia del entorno utilizado para la entrega se presenta en la sección 5.2.4.7.
 
-
-
+| Componente | Servicio para TB2 | Configuración |
+| --- | --- | --- |
+| Web Application | **Firebase Hosting** | Publica la compilación de Angular desde `dist/sumaqAgro-appweb/browser`. La configuración de Hosting reescribe las rutas de la aplicación a `index.html`. La compilación de producción apunta a la API de Railway por HTTPS. |
+| RESTful Web Services | **Railway** | Ejecuta SumaqAgro Platform en Spring Boot y expone la API por HTTPS. La URL pública se usa como servidor en la documentación OpenAPI. |
+| Base de datos | **MySQL en Railway** | Persiste los datos que administra el backend. Spring Boot establece la conexión JDBC mediante los parámetros configurados en el entorno del servicio. |
 
 ## 5.2. Landing Page, Services & Applications Implementation
 
@@ -470,7 +475,7 @@ En esta sección se detalla el **Sprint Backlog** correspondiente al **Sprint 1*
 
 
 **URL Público del Tablero:**
-[Tablero Jira - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
+[https://sumaq-agro.atlassian.net/…/boards/2/backlog…](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
 
 ##### Tabla de Descomposición de Historias de Usuario y Tareas Técnicas (Sprint Backlog 1)
 
@@ -575,7 +580,7 @@ Para evidenciar el correcto comportamiento de los componentes interactivos, el m
   ![Captura del Video Demostrativo de Navegación](assets/img/chapter-5/video-preview-landing-page.png)
 
 * **Enlace de Reproducción (Microsoft Stream):**
-  [Video "Video de Exposición AV1"](https://goo.su/pK90M9)
+  <https://goo.su/pK90M9>
 
 ---
 
@@ -658,7 +663,7 @@ En esta sección se conserva la planificación original del **Sprint 2**, realiz
 | Sprint 1 Review Summary | Se completó y desplegó exitosamente la versión v1.0.0 del Landing Page en Cloudflare Pages (16 SP), validando la propuesta de valor, planes comerciales, perfiles de los fundadores y políticas legales.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Sprint 1 Retrospective Summary | Se identificó la necesidad de definir anticipadamente las entidades TypeScript de dominio (DDD) y los contratos mock en `json-server` para acelerar la construcción paralela de componentes Standalone en Angular.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | **Sprint Goal & User Stories** |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Sprint 2 Goal | Our focus is on delivering a demonstrable Crop Health frontend MVP for SumaqAgro using Angular 22, Leaflet.js, Angular Signals and a fake REST API. Producers and agricultural engineers will consult plot boundaries and recorded NDVI/NDWI values, view stored regional alerts, submit textual pest reports, manage a simple inbox, schedule and complete field inspections, and issue and consult agronomic prescriptions. This will be confirmed through verified user flows, clear loading, empty and error states, and consistent demo data. Public deployment requires separate evidence; live satellite processing, weather forecasts, photo uploads, external messaging and signed prescription PDFs remain future work. |
+| Sprint 2 Goal | Our focus is on enabling farmers and agricultural advisors to follow a pest incident from reporting to inspection and prescription. We believe it delivers clearer communication and a shared record of technical assistance to farmers and agricultural advisors. This will be confirmed when, using demonstration data, a farmer can submit and consult a pest report, an advisor can complete its field inspection and issue a prescription, and the farmer can consult that prescription in the application. |
 | Sprint 2 Velocity | 32 Story Points                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Sum of Story Points | 32 Story Points                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
@@ -928,7 +933,7 @@ Para evidenciar el funcionamiento de la Web Application de SumaqAgro, se present
 
 ![Vista Previa del Video Demostrativo](assets/img/chapter-5/img-about-the-product-app.png)
 
-* **Enlace de Reproducción (Microsoft Stream):** [Video "Video de Exposición AV1"](https://upcedupe-my.sharepoint.com/personal/u202422128_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202422128%5Fupc%5Fedu%5Fpe%2FDocuments%2FRecording%2D20261009%5F092557%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E418bacb5%2D22ff%2D4d75%2Daa54%2Db24e02149c8b)
+* **Enlace de Reproducción (Microsoft Stream):** [https://upcedupe-my.sharepoint.com/…/stream.aspx…](https://upcedupe-my.sharepoint.com/personal/u202422128_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu202422128%5Fupc%5Fedu%5Fpe%2FDocuments%2FRecording%2D20261009%5F092557%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E418bacb5%2D22ff%2D4d75%2Daa54%2Db24e02149c8b)
 
 
 #### 5.2.2.6. Services Documentation Evidence for Sprint Review
@@ -1078,8 +1083,8 @@ La Web Application dispone de los siguientes dominios:
 
 | Tipo | Dirección |
 | :--- | :--- |
-| Dominio principal | https://sumaqagro-appweb.web.app |
-| Dominio alternativo | https://sumaqagro-appweb.firebaseapp.com |
+| Dominio principal | <https://sumaqagro-appweb.web.app> |
+| Dominio alternativo | <https://sumaqagro-appweb.firebaseapp.com> |
 
 ###### Evidencia de publicación en Firebase Hosting
 
@@ -1109,7 +1114,7 @@ El comando de inicio utiliza el puerto asignado por Render y permite atender pet
 
 La URL base configurada para el servicio es:
 
-**https://sumaqagro-fake-api.onrender.com/api/v1/db**
+**<https://sumaqagro-fake-api.onrender.com/api/v1/db>**
 
 ![fake-api](assets/img/chapter-5/sprint-2/img-fake-api.png)
 
@@ -1171,7 +1176,7 @@ En esta sección se especifican los aspectos principales de la reunión de plani
 | Sprint 2 Review Summary | Se publicó la primera versión de la Web Application en Angular (`v1.0.0`, y su *patch* `v1.0.1` con el CHANGELOG y la guía de contribución) en Firebase Hosting, conectada a una Fake REST API (`json-server`) desplegada en Render. Asimismo, se publicó la nueva versión de la Landing Page (`v2.0.0` y `v2.0.1`) con las secciones reorganizadas, contenido i18n en español e inglés y la sección del video About-the-Team. Se demostraron los flujos de Crop Health (visor Leaflet con NDVI/NDWI, alertas regionales, reportes de plagas, bandeja, inspecciones y recetas agronómicas) y las vistas iniciales de Field Management, Profiles y Harvest Certification. Quedaron pendientes la preparación de alertas demo por región (TSK-08), la validación integrada del circuito productor–ingeniero (TSK-22) y la consistencia de los datos relacionados (TSK-23). |
 | Sprint 2 Retrospective Summary | El equipo valoró la organización por Bounded Contexts y el uso de GitFlow con Conventional Commits. Como oportunidades de mejora se identificó que la Fake REST API no permite validar reglas de negocio ni seguridad, que los datos demo entre contextos eran inconsistentes y que la integración de ramas se concentró al final del sprint. Se acordó: (1) modelar primero el dominio de cada contexto en el backend antes de exponer endpoints, (2) separar el modelo de dominio de las entidades de persistencia JPA mediante puertos de repositorio, (3) integrar a `develop` cada funcionalidad terminada sin esperar al cierre y (4) asignar a cada nuevo integrante un Bounded Context completo para acelerar su incorporación. |
 | **Sprint Goal & User Stories** | |
-| Sprint 3 Goal | Our focus is on delivering the first deployed version of the SumaqAgro RESTful Web Services, built with Spring Boot, Spring Data JPA and MySQL and documented with OpenAPI/Swagger, and connecting it to a new version of the Angular Web Application. Users will sign up, sign in and sign out with JWT-based authentication, producers will register plots with validated GPS boundaries and open crop campaigns, farmers will report pests and consult regional agroclimatic alerts, users will update their profiles and register cooperatives, and collection centers will register harvest batches, all stored in a real database instead of the fake API. We believe it delivers a secure and persistent foundation for the platform. This will be confirmed when the Web Services v1.0.0 and the Web App v2.0.0 are publicly deployed, every endpoint is documented in Swagger UI, and these flows work end to end. |
+| Sprint 3 Goal | Our focus is on enabling producers and cooperative managers to register and retrieve their agricultural records, including plots, crop campaigns, cooperative members and harvest batches. We believe it delivers continuity in farm and cooperative management by allowing users to maintain and revisit their registered information. This will be confirmed when registered users can sign in, record the information associated with their role, and retrieve those records after signing out and signing in again. |
 | Sprint 3 Velocity | 111 Story Points |
 | Sum of Story Points | 111 Story Points |
 
@@ -1253,7 +1258,7 @@ La documentación OpenAPI (TS-06) y el video demostrativo (US-05) son responsabi
 El objetivo principal del **Sprint 3** es construir y documentar la primera versión de los RESTful Web Services de SumaqAgro con persistencia en MySQL y autenticación JWT, y adaptar la Web Application a los nuevos flujos de autenticación, suscripción, perfil y cooperativa. Las historias seleccionadas se descompusieron en **52 tareas** (201 horas), complementadas con **3 tareas transversales** (12 horas), sumando una estimación total de **213 horas**. El seguimiento se realizó en el tablero de Jira Software del proyecto.
 
 **URL Público del Tablero:**
-[Tablero Jira - SumaqAgro (Sprint 3)](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2)
+[https://sumaq-agro.atlassian.net/…/boards/2](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2)
 
 El estado de cada tarea refleja el avance registrado en los repositorios al cierre del sprint: **Done** indica que la funcionalidad está integrada en la rama `develop`; **To-Review** indica que la funcionalidad está publicada en su rama `feature/*` y pendiente de revisión e integración; **In-Process** indica trabajo iniciado sin rama publicada completa; y **To-do** indica trabajo aún no iniciado.
 
@@ -1553,8 +1558,7 @@ Suscripción al plan Semilla e historial de pagos.
 
 El recorrido parte de la Landing Page, muestra el catálogo de planes y continúa en la aplicación con el ingreso y la selección de rol. Para el tramo autenticado, la grabación debe mostrar un flujo completo con una cuenta de demostración, por ejemplo, el registro y la consulta posterior de una parcela o de un socio de cooperativa.
 
-- **Ruta del video** `videos/sprint-3/upc-pre-202620-1asi0729-7742-dymbia-productnavigation-sprint-3.mp4`
-- **URL de Microsoft Stream** pendiente de agregar después de publicar el video.
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/…?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
 
 ---
 
@@ -1564,9 +1568,9 @@ Los RESTful Web Services incorporan SpringDoc OpenAPI para exponer los contratos
 
 ![img-swagger.png](assets/img/chapter-5/sprint-3/swagger-img.png)
 
-- **Repositorio de Web Services** [sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform)
-- **Documentación del entorno configurado** [Swagger UI en Render](https://sumaq-agro-platform.onrender.com/swagger-ui/index.html) y [OpenAPI JSON en Render](https://sumaq-agro-platform.onrender.com/v3/api-docs).
-- **Documentación para ejecución local** [Swagger UI local](http://localhost:8080/swagger-ui/index.html) y [OpenAPI JSON local](http://localhost:8080/v3/api-docs).
+- **Repositorio de Web Services** <https://github.com/dymbia-opensource/sumaq-agro-platform>
+- **Documentación del entorno configurado** <https://sumaq-agro-platform.onrender.com/swagger-ui/index.html> y <https://sumaq-agro-platform.onrender.com/v3/api-docs>.
+- **Documentación para ejecución local** <http://localhost:8080/swagger-ui/index.html> y <http://localhost:8080/v3/api-docs>.
 
 ##### Operaciones por Bounded Context
 
@@ -1619,10 +1623,10 @@ Se probó la operación `POST /api/v1/tokens` en Swagger UI con una cuenta de de
 
 | Commit | Fecha | Evidencia |
 | :--- | :--- | :--- |
-| [`29d88a3`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/29d88a3) | 06/11/2026 | Incorpora el controlador REST para la emisión del token de sesión. |
-| [`a9f341d`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a9f341d) | 06/11/2026 | Incorpora el controlador REST de registro de cuentas. |
-| [`1527e9f`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1527e9f) | 08/11/2026 | Incorpora los endpoints REST de perfiles. |
-| [`2647bfc`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2647bfc) | 12/11/2026 | Añade anotaciones Swagger para las operaciones de importación y consulta satelital en la rama `feature/crop-agromonitoring-satellite`. |
+| [https://github.com/…/commit/29d88a3](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/29d88a3) | 06/11/2026 | Incorpora el controlador REST para la emisión del token de sesión. |
+| [https://github.com/…/commit/a9f341d](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a9f341d) | 06/11/2026 | Incorpora el controlador REST de registro de cuentas. |
+| [https://github.com/…/commit/1527e9f](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1527e9f) | 08/11/2026 | Incorpora los endpoints REST de perfiles. |
+| [https://github.com/…/commit/2647bfc](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2647bfc) | 12/11/2026 | Añade anotaciones Swagger para las operaciones de importación y consulta satelital en la rama `feature/crop-agromonitoring-satellite`. |
 
 ---
 
@@ -1633,20 +1637,20 @@ La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. 
 ##### Landing Page en Cloudflare Pages
 
 1. Se reorganizó el sitio estático bajo el directorio `public/`, con sus páginas legales, estilos, scripts y recursos.
-2. La versión [`v3.2.0`](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [`752c5f9`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
+2. La versión [https://github.com/…/tree/v3.2.0](https://github.com/dymbia-opensource/sumaq-agro-website/tree/v3.2.0) se integró en `main` mediante el commit [https://github.com/…/commit/752c5f9](https://github.com/dymbia-opensource/sumaq-agro-website/commit/752c5f9).
 3. Se comprobó el acceso al sitio publicado y el destino de **Sign In**, que conduce a Firebase Hosting. La captura del panel muestra un despliegue de producción desde `main`, con el commit `9635011`, procedente de `release/v3.0.1`; por ello, no acredita por sí sola el despliegue de `v3.2.0`.
    ![img-cloudflare.png](assets/img/chapter-5/sprint-3/despliegue/img-cloudflare.png)
 ##### Web Application en Firebase Hosting
 
 1. El proyecto `sumaqagro-appweb` está vinculado mediante `.firebaserc`. La compilación con `npm run build` genera el contenido en `dist/sumaqAgro-appweb/browser`, directorio indicado en `firebase.json`.
 2. La publicación usa `firebase deploy --only hosting`. Firebase redirige las rutas internas a `index.html`, de modo que Angular resuelva enlaces como `/demo-access`.
-3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [`e70e5ff`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
+3. Se comprobó la ruta publicada de acceso y su redirección al formulario de inicio de sesión. El commit [https://github.com/…/commit/e70e5ff](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e70e5ff) configura el backend de Render en la rama `feature/update-frontend`; la captura de Firebase Hosting no permite confirmar si esa versión está desplegada.
    ![img-firebase.png](assets/img/chapter-5/sprint-3/despliegue/img-firebase.png)
 
 
 ##### RESTful Web Services en Render
 
-1. El commit [`6526e03`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
+1. El commit [https://github.com/…/commit/6526e03](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/6526e03), del 14 de noviembre, incorpora el `Dockerfile` de Render. La primera etapa ejecuta Maven para generar `platform-1.0.0.jar`. La segunda ejecuta el artefacto con `SERVER_PORT=10000`.
 2. Para usar la conexión MySQL de producción se debe activar el perfil con `SPRING_PROFILES_ACTIVE=prod`. Este perfil lee las variables de entorno de la base de datos, JWT, CORS y AgroMonitoring. `FRONTEND_ORIGIN` debe coincidir con el origen publicado de Firebase.
 3. El panel de Render muestra un despliegue exitoso desde el commit `2bfab12` y los registros indican que el servicio quedó disponible. Además, `POST /api/v1/tokens` respondió con HTTP `200` en Swagger UI, como se evidencia en la sección 5.2.3.6.
    ![img-rende.png](assets/img/chapter-5/sprint-3/despliegue/img-rende.png)
@@ -1656,13 +1660,13 @@ La entrega de AV2 comprende tres productos digitales y una base de datos MySQL. 
 El servidor flexible de Azure Database for MySQL aparece en estado `Ready` y tiene habilitado el acceso público mediante direcciones IP permitidas. La captura documenta la configuración del servicio de base de datos; por sí sola, no confirma que el backend desplegado se haya conectado correctamente.
 ![img-microsoft-azure.png](assets/img/chapter-5/sprint-3/despliegue/img-microsoft-azure.png)
 
-##### Rutas de acceso a los componentes desplegados
+##### Rutas de acceso del entorno AV2
 
 | Componente | Ruta |
 | :--- | :--- |
-| Landing Page | https://sumaqagro-landing-page.pages.dev/ |
-| Web Application | https://sumaqagro-appweb.web.app/demo-access |
-| RESTful Web Services (Render / Swagger UI) | https://sumaq-agro-platform.onrender.com/swagger-ui/index.html |
+| Landing Page | <https://sumaqagro-landing-page.pages.dev/> |
+| Web Application | <https://sumaqagro-appweb.web.app/demo-access> |
+| RESTful Web Services (Render / Swagger UI) | <https://sumaq-agro-platform.onrender.com/swagger-ui/index.html> |
 | Base de datos (Azure MySQL) | `sumaqagro-mysql.mysql.database.azure.com:3306` |
 
 ---
@@ -1699,19 +1703,731 @@ En los servicios web se avanzó en los Bounded Contexts IAM, Farming, Crop, Prof
 
 #### 5.2.4.1. Sprint Planning 4
 
+El **Sprint 4** comprende el periodo del **16 de noviembre al 4 de diciembre de 2026**, según la planificación registrada en Jira. El equipo **Dymbia** concentra esta iteración en los flujos de suscripción, gestión de socios y asesores, costos de campaña, monitoreo y certificación de cosechas para la entrega **TB2**. Participan **Olivares Lao, Gustavo Alonso; Sanca Condori, Miguel; Tejada Pumacayo, Yamil Jared; Torres Huaman, Alexis Calin; y Yarleque Ruiz, Cristina Marcela**.
+
+| Sprint # | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| Date | 2026-11-16 |
+| Time | 01:00 PM (hora de inicio del sprint registrada en Jira, hora de Lima) |
+| Location | Jira Software / GitHub |
+| Prepared By | Tejada Pumacayo, Yamil Jared |
+| Attendees (to planning meeting) | Olivares Lao, Gustavo Alonso / Sanca Condori, Miguel / Tejada Pumacayo, Yamil Jared / Torres Huaman, Alexis Calin / Yarleque Ruiz, Cristina Marcela |
+| Sprint 3 Review Summary | Se desarrolló la primera base de los RESTful Web Services con autenticación, perfiles, cooperativas, parcelas, campañas y operaciones de Crop y Certification, junto con su documentación OpenAPI. La Web Application incorporó los flujos de acceso, suscripción y gestión de cooperativas, y se actualizó la Landing Page. Para la siguiente iteración se requiere consolidar la conexión de las vistas con los servicios persistentes y continuar las historias pendientes de los sprints anteriores. |
+| Sprint 3 Retrospective Summary | La revisión del trabajo anterior identificó diferencias entre los estados de las tareas, la integración de las ramas y las funcionalidades disponibles en la aplicación. Para el Sprint 4 se prioriza coordinar los contratos entre frontend y backend, mantener los mismos identificadores y criterios de aceptación en Jira y el informe, y revisar los recorridos completos antes de cerrar las historias. La distribución por aspectos mantiene la responsabilidad de cada funcionalidad desde sus reglas de dominio hasta su uso en la Web Application. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Our focus is on enabling subscribed farmers and cooperative managers to manage campaign costs and obtain verifiable harvest quality certificates. We believe it delivers clearer production cost information to farmers and documented evidence of harvest quality to cooperative managers, supporting negotiations outside the platform. This will be confirmed when a user can activate a subscription after an approved payment, a farmer can record campaign expenses, calculate the break-even price and download a financial report, and a cooperative manager can issue a PDF quality certificate whose QR code opens its public verification. |
+| Sprint 4 Velocity | 128 Story Points planificados |
+| Sum of Story Points | 128 Story Points |
+
+El alcance seleccionado en Jira comprende **27 historias: 23 User Stories y 4 Technical Stories**. Incluye la continuidad de **US-05, US-24, US-21, US-37, US-38 y US-42**, que quedaron pendientes de iteraciones anteriores y conservan sus identificadores. La siguiente tabla utiliza los títulos y estimaciones del Product Backlog del Capítulo III.
+
+| Aspecto | Story ID | Título | Story Points |
+| :--- | :---: | :--- | :---: |
+| IAM | **US-13** | Recuperación de contraseña olvidada | 3 |
+| IAM | **US-15** | Configuración de verificación de dos factores (2FA) | 5 |
+| Subscriptions | **US-23** | Selección de plan y ciclo de facturación | 3 |
+| Subscriptions | **US-24** | Procesamiento de pagos mediante Mercado Pago | 5 |
+| Subscriptions | **US-25** | Activación o renovación de membresía y límites del plan | 3 |
+| Subscriptions | **US-26** | Cancelación de renovación y consulta de vigencia | 2 |
+| Subscriptions | **US-27** | Historial de facturación y descarga de comprobantes | 3 |
+| Subscriptions | **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | 8 |
+| Profiles | **US-19** | Invitación y vinculación de asesores agrónomos por correo | 3 |
+| Profiles | **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | 5 |
+| Profiles | **US-21** | Consulta del padrón de socios y sus parcelas | 3 |
+| Farming | **US-31** | Registro de línea base de análisis de suelo | 3 |
+| Farming | **US-35** | Cierre y congelamiento de campaña agrícola | 3 |
+| Farming | **US-37** | Registro de egresos en insumos y fertilizantes | 3 |
+| Farming | **US-38** | Registro de egresos en jornales y mano de obra | 3 |
+| Farming | **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | 8 |
+| Farming | **US-41** | Exportación de reporte financiero de campaña | 3 |
+| Farming | **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | 8 |
+| Farming | **TS-05** | Persistencia en localStorage y sincronización individual de gastos | 8 |
+| Crop | **US-42** | Programación de consulta de telemetría satelital | 5 |
+| Crop | **US-46** | Generación de alertas por pronóstico meteorológico importado | 5 |
+| Crop | **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | 8 |
+| Crop | **US-53** | Publicación y consulta de boletines regionales en la aplicación | 5 |
+| Certification | **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | 8 |
+| Certification | **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | 5 |
+| Certification | **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | 8 |
+| Landing Page | **US-05** | Demostración del producto mediante video | 2 |
+| **Total** | | | **128** |
+
+El trabajo se organiza alrededor de los recorridos de los tres segmentos: el productor registra sus gastos y consulta el punto de equilibrio; el directivo gestiona socios y asesores y emite certificados; y el agrónomo consulta las parcelas a su cargo y publica recomendaciones regionales. Los pagos se integran mediante **Mercado Pago Checkout Pro**, los correos mediante **Brevo** y las observaciones y pronósticos mediante **AgroMonitoring**. La Web Application consume los contratos del backend para cada recorrido, mientras que la Landing Page presenta el producto y su video demostrativo.
+
+---
+
 #### 5.2.4.2. Aspect Leaders and Collaborators
+
+Para el **Sprint 4**, la matriz **Leadership-and-Collaboration Matrix (LACX)** distribuye el trabajo por Bounded Context y sus vistas en la Web Application. Cada líder coordina las reglas de negocio, los servicios, los endpoints y su integración con el frontend. Los colaboradores apoyan la revisión de contratos y los recorridos que requieren información de otros contextos.
+
+Los aspectos de esta iteración son los siguientes:
+
+* **Aspect 1 — IAM:** recuperación de contraseña y configuración de verificación de dos factores (US-13 y US-15). Lidera **Miguel Sanca**.
+* **Aspect 2 — Subscriptions & Mercado Pago:** selección del plan y ciclo, checkout, confirmación y conciliación del pago, activación o renovación, límites del plan, cancelación de renovación e historial de facturación (US-23, US-24, US-25, US-26, US-27 y TS-07). Lidera **Gustavo Olivares**.
+* **Aspect 3 — Farming & Shared Kernel:** análisis de suelo, cierre de campañas, registro de gastos, rendimiento, punto de equilibrio, reporte financiero y sincronización individual de gastos registrados en localStorage (US-31, US-35, US-37, US-38, US-40, US-41, TS-03 y TS-05). Lidera **Miguel Sanca**.
+* **Aspect 4 — Crop & AgroMonitoring:** consulta de telemetría satelital, alertas a partir del pronóstico importado, correos de alertas mediante Brevo y boletines regionales dentro de la aplicación (US-42, US-46, US-47 y US-53). Lidera **Yamil Tejada**.
+* **Aspect 5 — Profiles & Cooperatives:** invitación y vinculación de agrónomos por correo, asignación y reasignación a parcelas, y consulta del padrón de socios y sus parcelas (US-19, US-20 y US-21). Lidera **Cristina Yarleque**.
+* **Aspect 6 — Certification:** emisión y descarga de certificados PDF con hash SHA-256 y QR para su verificación pública (US-60, US-61 y TS-04). Lidera **Alexis Torres**.
+
+La demostración del producto en la Landing Page (US-05) es una responsabilidad compartida: cada líder aporta el recorrido de su aspecto para el video. La revisión de los flujos completos, la documentación de los endpoints y las evidencias de despliegue también se coordinan entre los responsables de backend y frontend.
+
+##### Leadership-and-Collaboration Matrix (LACX) — Sprint 4
+
+| Team Member (Last Name, First Name) | GitHub Username | Aspect 1: IAM | Aspect 2: Subscriptions & Mercado Pago | Aspect 3: Farming & Shared Kernel | Aspect 4: Crop & AgroMonitoring | Aspect 5: Profiles & Cooperatives | Aspect 6: Certification |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Olivares Lao, Gustavo Alonso** | <https://github.com/GeGuMaGu25> | **C** | **L** | **C** | **C** | **C** | **C** |
+| **Sanca Condori, Miguel** | <https://github.com/MiguelSanca> | **L** | **C** | **L** | **C** | **C** | **C** |
+| **Tejada Pumacayo, Yamil Jared** | <https://github.com/YamilTejada> | **C** | **C** | **C** | **L** | **C** | **C** |
+| **Torres Huaman, Alexis Calin** | <https://github.com/ALEXIS-TORRES-1301> | **C** | **C** | **C** | **C** | **C** | **L** |
+| **Yarleque Ruiz, Cristina Marcela** | <https://github.com/Cris06luna> | **C** | **C** | **C** | **C** | **L** | **C** |
+
+*Leyenda: **L** = Leader (Líder del Aspecto Técnico); **C** = Collaborator (Colaborador en el Desarrollo).*
+
+---
 
 #### 5.2.4.3. Sprint Backlog 4
 
+El Sprint Backlog 4 descompone las **27 historias seleccionadas en 54 tareas**, con una estimación de **218 horas**. Las tareas se distribuyen según la matriz LACX de la sección 5.2.4.2: Miguel asume IAM y Farming; Gustavo, Subscriptions; Cristina, Profiles; Yamil, Crop; y Alexis, Certification. El video del producto se coordina entre los responsables de los distintos recorridos.
+
+El seguimiento de las historias se realiza en el tablero Jira de SumaqAgro. Las historias trasladadas desde sprints anteriores mantienen su identificador; los códigos `TSK-S4-xx` identifican su desglose de tareas en este informe.
+
+El estado técnico se presenta con corte al **3 de diciembre de 2026**. **Done** indica que la tarea está implementada y su validación ha sido confirmada por el equipo; **To-do** identifica trabajo o comprobaciones pendientes. Las horas son estimaciones de planificación y no representan tiempo registrado de ejecución.
+
+| Sprint # | Sprint 4 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| **US-13** | Recuperación de contraseña olvidada | **TSK-S4-01** | Recuperación de contraseña | Generar y almacenar el hash del token temporal, enviar el enlace por correo y restablecer la contraseña mediante los endpoints de recuperación. | 5 h | Sanca Condori, Miguel | Done |
+| **US-13** | Recuperación de contraseña olvidada | **TSK-S4-02** | Vigencia y recorrido de recuperación | Validar el recorrido de recuperación desde el correo hasta el nuevo inicio de sesión, con un token de vigencia de 30 minutos y rechazo de enlaces vencidos o ya utilizados. | 3 h | Sanca Condori, Miguel | Done |
+| **US-15** | Configuración de verificación de dos factores (2FA) | **TSK-S4-03** | Configuración de segundo factor | Implementar el alta del segundo factor y la confirmación del código de vinculación conforme a los criterios de la historia. | 6 h | Sanca Condori, Miguel | To-do |
+| **US-15** | Configuración de verificación de dos factores (2FA) | **TSK-S4-04** | Verificación durante el acceso | Integrar el desafío de segundo factor en el inicio de sesión y comprobar el rechazo de códigos incorrectos. | 5 h | Sanca Condori, Miguel | To-do |
+| **US-23** | Selección de plan y ciclo de facturación | **TSK-S4-05** | Selección de plan y ciclo | Conectar el catálogo con los planes compatibles con el rol y calcular la tarifa según el ciclo seleccionado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-23** | Selección de plan y ciclo de facturación | **TSK-S4-06** | Apertura del checkout | Solicitar la sesión de pago al backend y abrir Mercado Pago en otra pestaña, conservando la referencia de la operación. | 4 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-24** | Procesamiento de pagos mediante Mercado Pago | **TSK-S4-07** | Registro del estado del pago | Consultar el pago en Mercado Pago y representar los resultados aprobado, rechazado y pendiente sin activar una suscripción por el solo retorno del navegador. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-24** | Procesamiento de pagos mediante Mercado Pago | **TSK-S4-08** | Resultado de pago en la Web App | Mostrar el resultado y conciliar el pago desde la pestaña original antes de dirigir al usuario a su espacio de trabajo. | 4 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-25** | Activación o renovación de membresía y límites del plan | **TSK-S4-09** | Activación y renovación | Aplicar el pago confirmado a la suscripción, establecer su periodo y evitar que el mismo pago se aplique dos veces. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-25** | Activación o renovación de membresía y límites del plan | **TSK-S4-10** | Límites del plan activo | Actualizar la suscripción consultada por el frontend y utilizar su cuota en el registro de parcelas. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-26** | Cancelación de renovación y consulta de vigencia | **TSK-S4-11** | Cancelación de renovación | Registrar la cancelación de la renovación conservando la fecha de término del periodo pagado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-26** | Cancelación de renovación y consulta de vigencia | **TSK-S4-12** | Consulta de vigencia | Mostrar la confirmación de cancelación y la fecha de acceso, y comprobar la vigencia de la suscripción por fecha. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-27** | Historial de facturación y descarga de comprobantes | **TSK-S4-13** | Historial de pagos | Consultar y mostrar los pagos del usuario con referencia, fecha, monto y estado. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-27** | Historial de facturación y descarga de comprobantes | **TSK-S4-14** | Descarga del recibo | Generar en la Web App un recibo PDF a partir de un pago completado y descargarlo desde el historial. | 3 h | Olivares Lao, Gustavo Alonso | Done |
+| **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | **TSK-S4-15** | Adaptador de Mercado Pago | Crear la preferencia de Checkout Pro mediante el puerto de pagos y las credenciales configuradas en el servidor. | 5 h | Olivares Lao, Gustavo Alonso | Done |
+| **TS-07** | Integración con Mercado Pago Checkout Pro y conciliación de pagos | **TSK-S4-16** | Confirmación y conciliación | Consultar el pago al proveedor desde la confirmación, conciliación o notificación y validar propietario, referencia, monto y moneda antes de aplicarlo. | 6 h | Olivares Lao, Gustavo Alonso | Done |
+| **US-19** | Invitación y vinculación de asesores agrónomos por correo | **TSK-S4-17** | Invitación por correo | Persistir la invitación y enviar el enlace con Brevo; vincular inmediatamente al agrónomo con cuenta existente y aceptar la invitación al registrarse una cuenta nueva con ese correo. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-19** | Invitación y vinculación de asesores agrónomos por correo | **TSK-S4-18** | Equipo técnico en la Web App | Mostrar invitaciones pendientes y aceptadas, registrar nuevas invitaciones y presentar al asesor vinculado al equipo técnico. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | **TSK-S4-19** | Asignación y reasignación | Asignar y reemplazar al agrónomo responsable de una parcela, validando que pertenezca al equipo técnico y que el directivo gestione la cooperativa. | 5 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-20** | Asignación y reasignación de agrónomos a parcelas de socios | **TSK-S4-20** | Selección del asesor en la Web App | Cargar los asesores disponibles y enviar la asignación o reasignación desde la parcela del socio. | 3 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-S4-21** | Padrón y parcelas vinculadas | Consultar los socios de la cooperativa y recuperar las parcelas de las cuentas de productores vinculadas. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-21** | Consulta del padrón de socios y sus parcelas | **TSK-S4-22** | Búsqueda y filtro del padrón | Permitir búsqueda por nombre o DNI, filtro por estado y consulta de las parcelas del socio seleccionado. | 4 h | Yarleque Ruiz, Cristina Marcela | Done |
+| **US-31** | Registro de línea base de análisis de suelo | **TSK-S4-23** | Registro de línea base | Guardar pH, textura y materia orgánica mediante el formulario de suelo y PUT /api/v1/field-plots/{fieldPlotId}/soil-baseline, con validación de los valores. | 4 h | Sanca Condori, Miguel | Done |
+| **US-31** | Registro de línea base de análisis de suelo | **TSK-S4-24** | Recomendaciones de suelo | Mostrar la recomendación de encalado cuando el pH esté por debajo del umbral del cultivo y el aviso de materia orgánica baja en la ficha de la parcela. | 3 h | Sanca Condori, Miguel | Done |
+| **US-35** | Cierre y congelamiento de campaña agrícola | **TSK-S4-25** | Cierre de campaña | Cerrar la campaña mediante POST /api/v1/crop-campaigns/{cropCampaignId}/closures y publicar el evento de cierre. | 3 h | Sanca Condori, Miguel | Done |
+| **US-35** | Cierre y congelamiento de campaña agrícola | **TSK-S4-26** | Congelamiento del libro | Procesar el cierre para congelar el libro financiero y rechazar nuevos movimientos cuando ya está cerrado. | 4 h | Sanca Condori, Miguel | Done |
+| **US-37** | Registro de egresos en insumos y fertilizantes | **TSK-S4-27** | Persistencia de egresos | Registrar los egresos de insumos y fertilizantes en el libro de campaña con categoría, importe, fecha y descripción. | 5 h | Sanca Condori, Miguel | Done |
+| **US-37** | Registro de egresos en insumos y fertilizantes | **TSK-S4-28** | Formulario de insumos | Enviar los gastos de insumos desde la Web App y actualizar los movimientos y el total de inversión del libro. | 3 h | Sanca Condori, Miguel | Done |
+| **US-38** | Registro de egresos en jornales y mano de obra | **TSK-S4-29** | Egresos de mano de obra | Registrar gastos de jornales y mano de obra en la categoría LABOR del libro financiero. | 4 h | Sanca Condori, Miguel | Done |
+| **US-38** | Registro de egresos en jornales y mano de obra | **TSK-S4-30** | Formulario de jornales | Conectar el registro de mano de obra con los servicios del libro y reflejar el gasto en el resumen de costos. | 3 h | Sanca Condori, Miguel | Done |
+| **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | **TSK-S4-31** | Rendimiento y punto de equilibrio | Calcular el precio de equilibrio a partir del total de costos y el rendimiento registrado, validando los datos necesarios. | 5 h | Sanca Condori, Miguel | Done |
+| **US-40** | Estimación de rendimiento y cálculo de punto de equilibrio | **TSK-S4-32** | Consulta del resultado financiero | Mostrar inversión, rendimiento y precio de equilibrio en las vistas de finanzas con los datos del libro de campaña. | 4 h | Sanca Condori, Miguel | Done |
+| **US-41** | Exportación de reporte financiero de campaña | **TSK-S4-33** | Reporte financiero PDF | Construir y descargar el PDF con desglose por categoría, inversión y punto de equilibrio desde los datos del libro. | 4 h | Sanca Condori, Miguel | Done |
+| **US-41** | Exportación de reporte financiero de campaña | **TSK-S4-34** | Contenido institucional y exportación | Completar el encabezado con RUC, asociación y sello de campaña previsto en los criterios, y la exportación Excel incluida en la descripción de la historia. | 5 h | Sanca Condori, Miguel | To-do |
+| **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | **TSK-S4-35** | Endpoints del libro financiero | Exponer la consulta por libro y por campaña y el registro de egresos con sus recursos y transformaciones. | 5 h | Sanca Condori, Miguel | Done |
+| **TS-03** | Endpoints del libro financiero para rendimiento y punto de equilibrio | **TSK-S4-36** | Endpoint de rendimiento | Procesar PUT /api/v1/campaign-ledgers/{campaignLedgerId}/yield-estimate y devolver el libro actualizado con la información necesaria para el punto de equilibrio. | 4 h | Sanca Condori, Miguel | Done |
+| **TS-05** | Persistencia en localStorage y sincronización individual de gastos | **TSK-S4-37** | Cola local de gastos | Conservar los gastos sin conexión en localStorage y mostrar las operaciones pendientes de envío en la Web App. | 4 h | Sanca Condori, Miguel | Done |
+| **TS-05** | Persistencia en localStorage y sincronización individual de gastos | **TSK-S4-38** | Sincronización y duplicados | Enviar cada gasto pendiente al recuperar conexión, retirar los envíos exitosos y utilizar clientSyncId para evitar registros duplicados en el backend. | 5 h | Sanca Condori, Miguel | Done |
+| **US-42** | Programación de consulta de telemetría satelital | **TSK-S4-39** | Consulta satelital programada | Implementar la ejecución periódica de consultas para los polígonos vinculados, según la frecuencia definida en los criterios de aceptación. | 5 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-42** | Programación de consulta de telemetría satelital | **TSK-S4-40** | Control de cuota de consultas | Implementar la cola o limitación de solicitudes al proveedor y comprobar que la ejecución programada respete su umbral de llamadas. | 4 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-46** | Generación de alertas por pronóstico meteorológico importado | **TSK-S4-41** | Importación del pronóstico | Obtener y persistir el pronóstico de AgroMonitoring para el polígono de la parcela mediante POST /api/v1/climate-forecasts/imports. | 5 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-46** | Generación de alertas por pronóstico meteorológico importado | **TSK-S4-42** | Generación de alertas regionales | Evaluar el pronóstico importado para generar alertas de heladas y estrés hídrico, y mostrar su región, severidad y vigencia en la aplicación. | 5 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | **TSK-S4-43** | Destinatarios de alertas | Procesar el evento de alerta y seleccionar a los productores con parcelas en la región cuando la severidad sea HIGH o CRITICAL. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-47** | Envío de alertas agroclimáticas por correo mediante Brevo | **TSK-S4-44** | Envío de correo con Brevo | Enviar el correo de alerta mediante el puerto EmailSender y el adaptador Brevo con la configuración del servidor. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-53** | Publicación y consulta de boletines regionales en la aplicación | **TSK-S4-45** | Publicación de boletines | Registrar el boletín regional mediante sus comandos, servicios y endpoints para su consulta en la aplicación. | 4 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-53** | Publicación y consulta de boletines regionales en la aplicación | **TSK-S4-46** | Consulta regional en la Web App | Mostrar los boletines disponibles para la región y su contenido desde las vistas de asesoría. | 3 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | **TSK-S4-47** | Emisión del certificado | Emitir el certificado de calidad del lote con número, fecha, identificador del emisor y hash SHA-256 del documento. | 5 h | Torres Huaman, Alexis Calin | Done |
+| **US-60** | Emisión y descarga de certificado de calidad en PDF con hash SHA-256 | **TSK-S4-48** | Descarga del certificado PDF | Recuperar el documento por identificador y descargarlo desde la Web App con la información de calidad del lote. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | **TSK-S4-49** | QR dentro del certificado | Construir el QR con la ruta pública de verificación e incorporarlo al PDF del certificado. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-61** | Generación de QR de trazabilidad incorporado en el certificado PDF | **TSK-S4-50** | Verificación pública | Resolver la consulta pública del certificado y presentar sus datos y estado en la página de verificación de la Web App. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | **TSK-S4-51** | Operación de emisión | Procesar POST /api/v1/quality-certificates, validar el emisor y el lote y registrar el certificado emitido. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **TS-04** | Endpoints de emisión de certificados y descarga de PDF con QR | **TSK-S4-52** | Operación de descarga | Servir GET /api/v1/quality-certificates/{qualityCertificateId}/document con el documento PDF del certificado solicitado. | 4 h | Torres Huaman, Alexis Calin | Done |
+| **US-05** | Demostración del producto mediante video | **TSK-S4-53** | Video en la Landing Page | Configurar el identificador QbSAPVPGZsU y su miniatura en la sección de demostración, conservando la carga del reproductor al pulsar el botón. | 2 h | Tejada Pumacayo, Yamil Jared | Done |
+| **US-05** | Demostración del producto mediante video | **TSK-S4-54** | Validación de reproducción | Comprobar la reproducción del video en el sitio publicado y su disponibilidad para visitantes sin iniciar sesión. | 1 h | Tejada Pumacayo, Yamil Jared | Done |
+
+**Total estimado: 218 horas para 54 tareas.** Los **128 Story Points** de la planificación corresponden a las historias; las horas detallan la estimación de sus tareas y no implican una conversión entre ambas unidades.
+
+---
+
+
 #### 5.2.4.4. Development Evidence for Sprint Review
+
+Durante el Sprint 4, el trabajo en los tres productos se concentró en conectar el acceso desde el Website con los recorridos de la Web Application y la API REST. Los principales cambios abarcaron el registro de gastos y rendimientos de campaña, la conciliación de suscripciones con Mercado Pago, la gestión de socios y asesores, el monitoreo satelital y la verificación pública de certificados.
+
+Las tablas muestran commits representativos de implementación, integración, pruebas y configuración incorporados a `develop` entre el 16 de noviembre y el 4 de diciembre de 2026. La columna Branch identifica la rama que incorporó el cambio a `develop`, según el historial de fusiones. Las fechas corresponden al registro de cada commit en hora de Lima. El símbolo — indica que el mensaje del commit carece de cuerpo.
+
+##### Website
+
+Los botones del catálogo de planes se actualizaron para dirigir al visitante al inicio de sesión de SumaqAgro.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-website | `feature/plan-cta-login` | [`c295489`](https://github.com/dymbia-opensource/sumaq-agro-website/commit/c29548997e34f8c787e98e4139930ce81e2a6d4a) | feat(pricing): update plan contact links to redirect users to sign-in page | — | 2026-11-24 |
+
+##### Web Application
+
+La aplicación Angular incorporó la recuperación de contraseña, el registro de gastos y rendimientos mediante el libro de campaña y el flujo de pago con Mercado Pago. También se integraron la búsqueda de socios por correo, la gestión del equipo técnico y la visualización de imágenes satelitales. Se ajustaron los recorridos de certificación, se migraron las pruebas a Karma y Jasmine y se configuró el consumo de la API en Railway.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-web-app | `feature/iam-platform-alignment` | [`0ce8be0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/0ce8be02cb473f0fcf1840daf601630612d0081b) | feat(password-recovery): implement password recovery and reset API endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/farming-campaign-ledger` | [`407861e`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/407861efc1744482da23f6ce4532aada1b84016f) | feat(farming): record expenses and yields through the campaign ledger endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/farming-campaign-ledger` | [`4820c72`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/4820c72f8fa4c04c898ed7150276f30f13e1bb2f) | feat(crop): add forecast import functionality and improve UI elements | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/platform-changed-endpoints` | [`d8fba58`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8fba58170c3c79628e2be12c5b85f0e12f048a5) | fix(certification): update document retrieval and download methods to use ID | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/subscriptions-mercado-pago` | [`88558dd`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/88558ddb0557d9bb53a9e575da7c9ffe1bc3b3e7) | feat(subscriptions): pay with Mercado Pago and show the payment result page | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-onboarding` | [`9d9abb0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/9d9abb001fdf8b1fb37ca166a74eec88d4e1f81d) | feat(profiles): look up producers by email and link member accounts | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-onboarding` | [`a101576`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/a1015766000d58d16f4db1087af1240853d39a4f) | feat(profiles): implement technical team management and invitation system | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/ui-review-fixes` | [`d4449a5`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d4449a583c74c90d3cb30cf1ec304cf73c15d124) | feat(certificates): add loading indicator and improve quality category translation | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/automatic-satellite-observation-import` | [`8aa6aa9`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8aa6aa97591fd252f8df2b0b12b2f07fce205431) | feat(crop): implement request for latest satellite observation import | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/satellite-index-imagery` | [`e1b8667`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e1b86672d0dcea5fee42c6a4981e31b938ff72f8) | feat(crop): add satellite imagery store for managing imagery data and loading logic | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/satellite-index-imagery` | [`57f40f8`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/57f40f885f2e94e65673d8ae328e4940fb62920d) | feat(crop): enhance satellite imagery controls and error handling | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/public-verification-footer` | [`35d2016`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/35d201674ec214ed91ad9fb045eb7e16e48fc0f2) | feat(certification): show legal footer on the public certificate verification page | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/karma-jasmine-tests` | [`bc642f6`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/bc642f6b76bbc1059052e533371982c90d19f389) | build: replace vitest with karma and jasmine as in the reference app | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-endpoints` | [`c18a0b0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/c18a0b0015ce03bfeb546e9c5afa7f6c3c152379) | fix(password-recovery): update endpoint URLs for password recovery requests | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/certification-verification-title` | [`d8ab265`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8ab265272e08d49ed7170cd97a6761afeacd25d) | fix(certification): keep the verification page title lines from overlapping | — | 2026-11-29 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/align-api-routes` | [`8cf6628`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8cf6628ba527c072f80aec1dc10d3b29a81ab6ef) | fix(subscriptions): reconcile checkout payments and open the dashboard | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-data-agronomist` | [`b0ac8bd`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/b0ac8bdf46f6ec9f0fc2d97b3cb9cdf2ccae94fc) | feat(profiles): add sector field to farmer profile and update validation logic | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-data-agronomist` | [`8ba3558`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8ba355853acbe9515db7aed4a1a53c7a1eba764a) | feat(profiles): add profile completion dialog for plot registration | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/update-footer` | [`b5cc66c`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/b5cc66c8c116a790be6e10b03a00c0406941f588) | feat(footer): enhance footer with API documentation links and integration details | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/config-railway-api` | [`dbe0b0b`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/dbe0b0b7ca6ddcf7be433ef69e9ca52bd57827e6) | fix(environment): update API base URL and add documentation link | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/flat-layer-folders` | [`616a3c0`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/616a3c07db065539de93e7f8978e65cfd0794b7d) | refactor: flatten domain and infrastructure folders and move routes to presentation | Follow the layout of the reference application: domain/model and infrastructure without subfolders, *-api-endpoint.ts, *-assembler.ts and *-response.ts file names, and &lt;context&gt;.routes.ts inside presentation. | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/stores-through-api` | [`8ebd40a`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8ebd40ae3bf58e948aa1bac1c23155ae7d08b806) | refactor(farming): reach the offline queue and cost reports through the farming api | — | 2026-12-03 |
+| dymbia-opensource/sumaq-agro-web-app | `feature/cooperative-members-template` | [`9d0c97b`](https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/9d0c97bc1602265433eeaea630f28d4e62ef8cf1) | fix(profiles): remove unneeded optional chaining on cooperative members | — | 2026-12-04 |
+
+##### Web Services
+
+El backend de Spring Boot añadió las operaciones y la persistencia del libro de campaña, la confirmación y conciliación de pagos y la gestión de invitaciones a asesores. También se incorporaron la importación de pronósticos y observaciones satelitales, las alertas por correo con Brevo y el enlace del QR de certificados a la vista pública de verificación.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| dymbia-opensource/sumaq-agro-platform | `feature/faming-crop-campaign` | [`c257634`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/c257634ca3533274d6c3e524a191ba7f5e6bbe9f) | feat(crop-campaign): add CropCampaignId record and ExpenseCategory enum for cost ledger management | — | 2026-11-17 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-aggregates-alignment` | [`9364474`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/93644740c8cb585ddb9fd4ad3245423135136986) | refactor(farming): store the soil baseline as an embeddable and rename persistence converters | — | 2026-11-20 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`1c08efa`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/1c08efad40549fecf8523dfb8602b72b402e50b3) | feat(campaign-ledger): add unit tests for Campaign Ledger | — | 2026-11-20 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`03c2581`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/03c2581098857e17556014d9e2f226560668c34a) | feat(campaign-ledger): add campaign ledger REST endpoints | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/farming-campaign-ledger` | [`464479a`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/464479a8373a4ef12c8efcca0d16c139f92f34a9) | feat(campaign-ledger): add command, query services and campaign event handlers | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/crop-agromonitoring-weather` | [`a0f0bf0`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/a0f0bf0cef67b6bb069e16ac72f19fdf1438c034) | feat(crop): import climate forecasts and issue frost and water stress alerts | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/subscriptions-mercadopago` | [`5ea4388`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/5ea43881e45a3ae7bebd91445a691cf1d5cc217a) | feat(subscriptions): pay plans with Mercado Pago and confirm payments | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/profiles-brevo-invitation` | [`9bd20b4`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9bd20b4de4ac05742d5cba0697edb6c0c8ede0aa) | feat(profiles): send the agronomist invitation email with Brevo | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/crop-email-alerts` | [`eafb866`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/eafb8661bda4c72edf2feaff7a4b03b8d41cf23a) | feat(crop): email serious agroclimatic alerts to the producers of the region | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/notifications-brevo-only` | [`74e1655`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/74e1655a496d20ec99e173ac91b872987e33ad7d) | refactor(notifications): remove Twilio and keep alerts by email with Brevo | — | 2026-11-22 |
+| dymbia-opensource/sumaq-agro-platform | `feature/cooperative-onboarding` | [`153d7b4`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/153d7b46ea8b28506ca3ed3874af02fb0e681362) | feat(profiles): link members by email, list the technical team and look up producers for the director | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-platform | `feature/cooperative-onboarding` | [`6265274`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/62652741bc8bc223050f7bc7a95205cd511eb0c8) | feat(profiles): implement acceptance of agronomist invitations to join cooperative teams | — | 2026-11-23 |
+| dymbia-opensource/sumaq-agro-platform | `feature/api-hardening` | [`9d0de73`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de737db93c46d6439b63c011660d818c8cd7c) | fix(api): secure the director endpoints, hide private profile data and document every endpoint in Swagger | — | 2026-11-24 |
+| dymbia-opensource/sumaq-agro-platform | `feature/automatic-satellite-observation-import` | [`1671961`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/16719617097b17bd0133bbcef87cdc27cbc5ad24) | feat(crop): add endpoint to import the latest satellite observation for a plot | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-platform | `feature/satellite-index-imagery` | [`e87358c`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/e87358c720c66b958a4de27d9472b06efba90963) | feat(crop): implement controller and resource for satellite observation imagery retrieval | — | 2026-11-26 |
+| dymbia-opensource/sumaq-agro-platform | `feature/field-plot-polygon-integration-event` | [`2b2d381`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2b2d3819d918bb3b11da8dc1fb23fbaf1cf1002a) | feat(farming): publish the field plot polygon linked integration event | Farming translates its FieldPlotPolygonLinkedEvent into a public integration event in interfaces/events, as the reference platform does with ProfileCreatedIntegrationEvent. | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/password-recovery-command-service` | [`00face9`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/00face98559cf96748b80694aa05acd3ae3be529) | refactor(iam): move password recovery logic into its command service implementation | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-endpoints` | [`d124394`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d12439455e03747fbba05a4881077245ad5e65b7) | fix(endpoint): rename password recovery paths | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/password-recovery-command-service` | [`266f90b`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/266f90beeec543ee56a71106d4265266dac7df1f) | test(iam): cover the password recovery command service | — | 2026-11-28 |
+| dymbia-opensource/sumaq-agro-platform | `feature/certification-public-verification-page` | [`68c94a2`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/68c94a27639ebd23926e53c9485ad986dfbcb63e) | fix(certification): open the web application verification page from the certificate QR | — | 2026-11-29 |
+| dymbia-opensource/sumaq-agro-platform | `feature/align-adrs` | [`83e2d49`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/83e2d498182ef065fd62e44e8ef29d80f579794c) | feat(api): standardize expense, import, and simulated payment routes | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-platform | `feature/align-adrs` | [`905931b`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/905931b4831db39b6b6e36cbee28087234408391) | feat(payment): add reconcile checkout command and implementation | — | 2026-11-30 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-data-agronomist` | [`f699093`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/f69909392bf9cd7d9def76a906ba3fff195a6c7d) | feat(cooperatives): include sector information in cooperative member details | — | 2026-12-02 |
+| dymbia-opensource/sumaq-agro-platform | `feature/update-subscriptions` | [`58d76b1`](https://github.com/dymbia-opensource/sumaq-agro-platform/commit/58d76b1892293bed149b52799b22653be2c04a54) | feat(subscriptions): update authentication principal handling in checkout and payment routes | — | 2026-12-02 |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
+Durante el **Sprint 4** se avanzó en la integración de la Web Application con los servicios del backend para gestionar suscripciones, socios y asesores, gastos de campaña y seguimiento agronómico. En el recorrido del agricultor se muestran los egresos registrados y el cálculo del punto de equilibrio; en el del directivo, la vinculación de socios y agrónomos y la preparación de lotes; y en el del asesor, la consulta de parcelas asignadas, reportes e inspecciones. La Landing Page incorporó la demostración del producto y la actualización de los integrantes del equipo.
+
+**Video de navegación del Sprint 4**
+
+El video presenta los recorridos de la Web Application para agricultores, directivos de cooperativas y asesores agronómicos.
+
+![Video de navegación de SumaqAgro — Sprint 4](assets/img/chapter-5/sprint-4/img-navigation-sprint-4.png)
+
+**Link del video:** [https://upcedupe-my.sharepoint.com/:v:/…?e=jj700l](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241h037_upc_edu_pe/IQCmtfzEPNwiRo3btCozGMBOAYPF8UJ4bKKLMGtK0Mrk-WE?e=jj700l)
+
+##### Landing Page
+
+En este sprint se incorporó el video **About-the-Product** en la sección de demostración y se actualizó la presentación del equipo con **Alexis Torres** y **Gustavo Olivares**. La Landing Page reúne la propuesta de valor, las soluciones, los planes y la información de Dymbia. La versión final del Website incorpora el video **About-the-Team** en el bloque «Conoce a Dymbia».
+
+###### 1. Inicio y propuesta de valor
+
+La portada presenta SumaqAgro como una herramienta para monitorear cultivos de papa y café, conocer sus costos y documentar la calidad de la cosecha. Incluye accesos a los planes, la demostración del producto y el inicio de sesión, junto con el selector de idioma.
+
+![img-1.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-1.png)
+
+###### 2. Presentación de la plataforma y del problema
+
+Se muestra una vista de referencia del panel agrícola y se explican los problemas que aborda el producto: detección tardía de riesgos, gastos dispersos y falta de registros de calidad. Las cifras del sector se presentan acompañadas de sus fuentes.
+
+![img-2.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-2.png)
+
+###### 3. Soluciones para cada segmento
+
+La sección organiza la oferta en cuatro herramientas: monitoreo de vigor y humedad, contabilidad de costos, certificación de cosechas y atención agronómica. Los controles superiores permiten seleccionar el contenido para agricultores, cooperativas o asesores.
+
+![img-3.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-3.png)
+
+###### 4. Explicación del uso de SumaqAgro
+
+El recorrido se resume en tres pasos: registrar la parcela, consultar la información satelital y utilizar los costos y certificados para tomar decisiones. Una imagen de la vista de salud del cultivo acompaña la explicación y permite reconocer la interfaz de la aplicación.
+
+![img-4.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-4.png)
+
+###### 5. Video About-the-Product
+
+Se incorporó el video **About-the-Product** para presentar el funcionamiento de SumaqAgro, desde el registro de una parcela hasta la emisión de un certificado. La sección muestra la miniatura y el botón que permite iniciar la reproducción dentro de la Landing Page, como parte de la **US-05**.
+
+![img-5.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-5.png)
+
+###### 6. Presentación de los segmentos objetivo
+
+La sección «¿A quién ayudamos?» distingue a agricultores independientes, cooperativas y asociaciones, y asesores técnicos. La captura muestra el contenido de cooperativas, centrado en compartir información de productores y cosechas, junto con los controles de selección y pausa de la presentación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-6.png)
+
+###### 7. Planes y modalidades de suscripción
+
+Se presentan los planes Semilla, Cooperativa Pro y Asesor Técnico con sus precios, límites y herramientas incluidas. El visitante puede comparar las opciones mensuales y anuales y dispone de un botón de elección para continuar con la contratación en la aplicación.
+
+![img-7.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-7.png)
+
+###### 8. Metas de impacto y testimonios
+
+La página reúne las metas de reducción de pérdidas, ahorro de tiempo y ampliación de la supervisión agrícola, junto con las tarjetas de testimonios. Esta sección comunica los beneficios esperados del producto; las cifras se presentan como metas y no como resultados medidos durante el sprint.
+
+![img-8.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-8.png)
+
+###### 9. Presentación de Dymbia y actualización del equipo
+
+Se presenta la misión y visión de Dymbia y se actualizaron las tarjetas del equipo para incluir a **Alexis Torres** y **Gustavo Olivares**, junto con **Yamil Tejada**, **Miguel Sanca** y **Cristina Yarleque**. Las tarjetas muestran la fotografía, el nombre, el rol y el acceso a GitHub de cada integrante.
+
+![img-9.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-9.png)
+
+###### 10. Espacio About-the-Team y preguntas frecuentes
+
+La captura muestra el bloque «Conoce a Dymbia» y las preguntas frecuentes. Se tomó antes de incorporar el video **About-the-Team**, que puede reproducirse en la versión final del Website. Los enlaces y la secuencia del video se detallan en Conclusiones.
+
+![img-10.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-10.png)
+
+###### 11. Selección de perfil y enlaces de cierre
+
+El cierre permite elegir entre agricultor, cooperativa y asesor, y muestra el plan correspondiente; en la captura está seleccionado el Plan Semilla. El pie de página reúne accesos al producto, información del equipo, soporte, redes y políticas de términos de servicio, privacidad y cookies.
+
+![img-11.png](assets/img/chapter-5/sprint-4/landing-page-evidence/img-11.png)
+
+
+##### Web Application
+
+##### 1. Farmer
+
+Las capturas presentan el recorrido del agricultor en la Web Application: registro de parcelas, consulta del cultivo, seguimiento de campañas y gastos, atención agronómica y gestión de su cuenta y suscripción.
+
+###### 1.1. Consulta de alertas agroclimáticas
+
+El agricultor selecciona la Parcela El Mirador y consulta la información de su región, Lurín. La pantalla muestra que no hay alertas, pronósticos ni boletines registrados y ofrece la opción de importar el pronóstico de cinco días.
+
+![img-1-agricultural-alerts.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-agricultural-alerts.png)
+
+###### 1.2. Bandeja de consultas al asesor
+
+La vista reúne los reportes de plagas y permite filtrarlos por parcela, severidad y estado, además de acceder a inspecciones y recetas técnicas. En la captura no hay casos registrados y se informa que la parcela todavía no tiene un asesor asignado.
+
+![img-1-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-consult-the-advisor.png)
+
+###### 1.3. Salud del cultivo y observación satelital
+
+Se muestra el polígono de la parcela sobre el mapa, con NDVI seleccionado y controles de capa y opacidad. El panel presenta NDVI 0.21, NDWI 0.06 y una captura de Landsat 8 de abril de 2022; el aviso de nubosidad de 99.9 % indica que estos valores deben interpretarse con cautela.
+
+![img-1-crop-health.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-crop-health.png)
+
+###### 1.4. Consulta de la campaña agrícola
+
+La campaña 2026-II de papa Canchán aparece en curso con tres gastos registrados y una inversión de S/ 9,300.00. Se muestran el rendimiento, el costo por hectárea y el precio de equilibrio, junto con las opciones de editar, exportar el reporte y cerrar la campaña.
+
+![img-1-my-campaigns.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-campaigns.png)
+
+###### 1.5. Gastos registrados por categoría
+
+El libro financiero presenta S/ 2,000.00 en insumos, S/ 7,200.00 en mano de obra y S/ 100.00 en transporte, que suman S/ 9,300.00. La tabla detalla cada movimiento y permite filtrar por categoría; a la derecha se encuentra el campo de rendimiento esperado para calcular el punto de equilibrio.
+
+![img-1-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-expenses-and-earnings.png)
+
+###### 1.6. Suscripción activa e historial de pagos
+
+La cuenta muestra el Plan Semilla activo, con facturación mensual de S/ 49.00 y una cuota de cuatro parcelas. Se visualizan las fechas del periodo, un pago con estado completado y el acceso a su recibo, además de las opciones de cambiar de plan y cancelar la renovación.
+
+![img-1-my-subscription.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-subscription.png)
+
+###### 1.7. Datos iniciales para registrar una parcela
+
+El primer paso del registro recoge el nombre de la parcela, cultivo, variedad, región, fecha estimada de siembra y área declarada. La captura muestra los datos de El Mirador con papa Canchán y el botón para continuar a la delimitación del terreno en el mapa.
+
+![img-1-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-register-plot.png)
+
+###### 1.8. Configuración de la cuenta y ayuda
+
+La cuenta del agricultor reúne sus datos personales y de contacto, con acceso a la edición del perfil y al flujo de recuperación de contraseña. También permite seleccionar el idioma de la aplicación y acceder a los manuales de ayuda.
+
+![img-1-settings-and-help.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-settings-and-help.png)
+
+###### 1.9. Formulario de reporte de plagas
+
+El agricultor prepara un reporte para la Parcela El Mirador, describe la presencia de plagas y selecciona severidad alta. El formulario presenta el botón de envío y el acceso a la bandeja de reportes para continuar el seguimiento del caso.
+
+![img-2-consult-the-advisor.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-consult-the-advisor.png)
+
+###### 1.10. Reporte de costos y estimación de ganancia
+
+El reporte muestra un punto de equilibrio de S/ 93.00 por saco y un costo de S/ 6,038.96 por hectárea. Con un precio ofrecido de S/ 107.00 y un rendimiento de 100 sacos, la pantalla estima una ganancia de S/ 1,400.00 y ofrece la exportación del reporte.
+
+![img-2-my-expenses-and-earnings.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-my-expenses-and-earnings.png)
+
+###### 1.11. Cálculo del punto de equilibrio
+
+Tras registrar un rendimiento esperado de 100 sacos, la vista de gastos muestra un precio mínimo de S/ 93.00 por saco para recuperar la inversión de S/ 9,300.00. El resultado aparece junto al detalle de los tres egresos de la campaña.
+
+![img-2-register-plot.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-2-register-plot.png)
+
+###### 1.12. Panel principal del agricultor
+
+El panel de El Mirador reúne el NDVI registrado, la inversión de S/ 9,300.00 y el punto de equilibrio de S/ 93.00 por saco. Incluye accesos al mapa, las campañas y los gastos, y un gráfico de distribución de costos; el espacio del historial NDVI muestra su estado sin datos de evolución.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-main-screen.png)
+
+##### 2. Cooperative director
+
+Las capturas muestran la gestión de la cooperativa desde la cuenta del directivo: registro institucional, incorporación de socios y agrónomos, consulta de parcelas, coordinación de inspecciones, suscripción y preparación de lotes de cosecha.
+
+###### 2.1. Registro de la cooperativa
+
+El directivo completa el nombre legal, el RUC y la región de la organización. La captura presenta los datos de Corp Lima y el botón para registrar la cooperativa desde su cuenta.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-1.png)
+
+###### 2.2. Registro de un socio mediante su correo
+
+El directivo busca una cuenta de productor por correo y la aplicación recupera sus datos para incorporarla al padrón. En el formulario se confirma que la cuenta fue encontrada y se muestra el sector que acompañará el registro del socio.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-2.png)
+
+###### 2.3. Expediente del socio y sus parcelas
+
+El expediente muestra al socio activo, su DNI, sector y la Parcela El Mirador vinculada a su cuenta. En este punto la parcela todavía no tiene asesor; el control de asignación permanece deshabilitado y se indica que debe incorporarse un agrónomo desde la configuración del equipo técnico.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-3.png)
+
+###### 2.4. Preparación de una inspección de campo
+
+La pantalla permite seleccionar un reporte de plagas relacionado con El Mirador e ingresar la fecha y hora de visita. La captura muestra el formulario preparado para programar la inspección y el listado todavía sin inspecciones.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-4.png)
+
+###### 2.5. Incorporación de un agrónomo al equipo técnico
+
+La configuración muestra a Alexandro Caceres dentro del equipo técnico y confirma que se incorporó por contar con una cuenta existente. También se presenta el formulario de invitación por correo y la explicación del registro para agrónomos nuevos.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-5.png)
+
+###### 2.6. Suscripción de la cooperativa
+
+La cuenta presenta Cooperativa Pro activa, con tarifa mensual de S/ 189.00 y cuota de 50 parcelas. El historial muestra un pago completado con referencia de demostración y acceso al comprobante, junto con las opciones de cambiar el plan y cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-6.png)
+
+###### 2.7. Formulario de registro de un lote de cosecha
+
+El directivo prepara el lote 114, seleccionando al socio productor, la Parcela El Mirador, el cultivo de papa andina y la fecha de cosecha. La pantalla ofrece la opción de guardar el lote para iniciar su seguimiento de calidad; el listado aún aparece sin lotes.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-7.png)
+
+###### 2.8. Selección del agrónomo para una parcela
+
+Tras incorporar al asesor al equipo técnico, el expediente permite seleccionar a Alexandro Caceres para la Parcela El Mirador. El botón de asignación está habilitado, mientras la tarjeta todavía indica que la parcela no tiene asesor asignado.
+
+![img-8.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-8.png)
+
+###### 2.9. Confirmación de la inspección programada
+
+La aplicación confirma que la inspección se programó correctamente y presenta el registro asociado a la Parcela El Mirador. La tarjeta muestra el estado «Programada», la fecha y hora de visita y el agrónomo Alexandro Caceres como responsable.
+
+![img-9.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-9.png)
+
+###### 2.10. Panel principal de la cooperativa
+
+El panel de Corp Lima resume un socio activo y un agrónomo con parcelas asignadas. Desde las tarjetas se puede acceder al padrón y a la configuración, mientras el menú reúne las consultas de cultivo, certificados, alertas y reportes de plagas.
+
+![img-main-screen.png](assets/img/chapter-5/sprint-4/app-web-evidence/2-cooperative/img-main-screen.png)
+
+##### 3. Agronomic advisor
+
+Las capturas del asesor agronómico presentan la atención de los reportes de plagas, las parcelas asignadas, la consulta satelital y regional, y el seguimiento de las inspecciones. También muestran la administración del perfil y la suscripción del asesor.
+
+###### 3.1. Revisión de reportes de plagas
+
+El asesor consulta el reporte de la Parcela El Mirador enviado por el productor Yamil Tejada. La tarjeta muestra el estado pendiente, severidad alta y la descripción del problema, con accesos al seguimiento del caso y a la programación de una inspección.
+
+![img-1.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-1.png)
+
+###### 3.2. Consulta satelital de la parcela asignada
+
+El asesor visualiza el polígono de El Mirador y puede alternar entre NDVI y NDWI y ajustar la opacidad de la capa. La captura presenta una observación de Landsat 8 de abril de 2022, con NDVI 0.21 y NDWI 0.06, acompañada del aviso de nubosidad elevada.
+
+![img-2.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-2.png)
+
+###### 3.3. Alertas regionales y formulario de boletines
+
+La vista permite consultar la información agroclimática de Lurín y preparar un boletín con título y contenido. En la captura no hay alertas, pronósticos ni boletines registrados; el botón de publicación permanece deshabilitado mientras el formulario está vacío.
+
+![img-3.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-3.png)
+
+###### 3.4. Parcelas asignadas al asesor
+
+El Mirador aparece vinculado activamente al agrónomo, con el nombre del productor y un caso pendiente de atención. Desde la tarjeta se puede abrir la consulta de casos o acceder al monitoreo del cultivo.
+
+![img-4.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-4.png)
+
+###### 3.5. Perfil y datos de contacto del agrónomo
+
+La sección muestra la cuenta de Alexandro Caceres con el rol de asesor agronómico y sus datos personales y de contacto. Incluye accesos para editar la cuenta, solicitar el cambio de contraseña y seleccionar el idioma de la aplicación.
+
+![img-5.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-5.png)
+
+###### 3.6. Suscripción del asesor técnico
+
+La cuenta presenta el Plan Asesor Técnico activo, con tarifa mensual de S/ 89.00 y las fechas del periodo contratado. El historial muestra un pago completado con referencia de demostración y acceso al recibo, además de las opciones de cambiar de plan o cancelar la renovación.
+
+![img-6.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-6.png)
+
+###### 3.7. Seguimiento de la inspección y registro de hallazgos
+
+El asesor consulta la inspección programada para El Mirador, con su fecha de visita y responsable. La tarjeta incluye un campo para registrar los hallazgos, con un mínimo de diez caracteres, y el botón para completar la visita; en la captura la inspección todavía figura como programada.
+
+![img-7.png](assets/img/chapter-5/sprint-4/app-web-evidence/3-agronomic/img-7.png)
+
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+Durante el Sprint 4, se documentaron operaciones REST de recuperación de contraseña, gestión de cooperativas y asesores, suscripciones y pagos, libro financiero, alertas agroclimáticas y certificación de cosechas. El backend de SumaqAgro se implementa en Java con Spring Boot. La especificación OpenAPI se consulta mediante Swagger UI.
+
+- **Swagger UI del backend desplegado en Railway** — <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html>
+- **Especificación OpenAPI en Railway** — <https://sumaq-agro-platform-production.up.railway.app/v3/api-docs>
+- **Swagger UI local** — <http://localhost:8080/swagger-ui/index.html>
+- **Especificación OpenAPI local** — <http://localhost:8080/v3/api-docs>
+- **Repositorio de Web Services** — <https://github.com/dymbia-opensource/sumaq-agro-platform>
+
+##### Operaciones documentadas por bounded context
+
+Las rutas son relativas a `/api/v1`. Por ejemplo, para consultar un libro de campaña se llama a `GET http://localhost:8080/api/v1/crop-campaigns/12/campaign-ledger`. Las operaciones protegidas requieren un token Bearer y los cuerpos indicados como JSON se envían con `Content-Type: application/json`. Los ejemplos se abrevian y usan datos ficticios. La especificación contiene los esquemas completos.
+
+###### IAM
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-13 | Solicitar recuperación | `POST /authentication/password-recovery/requests` | JSON con `email`. | `202 Accepted`, sin cuerpo. La solicitud fue aceptada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/requestReset> |
+| US-13 | Restablecer contraseña | `POST /authentication/password-recovery/resets` | JSON con `token` y `newPassword`. | `204 No Content`. El cambio se completó. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Password%20Recovery/resetPassword> |
+
+###### Profiles
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-19 | Invitar asesor | `POST /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta y JSON con `email`. | `201 Created`, `{"id":1}`. Identifica la invitación registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/inviteAgronomist> |
+| US-19 | Consultar invitaciones | `GET /cooperatives/{cooperativeId}/invitations` | `cooperativeId` en ruta. | `200 OK`, `[]` si no hay invitaciones. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getInvitations> |
+| US-20 | Asignar asesor | `POST /agronomist-assignments` | JSON con `cooperativeId`, `agronomistUserId` y `plotId`. | `201 Created`, `{"id":1,"plotId":8}`. Identifica la asignación y su parcela. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/assignAgronomistToPlot> |
+| US-20 | Reasignar asesor | `POST /agronomist-assignments/{assignmentId}/reassignments` | `assignmentId` en ruta y JSON con `agronomistUserId`. | `200 OK`, `{"id":1,"agronomistUserId":12}`. Identifica al asesor asignado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/reassignAgronomist> |
+| US-20 | Consultar asignaciones | `GET /agronomist-assignments` | Filtros opcionales `cooperativeId`, `producerUserId`, `agronomistUserId` y `plotId`. | `200 OK`, `[]` si no hay coincidencias. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agronomist%20Assignments/getAssignments> |
+| US-21 | Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en ruta. | `200 OK`, `[{"id":1,"cooperativeId":4}]`. Lista los socios de la cooperativa. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/getMembers> |
+| US-21 | Vincular cuenta de un socio | `PUT /cooperatives/{cooperativeId}/members/{memberId}/account` | `cooperativeId` y `memberId` en ruta, JSON con `email`. | `200 OK`, `{"id":1,"userId":10}`. Identifica la cuenta vinculada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Cooperatives/linkMemberAccount> |
+
+###### Subscriptions
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-23 | Consultar planes | `GET /plans` | Sin parámetros. | `200 OK`, `[{"code":"SEED","currency":"PEN"}]`. Muestra el código y la moneda del plan. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Plans/getAllPlans> |
+| US-23, US-24, TS-07 | Crear checkout | `POST /subscriptions/me/checkout-sessions` | JSON con `planCode` y `billingCycle`. | `201 Created`, `{"reference":"demo-01","currency":"PEN"}`. La respuesta también incluye la URL de checkout. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/startPaymentCheckout> |
+| US-24, US-25, TS-07 | Conciliar pago | `POST /subscriptions/me/payment-reconciliations` | JSON con `reference`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el estado del pago asociado a la referencia. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/reconcilePayment> |
+| US-24, US-25, TS-07 | Confirmar pago | `POST /subscriptions/me/payment-confirmations` | JSON con `paymentId`. | `200 OK`, `{"reference":"demo-01","currency":"PEN"}`. Devuelve el pago consultado al proveedor. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/confirmPayment> |
+| US-24, TS-07 | Recibir notificación del proveedor | `POST /payment-notifications` | Consulta con `type=payment` y `data.id`, o JSON de notificación de Mercado Pago. | `200 OK`, sin cuerpo. Acusa recibo de la notificación. La activación se comprueba consultando la suscripción. | <https://github.com/dymbia-opensource/sumaq-agro-platform/blob/develop/src/main/java/com/dymbia/sumaqagro/platform/subscriptions/interfaces/rest/PaymentNotificationsController.java> |
+| US-25, US-26 | Consultar vigencia | `GET /subscriptions/me` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}` con datos del plan y vigencia, o `204` si no hay suscripción. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMySubscription> |
+| US-26 | Cancelar renovación | `POST /subscriptions/me/cancellation` | Sesión de la cuenta. | `200 OK`, `{"planCode":"SEED"}`. Devuelve la suscripción actualizada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/cancelMySubscription> |
+| US-27 | Consultar historial de pagos | `GET /subscriptions/me/payments` | Sesión de la cuenta. | `200 OK`, `[]` cuando la cuenta todavía no tiene pagos. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Subscriptions/getMyPayments> |
+
+###### Farming
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-31 | Registrar línea base del suelo | `PUT /field-plots/{fieldPlotId}/soil-baseline` | `fieldPlotId` en ruta. JSON con `ph`, `texture`, `organicMatterPercentage` y `recordedAt`. | `200 OK`, `{"id":8,"soilBaseline":{"ph":6.5}}`. La parcela incluye su línea base. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Field%20Plots/recordSoilBaseline> |
+| US-35 | Cerrar campaña | `POST /crop-campaigns/{cropCampaignId}/closures` | `cropCampaignId` en ruta. | `200 OK` con un objeto `message` que confirma el cierre. Un `409` indica un conflicto de estado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Crop%20Campaigns/closeCropCampaign> |
+| US-37, US-38, TS-05 | Registrar o sincronizar un egreso | `POST /campaign-ledgers/{campaignLedgerId}/expenses` | `campaignLedgerId` en ruta. JSON con `category`, `expenseDate`, `clientSyncId` para sincronización y los campos según categoría, como `inputName`, `quantity`, `unitPrice` o `activity`, `workers`, `days`, `dailyWage`. | `201 Created`, `{"id":1,"currency":"PEN","totalInvestment":150}`. Devuelve el libro con el total actualizado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/recordExpense> |
+| US-40, TS-03 | Guardar estimación de rendimiento | `PUT /campaign-ledgers/{campaignLedgerId}/yield-estimate` | `campaignLedgerId` en ruta y JSON con `expectedYield` y `actualYield` según corresponda. | `200 OK`, `{"expectedYield":120,"breakevenPrice":37.5}`. Devuelve la estimación y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/estimateCampaignYield> |
+| US-40, TS-03 | Consultar libro por campaña | `GET /crop-campaigns/{cropCampaignId}/campaign-ledger` | `cropCampaignId` en ruta. | `200 OK`, `{"id":1,"cropCampaignId":12,"currency":"PEN"}`. Identifica el libro de la campaña. Devuelve `404` si no existe. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerByCropCampaignId> |
+| US-40, TS-03 | Consultar libro por ID | `GET /campaign-ledgers/{campaignLedgerId}` | `campaignLedgerId` en ruta. | `200 OK`, `{"id":1,"totalInvestment":4500,"breakevenPrice":37.5}`. Permite consultar los costos y el punto de equilibrio. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Campaign%20Ledgers/getCampaignLedgerById> |
+
+###### Crop
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-46, US-47 | Importar pronóstico | `POST /climate-forecasts/imports` | JSON con `plotId`. | `200 OK`, `[{"region":"Junín","temperatureCelsius":4}]`. Devuelve pronósticos para la región evaluada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/importClimateForecast> |
+| US-46 | Consultar pronósticos | `GET /climate-forecasts` | `region` en la consulta. | `200 OK`, `[]` si no hay pronósticos registrados para la región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Climate%20Forecasts/getClimateForecastsByRegion> |
+| US-46, US-47 | Consultar alertas | `GET /agroclimatic-alerts` | `region` en la consulta. | `200 OK`, `[{"id":1,"region":"Junín","severity":"HIGH"}]`. Muestra la severidad de la alerta registrada. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Agroclimatic%20Alerts/getAgroclimaticAlertsByRegion> |
+| US-53 | Publicar boletín regional | `POST /regional-bulletins` | JSON con `agronomistId`, `region`, `title` y `content`. | `201 Created`, `{"id":1,"region":"Junín"}`. Identifica el boletín publicado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/publishRegionalBulletin> |
+| US-53 | Consultar boletines regionales | `GET /regional-bulletins` | `region` en la consulta. | `200 OK`, `[]` cuando no hay boletines publicados para esa región. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Regional%20Bulletins/getRegionalBulletinsByRegion> |
+
+###### Certification
+
+| Historia | Acción | Método y ruta | Entrada | Ejemplo abreviado de respuesta | Documentación |
+| --- | --- | --- | --- | --- | --- |
+| US-60, TS-04 | Emitir certificado | `POST /quality-certificates` | JSON con `certificateNumber`, `harvestBatchId` e `issuedByUserId`. | `201 Created`, `{"id":1,"certificateNumber":"DEMO-001"}`. Identifica el certificado emitido. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/issueQualityCertificate> |
+| US-60, TS-04 | Consultar certificado por número | `GET /quality-certificates` | `certificateNumber` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","status":"ACTIVE"}`. Devuelve los datos del certificado buscado. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/getQualityCertificateByNumber> |
+| US-60, US-61, TS-04 | Descargar PDF con QR | `GET /quality-certificates/{qualityCertificateId}/document` | `qualityCertificateId` en la ruta. | `200 OK`, respuesta `application/pdf` con el certificado y su QR de trazabilidad. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Quality%20Certificates/download> |
+| US-61 | Verificar trazabilidad pública | `GET /public/traceability` | `number` y `hash` en la consulta. | `200 OK`, `{"certificateNumber":"DEMO-001","authentic":true}`. Indica que el certificado de prueba es auténtico. | <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html#/Public%20Traceability/verify> |
+
+La sincronización local de **TS-05** envía los egresos individualmente al mismo endpoint de registro. El envío de las alertas por Brevo de **US-47** se activa desde el backend al generarse una alerta que corresponde notificar. El webhook de **TS-07** se documenta con el controlador de Spring Boot. La especificación local consultada no lo muestra.
+
+##### Cambios de contrato y commits del sprint
+
+Las rutas de recuperación pasaron de `/request` y `/reset` a `/requests` y `/resets`. La cancelación usa `/subscriptions/me/cancellation`. La descarga de certificados incorpora `qualityCertificateId` en la ruta y la reasignación de un asesor pasa a `POST /agronomist-assignments/{assignmentId}/reassignments`.
+
+| Commit | Evidencia en el repositorio |
+| --- | --- |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9324cc2> | Documentación OpenAPI de operaciones y recursos de Farming. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de73> | Documentación de operaciones en Swagger y ajustes de acceso. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/570f162> | Ajuste de nombres de rutas y subrecursos REST. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/bd6ae90> | Ajuste de métodos HTTP para operaciones de actualización y acciones. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d124394> | Actualización de las rutas de recuperación de contraseña. |
+| <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/83e2d49> | Estandarización de rutas de egresos, importaciones y pagos simulados. |
+
+En la especificación local, Swagger enumera `200` para solicitar y restablecer la contraseña y para emitir un certificado. Los controladores de `develop` implementan respectivamente `202`, `204` y `201`, que son los códigos consignados en la tabla.
+
+##### Evidencia de ejecución en Swagger UI
+
+![Vista general de Swagger UI de SumaqAgro](assets/img/chapter-5/sprint-4/services-documentation/swagger-overview.png)
+
+La vista general muestra la API `sumaqagro-backend` en Swagger UI y los grupos de operaciones visibles en la captura, como Users, Harvest Batches y Pest Reports.
+
+![Respuesta del libro financiero de la campaña 1 en Swagger UI](assets/img/chapter-5/sprint-4/services-documentation/swagger-campaign-ledger-response.png)
+
+Se ejecutó `GET /api/v1/crop-campaigns/1/campaign-ledger` en el entorno local. El servidor devolvió `200 OK` con el libro de la campaña, los egresos registrados y un total de inversión de **S/ 965**. En esta ejecución, la respuesta muestra un rendimiento esperado de `0`, un rendimiento real sin valor y un precio de equilibrio de `0`.
+
+![Respuesta de la verificación pública del certificado de calidad en Swagger UI](assets/img/chapter-5/sprint-4/services-documentation/swagger-public-traceability-response.png)
+
+Se ejecutó `GET /api/v1/public/traceability` con el número de certificado `12564` y su hash. El servidor respondió con `200 OK`, `status: ACTIVE` y `authentic: true`. La respuesta identificó el lote `2777` de papa andina de la Parcela Los Sauces, en Junín.
+
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
+Durante el Sprint 4 se publicó el frontend en Firebase Hosting y se configuraron los servicios de Spring Boot y MySQL en Railway. El Website mantuvo su publicación en Cloudflare Pages y sirve como punto de entrada a la aplicación.
+
+| Producto o servicio | Plataforma | Acceso |
+| --- | --- | --- |
+| Website | Cloudflare Pages | <https://sumaqagro-landing-page.pages.dev/> |
+| Web Application | Firebase Hosting | <https://sumaqagro-appweb.web.app/> |
+| RESTful Web Services | Railway | API: <https://sumaq-agro-platform-production.up.railway.app/api/v1> · Swagger UI: <https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html> |
+| Base de datos | MySQL en Railway | Conexión JDBC desde el backend. |
+
+##### Website en Cloudflare Pages
+
+El sitio público sirve los archivos estáticos y enlaza al acceso de la aplicación alojada en Firebase. La configuración de Cloudflare Pages está descrita en la sección 5.1.4.1.
+
+![Despliegue de producción del Website en Cloudflare Pages](assets/img/chapter-5/sprint-4/deployment-evidence/cloudflare-pages-deployment.png)
+
+##### Web Application en Firebase Hosting
+
+Se publicó la compilación de Angular en el proyecto `sumaqagro-appweb`. El panel de Hosting muestra la revisión activa y los dominios asignados. El navegador descarga allí los archivos de la aplicación, que envía sus solicitudes a la API de Railway por HTTPS.
+
+![Versión publicada y dominios de la Web Application en Firebase Hosting](assets/img/chapter-5/sprint-4/deployment-evidence/firebase-hosting-release.png)
+
+##### Web Services y MySQL en Railway
+
+En el entorno `production` del proyecto `sumaq-agro` se configuraron los servicios `sumaq-agro-platform` y `MySQL`. La vista **Deployments** identifica como activo y exitoso el despliegue del backend procedente de GitHub. La vista **Architecture** muestra ambos servicios en línea. La vista **Database → Data** muestra las tablas de la aplicación, entre ellas `field_plots`, `crop_campaigns` y `expense_entries`.
+
+![Despliegue activo del backend en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-backend-deployment.png)
+
+![Servicios del backend y MySQL en línea en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-architecture.png)
+
+![Tablas de SumaqAgro en MySQL de Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-mysql-tables.png)
+
+##### Verificación de la persistencia
+
+Queda pendiente adjuntar la evidencia de una operación de escritura y lectura en el entorno publicado. La prueba consiste en registrar un gasto de ejemplo en el libro de campaña desde la Web Application y volver a consultarlo después de recargar, con la sincronización en línea confirmada.
+
+![Gasto de prueba consultado después de recargar la aplicación publicada](assets/img/chapter-5/sprint-4/deployment-evidence/campaign-expense-persistence.png)
+
 #### 5.2.4.8. Team Collaboration Insights during Sprint
+
+En el **Sprint 4**, el equipo actualizó los enlaces de acceso del WebSite y coordinó cambios en la Web Application y los Web Services para registrar gastos y rendimientos, consultar imágenes satelitales y verificar certificados. En el libro de campaña, por ejemplo, ambos trabajos se complementaron: los servicios incorporaron las operaciones de registro y consulta, y la aplicación las conectó con las vistas que usa el agricultor.
+
+El equipo también actualizó el informe con la documentación de los servicios, las evidencias de los recorridos de la aplicación y los resultados de la validación.
+
+##### Aportes del equipo
+
+La tabla resume los commits registrados por cada integrante para la revisión del **Sprint 4**. Incluye cambios de código, pruebas, configuración y documentación. El conteo excluye los commits de fusión.
+
+| Integrante | WebSite | Web Application | Web Services | Informe | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Gustavo Alonso Olivares Lao | 0 | 25 | 24 | 0 | 49 |
+| Miguel Sanca Condori | 1 | 53 | 65 | 12 | 131 |
+| Yamil Jared Tejada Pumacayo | 0 | 22 | 17 | 23 | 62 |
+| Alexis Calin Torres Huaman | 0 | 1 | 2 | 0 | 3 |
+| Cristina Marcela Yarleque Ruiz | 0 | 0 | 0 | 7 | 7 |
+| **Total del equipo** | **1** | **101** | **108** | **42** | **252** |
+
+En GitHub, algunos aportes aparecen con el nombre de usuario de su autor. Gustavo figura como `GeGuMaGu25` y Cristina como `Cris06luna`.
+
+##### WebSite
+
+Repositorio del WebSite. <https://github.com/dymbia-opensource/sumaq-agro-website>
+
+**Miguel Sanca** actualizó los enlaces de las tarjetas de planes para llevar al usuario a la pantalla de inicio de sesión de SumaqAgro. El cambio se integró mediante la rama `feature/plan-cta-login`. <https://github.com/dymbia-opensource/sumaq-agro-website/commit/c29548997e34f8c787e98e4139930ce81e2a6d4a>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-website/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-website/graphs/contributors>
+
+![GitHub Insights Contributors del WebSite durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/website-contributors.png)
+
+![Historial de commits de develop del WebSite durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/website-commits.png)
+
+##### Web Application
+
+- **Gustavo Olivares** configuró Angular ESLint, migró las pruebas a Karma y Jasmine e incorporó el pie de página con enlaces legales en los recorridos de autenticación, suscripción y verificación pública. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/bc642f6b76bbc1059052e533371982c90d19f389>
+- **Miguel Sanca** conectó el registro de gastos y rendimientos con el libro de campaña, incorporó la gestión de invitaciones del equipo técnico y ajustó el retorno de Mercado Pago para conciliar el pago y abrir el panel. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/407861efc1744482da23f6ce4532aada1b84016f> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/a1015766000d58d16f4db1087af1240853d39a4f> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/8cf6628ba527c072f80aec1dc10d3b29a81ab6ef>
+- **Yamil Tejada** implementó la carga de imágenes satelitales y actualizó las rutas que consume la aplicación para recuperar la contraseña. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/e1b86672d0dcea5fee42c6a4981e31b938ff72f8> · <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/c18a0b0015ce03bfeb546e9c5afa7f6c3c152379>
+- **Alexis Torres** corrigió la superposición del título en la vista pública de verificación del certificado. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commit/d8ab265272e08d49ed7170cd97a6761afeacd25d>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-web-app/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-web-app/graphs/contributors>
+
+
+![GitHub Insights Contributors de Web Application durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-app-contributors.png)
+
+![Historial de commits de develop de Web Application durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-app-commits.png)
+
+
+##### RESTful Web Services
+
+- **Gustavo Olivares** añadió pruebas para la emisión de tokens y la recuperación de contraseña, y publicó el evento de integración que comunica a Crop la vinculación del polígono de una parcela en Farming. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/56367bed93075e1db383ed50938f2acadf42713a> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/2b2d3819d918bb3b11da8dc1fb23fbaf1cf1002a>
+- **Miguel Sanca** implementó los endpoints del libro de campaña y la conciliación del checkout. También actualizó la documentación OpenAPI y los controles de acceso de los endpoints del directivo. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/03c2581098857e17556014d9e2f226560668c34a> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/905931b4831db39b6b6e36cbee28087234408391> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/9d0de737db93c46d6439b63c011660d818c8cd7c>
+- **Yamil Tejada** implementó la consulta de imágenes satelitales y añadió el sector a los datos de los socios que devuelve el servicio de cooperativas. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/e87358c720c66b958a4de27d9472b06efba90963> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/f69909392bf9cd7d9def76a906ba3fff195a6c7d>
+- **Alexis Torres** configuró el origen de la URL pública mediante una variable de entorno y actualizó el QR del certificado para que abra la pantalla de verificación de la Web Application. <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/d322a77d316ed6bb16df794d85c77d64ff7c3f6f> · <https://github.com/dymbia-opensource/sumaq-agro-platform/commit/68c94a27639ebd23926e53c9485ad986dfbcb63e>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-platform/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-platform/graphs/contributors>
+
+![GitHub Insights Contributors de RESTful Web Services durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-services-contributors.png)
+
+![Historial de commits de develop de RESTful Web Services durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/web-services-commits.png)
+
+##### Informe del proyecto
+
+El equipo registró **42 commits** en el informe durante el Sprint 4. El historial también incluye un commit de apoyo a la compilación con Mermaid, atribuido a la cuenta externa al equipo `Drago0724`. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/a89bbde105878980ff6c6bd124798cde919b98aa>
+
+- **Miguel Sanca** documentó la arquitectura, actualizó el diseño de base de datos y añadió la documentación de los servicios REST del Sprint 4. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/4b37b40b234b0344ef05b7c0e337b97c5fcfbbda> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/e0c9bbda5df9dd4cd9621d07b64b00441f662d7e> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/d2b8e7f70b1a362afd82f3981c616f5d35a5fd19>
+- **Yamil Tejada** documentó la planificación del Sprint 4 y añadió descripciones, imágenes y un video de navegación de la Web Application. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/b7694d0e4b6dd06c6cf254571138a15520a75209> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/742c1a58e2f4c7c1e6f4b4ed66aafa9c4f70128c> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/6392bfdf564879579e3b8de93d2333370f515215>
+- **Cristina Yarleque** realizó **siete commits**. Documentó la evaluación heurística de SumaqAgro, actualizó las entrevistas de validación y sus enlaces a videos, e incorporó capturas como evidencia en el capítulo 5. <https://github.com/dymbia-opensource/sumaq-agro-report/commit/116f2151c08ff358f6e6f902da693d3ba8ca5aaf> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/16be3b87023ece69cd529670921bad7a531a89f6> · <https://github.com/dymbia-opensource/sumaq-agro-report/commit/e28a0fa2d1f6c89a40acad8c2ae55eb48f842c93>
+
+- Historial de commits. <https://github.com/dymbia-opensource/sumaq-agro-report/commits/develop/>
+- GitHub Insights, vista Contributors. <https://github.com/dymbia-opensource/sumaq-agro-report/graphs/contributors>
+
+![GitHub Insights Contributors del informe de SumaqAgro](assets/img/chapter-5/sprint-4/collaboration/report-contributors.png)
+
+![Historial de commits de develop del informe durante el Sprint 4](assets/img/chapter-5/sprint-4/collaboration/report-commits.png)
 
 ## 5.3. Validation Interviews
 
@@ -1797,11 +2513,12 @@ expectativas del producto, enfocado en identificar los beneficios esperados; eva
 
 ### 5.3.2. Registro de Entrevistas
 
-Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmentos objetivo. A continuación se presenta el registro detallado de las entrevistas realizadas, incluyendo información del entrevistado, capturas de video y análisis de respuestas.
+Las entrevistas de validación se llevaron a cabo con seis usuarios, dos por cada uno de los tres segmentos objetivo. El registro incluye información de los entrevistados, capturas de video y el análisis de sus respuestas.
 
-Link de las entrevistas: https://tinyurl.com/sumaqagro
+Link de las entrevistas: <https://tinyurl.com/svt4dhct>
 
-Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQDdYvzFj0ESTKQL2tU1jv8GAVEMoWohiTJT4mc9ccfQmCo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fNBRMV
+Enlace directo en Microsoft Stream: [https://upcedupe-my.sharepoint.com/:v:/…?e=fqgrEb](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_edu_pe/IQCz4eMNTPGrSKh3Ney3ffn4Aa681I6M-RU6GS_-rwUFCgw?e=fqgrEb&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
 ### Entrevista 1 – Agricultor de papa (Segmento 1)
 
 | Campo | Información                     |
@@ -1812,7 +2529,7 @@ Link completo: https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241f859_upc_
 | Ocupación | Agricultor de papa              |
 | Fecha de entrevista | 14/11/2026                      |
 | Duración | 09:07                           |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro) |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct> |
 | Minutaje | 00:00 – 09:07                   |
 
 #### Captura de la entrevista
@@ -1833,16 +2550,16 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 
 ### Entrevista 2 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Jeff                                              |
-| Edad | 30                                                |
-| Distrito | Ica (Santiago)                                    |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                   |
-| Duración | 05:15                                             |
-| URL del video (Microsoft Stream) |(https://tinyurl.com/sumaqagro)                                |
-| Minutaje | 09:07 - 14:22                                     |
+| Campo                            | Información                                       |
+|----------------------------------|---------------------------------------------------|
+| Nombre completo                  | Jeff                                              |
+| Edad                             | 30                                                |
+| Distrito                         | Ica (Santiago)                                    |
+| Ocupación                        | Ingeniero agrónomo y asesor técnico independiente |
+| Fecha de entrevista              | 14/11/2026                                        |
+| Duración                         | 05:15                                             |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>                    |
+| Minutaje                         | 09:07 - 14:22                                     |
 
 #### Captura de la entrevista
 
@@ -1862,16 +2579,16 @@ Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta d
 
 ### Entrevista 3 - Directivo de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                                        |
-|---|--------------------------------------------------------|
-| **Nombre Completo** | Diego                                                  |
-| **Edad** | 30 años                                                |
-| **Distrito** | Surco                                                  |
-| **Ocupación** | Coordinador de operaciones de una cooperativa agrícola |
+| **Dato**                | **Información**                                        |
+|-------------------------|--------------------------------------------------------|
+| **Nombre Completo**     | Diego                                                  |
+| **Edad**                | 30 años                                                |
+| **Distrito**            | Surco                                                  |
+| **Ocupación**           | Coordinador de operaciones de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                             |
-| **Duración** | 06:05                                                  |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                           |
-| **Timing** | 14:22 - 20:25                                          |
+| **Duración**            | 06:05                                                  |
+| **URL del video**       | <https://tinyurl.com/svt4dhct>                         |
+| **Timing**              | 14:22 - 20:25                                          |
 
 **Screenshot del video:**
 
@@ -1891,16 +2608,16 @@ Finalmente, manifestó su interés en implementar SumaqAgro en su cooperativa, s
 
 ### Entrevista 4 - Directiva de Cooperativa Agrícola (Segmento 2)
 
-| **Dato** | **Información**                            |
-|---|--------------------------------------------|
-| **Nombre Completo** | Camila                                     |
-| **Edad** | 32 años                                    |
-| **Distrito** | Chorrillos                                 |
-| **Ocupación** | Administradora de una cooperativa agrícola |
+| **Dato**                | **Información**                            |
+|-------------------------|--------------------------------------------|
+| **Nombre Completo**     | Camila                                     |
+| **Edad**                | 32 años                                    |
+| **Distrito**            | Chorrillos                                 |
+| **Ocupación**           | Administradora de una cooperativa agrícola |
 | **Fecha de Entrevista** | 14/11/2026                                 |
-| **Duración** | 04:55                                      |
-| **URL del video** | (https://tinyurl.com/sumaqagro)                |
-| **Timing** | 20:25 - 25:20                              |
+| **Duración**            | 04:55                                      |
+| **URL del video**       | <https://tinyurl.com/svt4dhct>             |
+| **Timing**              | 20:25 - 25:20                              |
 
 **Screenshot del video:**
 
@@ -1920,66 +2637,96 @@ Finalmente, Camila expresó su interés en implementar SumaqAgro, ya que conside
 
 ### Entrevista 5 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
-| Campo | Información                                       |
-|---|---------------------------------------------------|
-| Nombre completo | Italo Raúl Pancorro Borós                         |
-| Edad | 24 años                                           |
-| Distrito | Junín - Huancayo                                  |
-| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
-| Fecha de entrevista | 14/11/2026                                        |
-| Duración | 09:30                                             |
-| URL del video (Microsoft Stream) | (https://tinyurl.com/sumaqagro)                   |
-| Minutaje | 25:20 – 34:50                                     |
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Valeria Sanches                 |
+| Edad                             | 31 años                         |
+| Distrito                         | Yanahuara                       |
+| Ocupación                        | Asesor técnico independiente    |
+| Fecha de entrevista              | 14/11/2026                      |
+| Duración                         | 06:20                           |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>  |
+| Minutaje                         | 25:20 – 31:40                   |
 
 #### Captura de la entrevista
 
-![Italo](assets/img/chapter-5/validation-interviews/validación-5.png)
+![Valeria](assets/img/chapter-5/validation-interviews/validacion-5.png)
 
 #### Resumen de Respuestas
 
-Italo cuenta con cinco años de experiencia en extensión agrícola y asistencia técnica. Supervisa entre 18 y 22 agricultores y aproximadamente 35 a 45 parcelas al mes. Actualmente registra sus visitas en cuadernos, WhatsApp y Excel, por lo que considera fundamental centralizar la información en un historial digital.
+Valeria, de 31 años, es ingeniera agrónoma y asesora técnica en Arequipa, con aproximadamente 2 años de experiencia en asistencia técnica agrícola y seguimiento de cultivos. Durante la entrevista, explicó que actualmente atiende alrededor de 4 agricultores y supervisa aproximadamente 12 parcelas al mes. Para registrar las visitas técnicas, observaciones y recomendaciones utiliza principalmente archivos de Excel y WhatsApp. Sin embargo, esta forma de trabajo presenta dificultades al momento de organizar la información y recuperar registros anteriores, debido a que se encuentran distribuidos en diferentes archivos y conversaciones.
 
-Considera que el monitoreo satelital permite detectar zonas críticas, priorizar visitas y ahorrar tiempo y combustible. Valora los indicadores de vegetación, humedad y alertas agroclimáticas como herramientas de apoyo, sin reemplazar las inspecciones en campo. Recomienda mejorar el modo offline para guardar inspecciones y recetas, adjuntar fotografías y ampliar la capacidad de parcelas del plan para asesores técnicos.
+Asimismo, señaló que una de sus principales necesidades es mejorar la planificación de las visitas técnicas y el seguimiento de los cultivos. Frente a esta situación, considera que una plataforma como SumaqAgro sería beneficiosa, ya que permitiría consultar información satelital antes de visitar las parcelas, identificar aquellas que requieren mayor atención y organizar mejor sus recorridos. También destacó la importancia de contar con indicadores como el NDVI, información sobre humedad, fechas de observación y antecedentes del cultivo, complementando estos datos con las observaciones realizadas directamente en campo.
+
+Respecto a la evaluación del prototipo, Valeria consideró muy útil el módulo de monitoreo, ya que permite obtener una referencia del estado de los cultivos e identificar posibles zonas problemáticas. También valoró positivamente la distribución de la pantalla y la facilidad para localizar parcelas mediante el buscador y las opciones de parcelas asignadas. Asimismo, destacó la importancia de contar con registros digitales de inspecciones y recomendaciones técnicas relacionados con cada parcela, pues facilitarían la consulta de antecedentes y el seguimiento de los problemas identificados en visitas anteriores.
+
+Finalmente, manifestó su disposición para utilizar SumaqAgro en sus actividades profesionales, siempre que la información se encuentre actualizada, sea fácil de consultar y la plataforma funcione correctamente. Entre sus principales recomendaciones, propuso mejorar las explicaciones de los indicadores satelitales, mostrar claramente cuándo una parcela no dispone de información y facilitar la consulta de todas las parcelas asignadas al asesor. Además, sugirió incorporar un historial de visitas técnicas y permitir guardar inspecciones y recomendaciones sin conexión a internet para sincronizarlas posteriormente. Estas observaciones reflejan su interés en contar con una herramienta que facilite el seguimiento agrícola y optimice el trabajo de los asesores técnicos.
+
+---
+
+### Entrevista 6 – Productor agrícola (Segmento 1)
+
+| Campo                            | Información                     |
+|----------------------------------|---------------------------------|
+| Nombre completo                  | Juan José Razuri                |
+| Edad                             | 38 años                         |
+| Distrito                         | Huanuco                         |
+| Ocupación                        | Productor agrícola              |
+| Fecha de entrevista              | 25/11/2026                      |
+| Duración                         | 6:59                            |
+| URL del video (Microsoft Stream) | <https://tinyurl.com/svt4dhct>  |
+| Minutaje                         | 31:40 - 38:39                   |
+
+#### Captura de la entrevista
+
+![Juan](assets/img/chapter-5/validation-interviews/validacion-6.png)
+
+#### Resumen de Respuestas
+
+Juan José cuenta con aproximadamente 20 años de experiencia en la agricultura y actualmente se dedica principalmente al cultivo de papa y otros productos según la temporada. Registra manualmente sus gastos de producción en cuadernos, incluyendo semillas, fertilizantes, jornales y otros insumos, lo que en ocasiones dificulta llevar un control exacto de sus inversiones. Asimismo, señala que necesita recorrer físicamente sus parcelas para conocer el estado de sus cultivos e identificar posibles problemas.
+
+Considera que SumaqAgro sería una herramienta útil porque le permitiría monitorear sus cultivos mediante imágenes satelitales, controlar los costos reales de producción por parcela y recibir alertas anticipadas sobre amenazas climáticas o fitosanitarias. Durante la evaluación del prototipo, encontró que el registro de costos era sencillo y práctico; sin embargo, tuvo algunas dificultades para interpretar los indicadores del monitoreo satelital, por lo que recomendó incorporar explicaciones más claras. Finalmente, manifestó su disposición a utilizar la plataforma, siempre que sea fácil de manejar, proporcione información confiable y permita acceder desde un celular.
 
 ### 5.3.3. Evaluaciones según heurísticas
 
-La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con representantes de los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se analizaron sus comentarios durante la revisión del prototipo, identificando dificultades de comprensión, navegación y organización de la información. Los hallazgos se clasificaron considerando principios de usabilidad, arquitectura de información e inclusive design, siguiendo la estructura establecida en el Anexo D.
+La evaluación según heurísticas se realizó a partir de las sesiones de validación de SumaqAgro con los tres segmentos de usuarios: agricultores, directivos de cooperativas y asesores técnicos. Se revisaron sus comentarios durante la interacción con el prototipo, considerando aspectos relacionados con la usabilidad, la arquitectura de información y el diseño inclusivo (Inclusive Design). El objetivo fue identificar dificultades que pudieran afectar la comprensión y utilización de la plataforma, así como reconocer los aspectos que tuvieron una valoración positiva.
 
 #### Información general
 
-| Campo | Información                                                                                                                       |
-|---|-----------------------------------------------------------------------------------------------------------------------------------|
-| **Carrera** | Ingeniería de Software                                                                                                            |
-| **Curso** | Desarrollo de Aplicaciones Open Source                                                                                            |
-| **Sección** | 7742                                                                                                                              |
-| **Profesores** | Ángel Augusto Velasquez Nuñez                                                                                                     |
-| **Auditor** | El equipo de Dymbia                                                                                                               |
-| **Clientes** | Mateo (agricultor), Jeff e Italo (asesores técnicos), Diego (coordinador de operaciones) y Camila (administradora de cooperativa) |
-| **Site o App a evaluar** | SumaqAgro – Web Application                                                                                                       |
+| Campo                    | Información                                                                                                               |
+|--------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| **Carrera**              | Ingeniería de Software                                                                                                    |
+| **Curso**                | Desarrollo de Aplicaciones Open Source                                                                                    |
+| **Sección**              | 7742                                                                                                                      |
+| **Profesores**           | Ángel Augusto Velasquez Nuñez                                                                                             |
+| **Auditor**              | El equipo Dymbia                                                                                                          |
+| **Clientes**             | Mateo y Juan José Razuri (agricultores); Diego y Camila (directivos de cooperativas); Jeff y Valeria (asesores técnicos). |
+
+#### SITE o APP A EVALUAR
+
+SumaqAgro – Web Application
 
 #### Tareas a evaluar
 
-El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideran las siguientes tareas:
+El alcance de esta evaluación comprende la revisión de la experiencia de los usuarios durante las sesiones de validación del prototipo de SumaqAgro. Se consideraron las siguientes tareas:
 
-1. Consultar las parcelas registradas y visualizar su ubicación mediante el mapa.
-2. Revisar la información geográfica y los indicadores de monitoreo satelital NDVI y NDWI.
-3. Comprender el proceso de registro y delimitación de las parcelas.
-4. Consultar la información de reportes agrícolas, inspecciones y recomendaciones técnicas.
-5. Consultar la información de productores, parcelas y documentación relacionada con la gestión y certificación de la cooperativa.
-6. Revisar la información relacionada con el registro de gastos y el seguimiento de las campañas agrícolas.
+1.  Revisar el monitoreo satelital de una parcela e interpretar el estado del cultivo.
+2.  Localizar parcelas en el mapa y consultar su información geográfica.
+3.  Registrar costos de producción y consultar resultados por parcela.
+4.  Revisar alertas agrícolas.
+5.  Consultar la información de productores y sus parcelas en el módulo de gestión y certificación.
+6.  Valorar los certificados digitales para la documentación de auditorías.
+7.  Consultar la información centralizada de calidad y trazabilidad de lote.
+8.  Visualizar la evolución histórica de los indicadores satelitales de una parcela.
+9.  Valorar los registros e informes digitales para el seguimiento de visitas técnicas y recomendaciones.
 
-No están incluidas en esta versión de la evaluación las siguientes tareas:
+No está incluida en esta versión de la evaluación la siguiente tarea:
 
-1. Registrar gastos e inspecciones sin conexión a internet y sincronizarlos posteriormente.
-2. Adjuntar fotografías a los reportes de plagas e inspecciones de campo.
-3. Generar y exportar automáticamente reportes de producción y calidad a Excel.
-4. Configurar notificaciones sobre registros pendientes o fechas de certificación.
-5. Evaluar detalladamente la vigencia, actualización y recomendaciones de las alertas agroclimáticas, debido a que las entrevistas no proporcionan evidencia suficiente sobre la interacción con estas opciones.
-6. Evaluar los procesos de compra, venta y comercialización directa de productos agrícolas, ya que no forman parte del alcance actual de SumaqAgro.
+Consulta al asesor y envío de foto de plaga
 
 #### Escala de severidad
 
-Los problemas identificados serán puntuados tomando en cuenta la siguiente escala de severidad, establecida en el Anexo D:
+Los problemas identificados serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 | Nivel | Descripción |
 |---|---|
@@ -1990,87 +2737,92 @@ Los problemas identificados serán puntuados tomando en cuenta la siguiente esca
 
 #### Tabla resumen
 
-A partir de las observaciones obtenidas durante las entrevistas, se identificaron tres oportunidades de mejora relacionadas con la comprensión de la información geográfica, la orientación durante el registro de parcelas y la organización de estas para facilitar su consulta.
+A partir de las observaciones de los entrevistados durante la evaluación del prototipo, se identificaron cuatro problemas relacionados con la interpretación de los indicadores satelitales, la información de las alertas, el acceso al historial de asesoría y la exportación de reportes para cooperativas.
 
-| # | Problema | Escala de severidad | Heurística/Principio violado |
-|---|---|:---:|---|
-| 1 | Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación. | 2 | Inclusive Design: Proporciona experiencias comparables. |
-| 2 | No queda suficientemente claro que el productor es quien debe delimitar su parcela. | 2 | Usability: Ayuda y documentación. |
-| 3 | La vista de parcelas podría facilitar su consulta mediante una organización general por zonas. | 2 | Information Architecture: Is it findable? |
+| #  | Problema                                                                                                                             | Escala de severidad | Heurística/Principio violado                             |
+|----|--------------------------------------------------------------------------------------------------------------------------------------|:-------------------:|----------------------------------------------------------|
+| 1  | Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer. |          3          | Usability: Coincidencia entre el sistema y el mundo real |
+| 2  | Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado                                      |          2          | Usability: Visibilidad del estado del sistema            |
+| 3  | El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor                      |          3          | Usability: Reconocer antes que recordar                  |
+| 4  | La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel                                             |          2          | Usability: Flexibilidad y eficiencia de uso              |
 
 #### Descripción de problemas
 
-**PROBLEMA 1: Los indicadores geográficos no cuentan con explicaciones suficientemente sencillas para facilitar su interpretación**
+**PROBLEMA 1: Los indicadores satelitales y los datos del mapa se muestran sin una explicación en lenguaje sencillo que permita decidir qué hacer**
 
-**Severidad:** 2
+Severidad: 3
 
-**Heurística violada:** Inclusive Design – Proporciona experiencias comparables.
+Heurística Violada:Usability - Coincidencia entre el sistema y el mundo real
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Mateo, agricultor de papa de 32 años, manifestó algunas dudas respecto a los números que aparecen en la información geográfica de sus parcelas. Aunque comprendió el funcionamiento general del mapa, indicó que necesitaría explicaciones más sencillas para interpretar los datos y entender si resulta conveniente visitar una parcela o qué aspectos debería revisar durante su recorrido.
+Tres de los seis entrevistados (50 %), pertenecientes a los Segmentos 1 y 3, manifestaron dificultades para interpretar la información satelital. Mateo (Segmento 1) comprendió el funcionamiento general del mapa y del registro de parcelas, pero tuvo dudas sobre los números que aparecen en la información geográfica y señaló que necesita explicaciones más sencillas para saber si conviene visitar una parcela y qué aspectos revisar durante el recorrido. Juan José (Segmento 1) indicó que al inicio le costó comprender algunos indicadores del monitoreo satelital porque no está acostumbrado a interpretar ese tipo de información, y sugirió incluir pequeñas explicaciones. Valeria (Segmento 3), si bien considera muy útil la información satelital, recomendó mejorar las explicaciones de los indicadores. Los indicadores se presentan con terminología técnica y valores numéricos, lo que dificulta la toma de decisiones de usuarios con poca experiencia tecnológica.
 
-Esta situación evidencia que la información presentada puede resultar menos comprensible para usuarios que no tienen conocimientos técnicos sobre los indicadores agrícolas. Por ello, es necesario facilitar su interpretación para que los distintos perfiles de usuarios puedan aprovechar la información del monitoreo.
+![1](assets/img/chapter-5/heuristics/heuristic-1.png)
 
-![1](assets/img/chapter-5/app-angular/img-1.12.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar pequeñas descripciones o ayudas informativas junto a los indicadores geográficos, explicando qué representa cada valor y cómo puede interpretarse. También se recomienda utilizar términos sencillos y acompañar los datos con referencias visuales que ayuden al agricultor a comprender las condiciones de su parcela. La información debe presentarse como un apoyo para orientar las visitas de campo y no como un diagnóstico definitivo del cultivo.
+Agregar a cada indicador (NDVI, humedad) un texto breve de ayuda contextual (tooltip o ícono de información) con una definición en lenguaje cotidiano. Mostrar siempre el estado cualitativo (Óptimo, Bajo Control, Alerta) junto al valor numérico, acompañado de una acción sugerida (por ejemplo, Se recomienda visitar la parcela y revisar el estado de las hojas).
 
 ---
 
-**PROBLEMA 2: No queda suficientemente claro que el productor es quien debe delimitar su parcela**
+**PROBLEMA 2: Las alertas agrícolas no indican vigencia, zona de afectación ni tiempo de atención recomendado**
 
-**Severidad:** 2
+Severidad:2
 
-**Heurística violada:** Usability – Ayuda y documentación.
+Heurística Violada:Usabilidad – Visibilidad del estado del sistema
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Jeff, ingeniero agrónomo y asesor técnico de 30 años, comentó que inicialmente no comprendió que el productor era quien debía delimitar su parcela. Aunque posteriormente pudo comprender el funcionamiento general de la plataforma y consultar la información geográfica, esta confusión evidencia que el proceso necesita una orientación más clara para los usuarios.
+Mateo (Segmento 1) indicó que, antes de tomar una decisión, revisaría si el aviso corresponde a su zona y si continúa vigente, y consideró importante que las alertas incluyan recomendaciones sobre las acciones a realizar y el tiempo durante el cual debe mantenerse atento a una posible afectación del cultivo. Juan José (Segmento 1) añadió que las alertas deben ser fáciles de entender. 
 
-La falta de indicaciones sobre quién debe realizar esta acción puede generar dudas durante el registro de las parcelas, especialmente entre los usuarios que ingresan por primera vez a la plataforma.
 
-**Captura de pantalla:** 
+![2](assets/img/chapter-5/heuristics/heuristic-2.png)
 
-![2](assets/img/chapter-5/app-angular/img-1.10.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar una breve explicación antes o durante el proceso de delimitación, indicando que el productor debe registrar los límites de su parcela. También se recomienda incluir instrucciones sencillas sobre cómo realizar esta acción y qué información debe completar, para que el usuario pueda continuar sin depender de explicaciones externas.
+Incluir en cada alerta la zona afectada, la fecha y hora de emisión, la vigencia (o fecha estimada de fin), el estado (vigente / finalizada) y el tiempo de atención recomendado, junto con las medidas a seguir redactadas en lenguaje sencillo.
 
 ---
 
-**PROBLEMA 3: La vista de parcelas podría facilitar su consulta mediante una organización general por zonas**
+**PROBLEMA 3: El historial de visitas técnicas, diagnósticos y recomendaciones por parcela no resulta evidente para el asesor**
 
-**Severidad:** 2
+Severidad: 3
 
-**Heurística violada:** Information Architecture – Is it findable?
+Heurística Violada: Usability - Reconocer antes que recordar
 
-**Problema:**
+Problema:
 
-Durante la evaluación del prototipo, Jeff señaló que sería conveniente contar con una vista general de todas las parcelas organizadas por zonas, debido a que esta distribución se ajustaría mejor a su manera de planificar las visitas técnicas. Aunque el entrevistado pudo localizar las parcelas y consultar su información geográfica, consideró que una organización general facilitaría la revisión de los terrenos que tiene bajo su responsabilidad.
+Los dos asesores entrevistados (Segmento 3) coincidieron en la necesidad de contar con un historial de visitas técnicas. Jeff señaló que dispone hoy de un cuaderno de campo, archivos de Excel y fotografías enviadas por WhatsApp, lo que dificulta recuperar antecedentes y recomendaciones de meses anteriores, y consideró que este historial sería incluso más importante que el monitoreo satelital, pues permitiría evaluar si las recomendaciones dieron resultado y disponer de evidencia ante pérdidas de cultivo. 
 
-Esta observación resulta relevante para los asesores técnicos que supervisan varios productores y parcelas ubicados en diferentes zonas, ya que necesitan identificar rápidamente los terrenos que deben visitar.
+Valeria recomendó incorporar un historial de visitas técnicas y que los registros estén relacionados con cada parcela, para conocer qué problemas se identificaron antes y qué acciones se recomendaron. 
+Esta necesidad se expresó como recomendación de mejora, por lo que indica que el historial no resultó evidente durante la sesión.
 
-**Captura de pantalla:** 
+![3](assets/img/chapter-5/heuristics/heuristic-3.png)
 
-![3](assets/img/chapter-5/app-angular/img-1.12.png)
+Recomendación:
 
-**Recomendación:**
-
-Incorporar una vista general que permita visualizar las parcelas agrupadas por zonas o ubicaciones. Esta organización podría complementarse con filtros y opciones de búsqueda para facilitar la identificación de los terrenos y apoyar la planificación de las visitas técnicas.
+Incorporar en el detalle de cada parcela una línea de tiempo con las visitas, diagnósticos y recomendaciones del asesor, con acceso desde la vista de monitoreo, de modo que el asesor reconozca los antecedentes sin tener que recordarlos o buscarlos en otros medios. Incluir en el historial un indicador del resultado de cada recomendación (aplicada / sin seguimiento).
 
 ---
 
-#### Observaciones favorables de la evaluación
+**PROBLEMA 4: La cooperativa no cuenta con reportes de producción y calidad ni con exportación a Excel**
 
-Además de los problemas identificados, las entrevistas permitieron reconocer aspectos positivos de la experiencia propuesta. Diego, coordinador de operaciones, y Camila, administradora de cooperativa, consideraron que la información de los productores y sus parcelas se encontraba organizada y era sencilla de consultar. Asimismo, valoraron la disponibilidad digital de los certificados como una forma de facilitar el acceso a la documentación durante las auditorías.
+Severidad: 2
 
-Por otro lado, Italo destacó que el selector y el buscador de parcelas resultaban sencillos e intuitivos. También valoró la organización del flujo de diagnóstico, programación de inspecciones y registro de recomendaciones técnicas, debido a que permite mantener información relacionada con cada productor y parcela.
+Heurística violada: Usabilidad – Flexibilidad y eficiencia de uso
 
-En general, las sesiones de validación evidenciaron que SumaqAgro presenta una organización comprensible en varios de sus módulos. Sin embargo, se identificaron oportunidades de mejora relacionadas principalmente con la interpretación de los indicadores geográficos y la orientación para consultar y registrar parcelas. Atender estas observaciones permitirá facilitar el uso de la plataforma para los distintos perfiles de usuarios.
+Problema:
+
+Los dos entrevistados del Segmento 2 coinciden en la necesidad de generar reportes y obtener la información fuera de la plataforma. Diego solicitó reportes de producción y calidad, exportar información a Excel y consultar rápidamente los registros de cada productor. Camila solicitó la generación automática de reportes, la descarga de certificados y la consulta del historial de cada productor. Actualmente ambos gestionan la información con archivos de Excel y documentos físicos, por lo que la exportación a Excel evita la doble digitación. 
+
+![4](assets/img/chapter-5/heuristics/heuristic-4.png)
+
+Recomendación:
+
+Incorporar en las vistas de productores, lotes y certificados un menú de exportación (PDF y Excel) y un reporte consolidado de producción y calidad por campaña, filtrable por productor y por lote, respetando la nomenclatura del Lenguaje Ubicuo del proyecto.
+
+---
 
 ## 5.4. Video About-the-Product
 
@@ -2085,7 +2837,7 @@ El video "About the Product" presenta la propuesta de valor de SumaqAgro, el pro
 | **Duración** | 1 minuto 45 segundos |
 | **Fecha de Grabación** | 15/11/2026 |
 | **URL YouTube** | [https://youtu.be/QbSAPVPGZsU](https://youtu.be/QbSAPVPGZsU) |
-| **URL Microsoft Stream** | [Video About-the-Product en Microsoft Stream](https://upcedupe-my.sharepoint.com/personal/u20241e417_upc_edu_pe/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fupcedupe-my.sharepoint.com%2Fpersonal%2Fu20241e417_upc_edu_pe%2Fdocuments%2Fvideo+project+5.mp4%3Fweb%3D1&correlation=d6324fa2-10ee-e000-3696-d4d5f11b65eb&Type=item&name=4d49010d-13d2-4a1e-99b9-1143a1033fdc&listItemId=144&listItemUniqueId=83413582-5dac-44f5-9849-855dd2146e07&allowautoredirecttosource=true) |
+| **URL Microsoft Stream** | [https://upcedupe-my.sharepoint.com/…/AccessDenied.aspx…](https://upcedupe-my.sharepoint.com/personal/u20241e417_upc_edu_pe/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fupcedupe-my.sharepoint.com%2Fpersonal%2Fu20241e417_upc_edu_pe%2Fdocuments%2Fvideo+project+5.mp4%3Fweb%3D1&correlation=d6324fa2-10ee-e000-3696-d4d5f11b65eb&Type=item&name=4d49010d-13d2-4a1e-99b9-1143a1033fdc&listItemId=144&listItemUniqueId=83413582-5dac-44f5-9849-855dd2146e07&allowautoredirecttosource=true) |
 
 **Screenshot del video:**
 
