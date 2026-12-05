@@ -216,7 +216,7 @@ local function cover_table(tbl, plain)
       local cells = {}
       for _, cell in ipairs(row.cells) do
         local content = pandoc.write(pandoc.Pandoc(cell.contents), 'latex'):gsub('%s+$', '')
-        cells[#cells + 1] = (header and not plain) and ('\\textbf{' .. content .. '}') or content
+        cells[#cells + 1] = header and ('\\textbf{' .. content .. '}') or content
       end
       lines[#lines + 1] = table.concat(cells, ' & ') .. (plain and ' \\\\' or ' \\\\ \\hline')
     end
