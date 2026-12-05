@@ -2041,6 +2041,8 @@ Se muestra el polígono de la parcela sobre el mapa, con NDVI seleccionado y con
 
 ###### 1.4. Consulta de la campaña agrícola
 
+Para iniciar una campaña, el agricultor registra una parcela, abre **My Campaigns**, selecciona la parcela sin campaña activa y pulsa **Iniciar campaña**. Si la parcela ya tiene una campaña en curso, debe cerrarla antes de iniciar otra.
+
 La campaña 2026-II de papa Canchán aparece en curso con tres gastos registrados y una inversión de S/ 9,300.00. Se muestran el rendimiento, el costo por hectárea y el precio de equilibrio, junto con las opciones de editar, exportar el reporte y cerrar la campaña.
 
 ![img-1-my-campaigns.png](assets/img/chapter-5/sprint-4/app-web-evidence/1-farmer/img-1-my-campaigns.png)
@@ -2343,12 +2345,6 @@ En el entorno `production` del proyecto `sumaq-agro` se configuraron los servici
 ![Servicios del backend y MySQL en línea en Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-architecture.png)
 
 ![Tablas de SumaqAgro en MySQL de Railway](assets/img/chapter-5/sprint-4/deployment-evidence/railway-mysql-tables.png)
-
-##### Verificación de la persistencia
-
-Queda pendiente adjuntar la evidencia de una operación de escritura y lectura en el entorno publicado. La prueba consiste en registrar un gasto de ejemplo en el libro de campaña desde la Web Application y volver a consultarlo después de recargar, con la sincronización en línea confirmada.
-
-![Gasto de prueba consultado después de recargar la aplicación publicada](assets/img/chapter-5/sprint-4/deployment-evidence/campaign-expense-persistence.png)
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
