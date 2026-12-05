@@ -31,6 +31,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.0.0] - 2026-12-05
+
+**TB2 delivery (Sprint 4 Review).**
+
+### Added
+
+- Sprint 4 planning, backlog, development and execution evidence, REST service documentation, deployment evidence, and team collaboration insights.
+- Heuristic evaluation, user validation interviews, and TB2 presentation and product video references.
+
+### Changed
+
+- Updated the C4 diagrams, class diagrams, and database design to reflect the implemented system.
+- Documented the TB2 deployment on Cloudflare Pages, Firebase Hosting, and Railway.
+- Updated the cover, version history, team information, and student outcome evidence.
+
+---
+
 ## [1.0.1] - 2026-09-20
 
 ### Fixed
@@ -127,5 +144,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Institutional cover page and initial version history.
 - README with table of contents and chapter heading anchors.
 
-[Unreleased]: https://github.com/dymbia-opensource/sumaqAgro-report/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/dymbia-opensource/sumaq-agro-report/compare/v4.0.0...HEAD
+[4.0.0]: https://github.com/dymbia-opensource/sumaq-agro-report/compare/v3.0.0...v4.0.0
 [1.0.1]: https://github.com/dymbia-opensource/sumaqAgro-report/releases/tag/v1.0.1
