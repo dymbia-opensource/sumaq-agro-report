@@ -2326,9 +2326,7 @@ Durante el Sprint 4 se publicó el frontend en Firebase Hosting y se configuraro
 
 El sitio público sirve los archivos estáticos y enlaza al acceso de la aplicación alojada en Firebase. La configuración de Cloudflare Pages está descrita en la sección 5.1.4.1.
 
-<!--
 ![Despliegue de producción del Website en Cloudflare Pages](assets/img/chapter-5/sprint-4/deployment-evidence/cloudflare-pages-deployment.png)
--->
 
 ##### Web Application en Firebase Hosting
 
@@ -2350,9 +2348,7 @@ En el entorno `production` del proyecto `sumaq-agro` se configuraron los servici
 
 Queda pendiente adjuntar la evidencia de una operación de escritura y lectura en el entorno publicado. La prueba consiste en registrar un gasto de ejemplo en el libro de campaña desde la Web Application y volver a consultarlo después de recargar, con la sincronización en línea confirmada.
 
-<!--
 ![Gasto de prueba consultado después de recargar la aplicación publicada](assets/img/chapter-5/sprint-4/deployment-evidence/campaign-expense-persistence.png)
--->
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
