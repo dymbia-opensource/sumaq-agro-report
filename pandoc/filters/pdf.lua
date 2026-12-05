@@ -202,8 +202,12 @@ local function in_toc(el)
   return false
 end
 
-local function cover_table(tbl)
-  local lines = {
+-- plain = true: tabla sin bordes ni filetes (lista de integrantes de la carátula)
+local function cover_table(tbl, plain)
+  local lines = plain and {
+    '\\par\\medskip\\begingroup\\setlength{\\tabcolsep}{9pt}\\renewcommand{\\arraystretch}{1.2}',
+    '\\begin{tabular}{ll}'
+  } or {
     '\\par\\medskip\\begingroup\\setlength{\\tabcolsep}{9pt}\\renewcommand{\\arraystretch}{1.55}',
     '\\begin{tabular}{|l|l|}', '\\hline'
   }
@@ -214,7 +218,7 @@ local function cover_table(tbl)
         local content = pandoc.write(pandoc.Pandoc(cell.contents), 'latex'):gsub('%s+$', '')
         cells[#cells + 1] = header and ('\\textbf{' .. content .. '}') or content
       end
-      lines[#lines + 1] = table.concat(cells, ' & ') .. ' \\\\ \\hline'
+      lines[#lines + 1] = table.concat(cells, ' & ') .. (plain and ' \\\\' or ' \\\\ \\hline')
     end
   end
   add_rows(tbl.head.rows, true)
@@ -236,6 +240,8 @@ local pass2 = {
             out[#out + 1] = block.t == 'Table' and cover_table(block) or block
           end
           if is_title then out[#out + 1] = latex('\\par\\endgroup') end
+        elseif group.t == 'Table' then
+          out[#out + 1] = cover_table(group, true)
         else
           out[#out + 1] = group
         end
