@@ -1,4 +1,4 @@
-::: {.center}
+::: {.report-cover}
 
 ![UPC Logo](../assets/img/upc-logo.png){width=60px}
 
@@ -31,17 +31,15 @@ Proyecto
 **Integrantes**
 
 | Código | Apellidos y Nombres |
-|---|---|
-| U20241E417 | Salcedo Muñoz, Andy Alfredo Hipolito |
+| --- | --- |
+| U202216448 | Olivares Lao, Gustavo Alonso |
 | U20241E057 | Sanca Condori, Miguel |
-| U202422816 | Solorzano Sullca, Benjamin |
 | U20241H037 | Tejada Pumacayo, Yamil Jared |
+| U20241G152 | Torres Huaman, Alexis Calin |
 | U20241F859 | Yarleque Ruiz, Cristina Marcela |
 
 **Período 202620**
 
-**Noviembre 2026**
+**Diciembre 2026**
 
 :::
-
-\newpage

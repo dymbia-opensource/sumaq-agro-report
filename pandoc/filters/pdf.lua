@@ -202,9 +202,47 @@ local function in_toc(el)
   return false
 end
 
+local function cover_table(tbl)
+  local lines = {
+    '\\par\\medskip\\begingroup\\setlength{\\tabcolsep}{9pt}\\renewcommand{\\arraystretch}{1.55}',
+    '\\begin{tabular}{|l|l|}', '\\hline'
+  }
+  local function add_rows(rows, header)
+    for _, row in ipairs(rows) do
+      local cells = {}
+      for _, cell in ipairs(row.cells) do
+        local content = pandoc.write(pandoc.Pandoc(cell.contents), 'latex'):gsub('%s+$', '')
+        cells[#cells + 1] = header and ('\\textbf{' .. content .. '}') or content
+      end
+      lines[#lines + 1] = table.concat(cells, ' & ') .. ' \\\\ \\hline'
+    end
+  end
+  add_rows(tbl.head.rows, true)
+  for _, body in ipairs(tbl.bodies) do add_rows(body.body, false) end
+  lines[#lines + 1] = '\\end{tabular}\\par\\endgroup'
+  return latex(table.concat(lines, '\n'))
+end
+
 local pass2 = {
-  -- ::: {.center} ... ::: -> contenido centrado (carátula)
   Div = function(el)
+    if el.classes:includes('report-cover') then
+      local out = { latex('\\hypersetup{pageanchor=false}\\begin{titlepage}\\thispagestyle{empty}\\setstretch{1.15}\\begin{center}') }
+      for index, group in ipairs(el.content) do
+        if index > 1 then out[#out + 1] = latex('\\par\\vfill') end
+        if group.t == 'Div' and group.classes:includes('cover-group') then
+          local is_title = group.classes:includes('cover-title')
+          if is_title then out[#out + 1] = latex('\\begingroup\\LARGE') end
+          for _, block in ipairs(group.content) do
+            out[#out + 1] = block.t == 'Table' and cover_table(block) or block
+          end
+          if is_title then out[#out + 1] = latex('\\par\\endgroup') end
+        else
+          out[#out + 1] = group
+        end
+      end
+      out[#out + 1] = latex('\\end{center}\\end{titlepage}\\pagenumbering{arabic}\\hypersetup{pageanchor=true}')
+      return out
+    end
     if el.classes:includes('center') then
       local out = { latex('\\begingroup\\setstretch{1}\\begin{center}') }
       for _, b in ipairs(el.content) do out[#out + 1] = b end
